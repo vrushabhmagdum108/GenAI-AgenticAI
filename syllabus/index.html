@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabus — GenAI & Agentic AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b17;--bg2:#0c1224;--card:#111a33;--card2:#16213f;--line:#222d4d;--text:#e8ecfb;--muted:#9aa6c9;--dim:#6b779c;
+--blue:#5b8cff;--violet:#8b5cf6;--grad:linear-gradient(135deg,#5b8cff,#8b5cf6);--green:#34d399;--amber:#fbbf24}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 500px at 70% -10%,#1a2660 0,transparent 60%),var(--bg);color:var(--text);font:15px/1.55 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,.num,.big{font-family:"Space Grotesk",Inter,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:36px max(4vw,16px) 70px}
+.top{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.kick{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:.4px}
+h1{margin:4px 0 6px;font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-.8px}
+.sub{color:var(--muted);max-width:620px}
+.tabs{display:flex;gap:4px;padding:5px;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
+.tabs button{border:0;background:none;color:var(--muted);font:600 15px Inter,sans-serif;padding:0 22px;height:44px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--text)}
+.tabs button.on{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(91,140,255,.35)}
+.tabs button:focus-visible,input:focus-visible,.mh:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.stat small{color:var(--muted);font-size:13px}
+.stat .big{display:block;font-size:28px;font-weight:700;margin-top:2px}
+.stat .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}
+.stat .bar i{display:block;height:100%;background:var(--green);border-radius:6px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.tools input{flex:1 1 260px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);padding:0 14px;font:inherit;font-size:16px}
+.chip{border:1px solid var(--line);background:var(--bg2);color:var(--muted);border-radius:12px;height:44px;padding:0 14px;font:600 14px Inter;cursor:pointer}
+.chip.on{color:#fff;border-color:var(--blue);background:#1a2552}
+.part{display:flex;align-items:center;gap:12px;margin:30px 0 14px}
+.part h2{margin:0;font-size:22px;letter-spacing:-.3px}
+.part span{color:var(--muted);font-size:14px}
+.part::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative}
+.mod::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
+.mod.built::before{background:linear-gradient(90deg,#34d399,#22d3ee)}
+.mh{display:flex;gap:14px;align-items:center;padding:16px 18px;cursor:pointer;width:100%;border:0;background:none;color:inherit;text-align:left;font:inherit}
+.num{width:48px;height:48px;border-radius:13px;background:var(--card2);display:grid;place-content:center;font-weight:700;font-size:19px;flex:none;color:#c9d4ff;line-height:1}
+.num small{font:600 9px Inter;letter-spacing:.8px;color:var(--dim);text-align:center;margin-bottom:2px}
+.mod.built .num{color:var(--green)}
+.mt{flex:1}
+.mt b{display:block;font-size:16.5px;font-weight:600;line-height:1.3}
+.mt span{color:var(--muted);font-size:13.5px}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap;flex:none}
+.pill.ok{background:#0f3027;color:var(--green)}.pill.pl{background:#2a2410;color:var(--amber)}
+.chev{color:var(--dim);font-size:22px;transition:transform .2s;flex:none}
+.mod.open .chev{transform:rotate(90deg)}
+ol{list-style:none;margin:0;padding:0 18px 14px;display:none}
+.mod.open ol{display:block}
+li{display:flex;gap:12px;padding:9px 6px;border-top:1px solid var(--line);align-items:baseline}
+li i{font-style:normal;font:600 12.5px "Space Grotesk";color:var(--dim);width:30px;flex:none;text-align:right}
+li.done i{color:var(--green)}
+li span{flex:1}
+li em{font-style:normal;font-size:12px;color:var(--green)}
+.note{background:var(--bg2);border:1px dashed var(--line);border-radius:14px;padding:12px 16px;color:var(--muted);font-size:14px;margin-top:-4px;margin-bottom:6px}
+mark{background:#3b3a10;color:#fff;border-radius:3px;padding:0 2px}
+.hide{display:none!important}
+.empty{color:var(--muted);text-align:center;padding:30px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tabs{width:100%}.tabs button{flex:1;padding:0 10px}.top{align-items:stretch}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><div class="kick">Smart Loan Approval System · Learning path</div><h1>Syllabus</h1>
+    <div class="sub" id="sub"></div></div>
+    <div class="tabs" role="tablist"><button data-t="genai" class="on" role="tab">GenAI</button><button data-t="agentic" role="tab">Agentic AI</button></div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search topics, e.g. LoRA, MCP, chunking">
+    <button class="chip on" data-f="all">All</button><button class="chip" data-f="built">Built</button><button class="chip" data-f="planned">Planned</button>
+    <button class="chip" id="tog">Collapse all</button>
+  </div>
+  <div id="list"></div>
+</div>
+<script>
+{
+const D={"mods": [{"no": 1, "name": "Text Preprocessing", "built": true, "topics": [[1, "Text Cleaning"], [2, "Regular Expressions"], [3, "Tokenization"], [4, "Stemming"], [5, "Lemmatization"], [6, "Spell Correction"], [7, "POS Tagging"], [8, "Named Entity Recognition (NER)"], [9, "Dependency Parsing and Chunking"], [10, "Text Similarity (Jaccard, Edit Distance)"], [11, "Sentiment Analysis Mini-Project"]]}, {"no": 2, "name": "Text to Numbers", "built": true, "topics": [[12, "Bag of Words"], [13, "N-grams"], [14, "One-Hot Encoding"], [15, "TF-IDF"], [16, "N-gram Language Model and Perplexity"], [17, "Word2Vec (CBOW, Skip-gram)"], [18, "GloVe and FastText"], [19, "Average Word2Vec"], [20, "Cosine Similarity"]]}, {"no": 3, "name": "Machine Learning for NLP", "built": true, "topics": [[21, "ML Pipeline for Text"], [22, "Naive Bayes"], [23, "Logistic Regression"], [24, "SVM"], [25, "Decision Tree and Random Forest"], [26, "Text Clustering (K-Means)"], [27, "Topic Modeling (LDA)"], [28, "Evaluation Metrics (Accuracy, Precision, Recall, F1, Confusion Matrix)"]]}, {"no": 4, "name": "Deep Learning for NLP", "built": true, "topics": [[29, "Neural Network Basics"], [30, "Loss Functions, Optimizers, Dropout, Regularization"], [31, "Text Classification with ANN"], [32, "Word Embedding Layer"], [33, "CNN for Text"], [34, "RNN"], [35, "LSTM"], [36, "GRU"], [37, "Bidirectional RNN and LSTM"], [38, "Seq2Seq (Encoder-Decoder)"], [39, "Attention Mechanism"], [40, "Transfer Learning (ELMo, ULMFiT)"], [41, "Machine Translation"], [42, "Text Summarization"], [43, "Question Answering"], [44, "Text Generation"]]}, {"no": 5, "name": "Transformers and LLMs", "built": false, "topics": [[45, "Self-Attention and Multi-Head Attention"], [46, "Positional Encoding"], [47, "Transformer Architecture"], [48, "BERT vs GPT (Encoder vs Decoder)"], [49, "GPT Architecture in Detail"], [50, "Subword Tokenizers (BPE, WordPiece)"], [51, "Tokenization in Practice (tiktoken, Token Counting and Cost)"], [52, "How LLMs Are Trained (Pre-training, Fine-tuning, RLHF)"], [53, "Mixture of Experts (MoE)"], [54, "LLM Parameters (Temperature, Top-k, Top-p, Context Window)"], [55, "Sampling Extras (Max Tokens, Stop Sequences, Repetition Penalties)"], [56, "Hugging Face Hub (Model Cards, Licences, Downloading Models)"], [57, "Hugging Face Pipelines"], [58, "LLM Evaluation (BLEU, ROUGE, Perplexity)"], [59, "Open-Source and Local LLMs (Llama, Ollama)"], [60, "Quantization"], [61, "Reasoning Models and Test-Time Compute"]]}, {"no": 6, "name": "Working with LLMs", "built": false, "topics": [[62, "LLM Landscape and Choosing a Model (Closed vs Open, Cost, Latency, Privacy)"], [63, "Using LLM APIs (OpenAI, Gemini, Claude)"], [64, "OpenAI-Compatible APIs and OpenRouter"], [65, "Prompt Engineering (Zero-shot, Few-shot, Chain-of-Thought)"], [66, "ReAct Prompting and Prompt Chaining"], [67, "Context Engineering and Long-Context Handling"], [68, "Structured Output (JSON, Pydantic)"], [69, "Function / Tool Calling"], [70, "Hallucination and Guardrails"], [71, "Prompt Injection and LLM Security"], [72, "PII Masking and Data Privacy in Prompts"], [73, "Responsible AI (Bias, Safety, Privacy, Ethics)"], [74, "LLM-as-a-Judge Evaluation"], [75, "Caching and Cost Optimization"], [76, "Multimodal Models (Vision, Speech with Whisper)"]]}, {"no": 7, "name": "Generative Models Beyond Text", "built": false, "topics": [[77, "Autoencoders and VAE"], [78, "GAN"], [79, "Diffusion Models and Stable Diffusion"]]}, {"no": 8, "name": "RAG", "built": false, "topics": [[80, "Embeddings and Vector Databases (FAISS, Chroma)"], [81, "Production Vector DBs (Pinecone, Qdrant, pgvector)"], [82, "Document Loading and Chunking"], [83, "Advanced Chunking (Parent-Child, Contextual Chunks, Metadata Filters)"], [84, "Document AI and OCR (PDFs, Scanned Files, Tables)"], [85, "Semantic Search"], [86, "Retrieval and Similarity Search"], [87, "RAG Pipeline"], [88, "Advanced RAG (Re-ranking, Hybrid Search, Query Rewriting)"], [89, "Conversational RAG (Chat History + Retrieval)"], [90, "Agentic and Corrective RAG"], [91, "GraphRAG and Knowledge Graphs"], [92, "Text-to-SQL and Chat with Databases"], [93, "Retrieval Metrics (Hit Rate, Recall@k, MRR) and DeepEval"], [94, "RAG Evaluation (Ragas)"]]}, {"no": 9, "name": "LLM Frameworks: LangChain and LlamaIndex", "built": false, "topics": [[95, "Models, Prompts and Output Parsers"], [96, "Chains (LCEL)"], [97, "Memory"], [98, "Retrievers"], [99, "Tools"], [100, "LlamaIndex Basics"], [101, "LangChain vs LlamaIndex vs Haystack"]]}, {"no": 10, "name": "Fine-Tuning", "built": false, "topics": [[102, "Fine-Tuning vs RAG vs Prompting"], [103, "Instruction Tuning"], [104, "PEFT Overview"], [105, "LoRA and QLoRA"], [106, "RLHF and DPO"]]}, {"no": 11, "name": "Agentic AI", "built": false, "topics": [[107, "Agents and ReAct"], [108, "Workflows vs Agents (When Not to Use Agents)"], [109, "Tool Design and the Tool-Calling Loop"], [110, "Agent Memory and Planning"], [111, "Planning and Reflection (Plan-and-Execute, Self-Critique)"], [112, "Long-Term Memory and Context Compaction"], [113, "Multi-Agent Systems"], [114, "Multi-Agent Patterns (Supervisor, Hierarchical, Handoffs)"], [115, "CrewAI and AutoGen"], [116, "Agent SDKs (OpenAI Agents SDK, Claude Agent SDK, Google ADK)"], [117, "MCP (Model Context Protocol)"], [118, "A2A Protocol (Agent-to-Agent)"], [119, "Coding Agents"], [120, "AI-Assisted Coding Tools (Claude Code, Cursor)"], [121, "Voice Agents (Speech-to-Text, LLM, Text-to-Speech)"], [122, "Agent Evaluation"], [123, "Red-Teaming and Adversarial Testing of Agents"]]}, {"no": 12, "name": "Deployment", "built": false, "topics": [[124, "FastAPI for GenAI"], [125, "Authentication and Security (JWT, API Keys, Role-Based Access)"], [126, "Streaming Responses"], [127, "Background Jobs and Queues (Celery, Redis)"], [128, "Streamlit and Gradio UIs"], [129, "Docker and Cloud Deployment"], [130, "MLOps Basics (CI/CD, Versioning, Logging)"], [131, "Regression Testing of Prompts and Agents in CI"], [132, "Scaling and Latency (Batching, Rate Limits, Load Handling)"], [133, "Inference Engineering (vLLM, Batching, Serving Open Models)"], [134, "Evaluation and Monitoring (LangSmith)"], [135, "Observability Tools (Langfuse, Helicone)"], [136, "Chatbot Capstone"], [137, "Final Capstone: Smart Loan Approval System"]]}], "lg": [{"n": "Agentic AI Fundamentals", "adv": false, "t": ["Introduction to Agentic AI using LangGraph", "Generative AI vs Agentic AI", "What is Agentic AI?", "LangChain vs LangGraph"]}, {"n": "LangGraph Fundamentals", "adv": false, "t": ["LangGraph Core Concepts", "State Management", "Nodes, Edges, START & END", "Reducers"]}, {"n": "Workflow Architectures", "adv": false, "t": ["Sequential Workflows", "Parallel Workflows", "Conditional Workflows", "Iterative Workflows"]}, {"n": "Building Intelligent Agents", "adv": false, "t": ["Tool Calling & Tool Integration", "Human-in-the-Loop", "Memory in LangGraph", "Streaming Responses", "Subgraphs", "Error Handling & Retry Mechanisms"]}, {"n": "Chatbot Development", "adv": false, "t": ["Building a Chatbot using LangGraph", "Persistence in LangGraph / Time Travel", "Building a Chatbot with UI using LangGraph & Streamlit"]}, {"n": "Practical Implementation", "adv": false, "t": ["Complete Multi-Agent AI System"]}, {"n": "Advanced Agentic AI", "adv": true, "t": ["Asynchronous & Bidirectional Communication", "Supervisor Architecture", "Multi-Agent Collaboration", "LangSmith & Observability", "Smart Loan Approval System — Complete End-to-End Flow"]}]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G=D.mods.filter(m=>m.no<=10), A=D.mods.filter(m=>m.no>=11);
+let lgN=0;const LG=D.lg.map((m,i)=>({no:i+1,name:m.n,built:true,lg:true,topics:m.t.map(t=>[++lgN,t])}));
+const TABS={
+ genai:{sub:'Generative AI from text basics to fine-tuning: NLP, deep learning, transformers, LLMs, RAG and frameworks.',
+   parts:[['Generative AI','Modules 1–10',G]]},
+ agentic:{sub:'Agents that think, use tools and work together: LangGraph, agent patterns, protocols, and deploying them to production.',
+   parts:[['LangGraph','Built in the Agentic AI tab',LG],['Agentic AI','Module 11',A.filter(m=>m.no===11)],['Deployment','Module 12 · for GenAI and agent apps',A.filter(m=>m.no===12)]]}
+};
+let tab='genai',filter='all',allOpen=true;
+function render(){
+  const T=TABS[tab],q=document.getElementById('q').value.trim().toLowerCase();
+  document.getElementById('sub').textContent=T.sub;
+  const mods=T.parts.flatMap(p=>p[2]),tot=mods.reduce((a,m)=>a+m.topics.length,0),built=mods.filter(m=>m.built).reduce((a,m)=>a+m.topics.length,0);
+  document.getElementById('stats').innerHTML=[['Topics',tot],['Modules',mods.length],['Built',built],['Planned',tot-built]].map(([k,v],i)=>
+    `<div class="stat"><small>${k}</small><span class="big">${v}</span>${i===2?`<div class="bar"><i style="width:${Math.round(built/tot*100)}%"></i></div>`:''}</div>`).join('');
+  let html='',shown=0;
+  T.parts.forEach(([title,sub,ms])=>{
+    let cards='';
+    ms.forEach(m=>{
+      if(filter==='built'&&!m.built||filter==='planned'&&m.built)return;
+      const tops=m.topics.filter(t=>!q||t[1].toLowerCase().includes(q)||m.name.toLowerCase().includes(q));
+      if(!tops.length)return; shown+=tops.length;
+      const hl=s=>{const e=esc(s);if(!q)return e;const i=s.toLowerCase().indexOf(q);return i<0?e:esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length));};
+      const range=m.lg?`${m.topics.length} topics`:`Topics ${m.topics[0][0]}–${m.topics[m.topics.length-1][0]} · ${m.topics.length} topics`;
+      cards+=`<div class="mod${m.built?' built':''}${allOpen||q?' open':''}"><button class="mh" aria-expanded="${allOpen||!!q}"><div class="num"><small>${m.lg?'PART':'MOD'}</small>${m.no}</div>
+        <div class="mt"><b>${esc(m.name)}</b><span>${range}</span></div><span class="pill ${m.built?'ok':'pl'}">${m.built?'Built':'Planned'}</span><span class="chev">›</span></button>
+        <ol>${tops.map(t=>`<li class="${m.built?'done':''}"><i>${m.lg?'':t[0]}</i><span>${hl(t[1])}</span>${m.built?'<em>✓</em>':''}</li>`).join('')}</ol></div>`;
+    });
+    if(cards)html+=`<div class="part"><h2>${esc(title)}</h2><span>${esc(sub)}</span></div>${title==='LangGraph'?'<div class="note">These 27 topics are already built as the Agentic AI tab of the learning site. Module 11 below adds the wider agent topics without repeating LangGraph.</div>':''}<div class="grid">${cards}</div>`;
+  });
+  document.getElementById('list').innerHTML=html||'<div class="empty">No topics match your search.</div>';
+  document.querySelectorAll('.mh').forEach(b=>b.onclick=()=>{const m=b.parentElement;m.classList.toggle('open');b.setAttribute('aria-expanded',m.classList.contains('open'));});
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));try{history.replaceState(null,'','#'+tab)}catch(e){}render();});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));render();});
+document.getElementById('q').oninput=render;
+document.getElementById('tog').onclick=e=>{allOpen=!allOpen;e.target.textContent=allOpen?'Collapse all':'Expand all';render();};
+if(location.hash==='#agentic')document.querySelector('[data-t="agentic"]').click();else render();
+}
+</script>
+</body>
+</html>
