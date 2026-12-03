@@ -97,11 +97,19 @@ document.getElementById("csv").onclick = () => {
     .concat(users.map(u => [u.name, u.email, u.status, fmt(u.requestedAt), fmt(u.lastSeen), prog[u.id] || 0, TOTAL].map(q).join(",")));
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + L.join("\r\n")], { type: "text/csv" })); a.download = "genai-atlas-users.csv"; a.click();
 };
+let unsubs = [], curUid = null;
+function stop() { unsubs.forEach(u => u()); unsubs = []; }
+function listen() {
+  stop();
+  unsubs.push(onSnapshot(collection(db, "users"), s => { users = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); },
+    () => { app.innerHTML = '<div class="empty">Reconnecting…</div>'; setTimeout(() => { if (curUid) listen(); }, 2500); }));
+  unsubs.push(onSnapshot(collection(db, "progress"), s => { prog = {}; s.docs.forEach(d => prog[d.id] = d.data().count || Object.keys(d.data().done || {}).length); render(); }, () => {}));
+}
 window.onAuthReady = ({ user, isAdmin }) => {
-  if (window.__adminStarted) return; window.__adminStarted = true; me = user.uid;
+  if (curUid === user.uid) return;
+  curUid = user.uid; me = user.uid; stop();
   if (!isAdmin) { app.innerHTML = `<div class="deny"><h1>Owner only</h1><p>This page is only for the site owner.</p></div>`; return; }
-  onSnapshot(collection(db, "users"), s => { users = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, () => { app.innerHTML = '<div class="empty">Could not load users. Check that the database rules are published.</div>'; });
-  onSnapshot(collection(db, "progress"), s => { prog = {}; s.docs.forEach(d => prog[d.id] = d.data().count || Object.keys(d.data().done || {}).length); render(); });
+  listen();
 };
 </script>
 </body>
