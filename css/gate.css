@@ -35,3 +35,6 @@ html.gated body{overflow:hidden}
 .uchip .ub{flex:none;font:600 11.5px inherit;font-family:inherit;color:#c3cbe8;background:#121b36;border:1px solid #2b3a68;border-radius:8px;padding:5px 8px;cursor:pointer;text-decoration:none}
 .uchip .ub:hover{color:#fff;border-color:#5b8cff}
 #side .uchip{margin:10px 12px}
+.idle-warn{position:fixed;right:20px;bottom:20px;z-index:9998;display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:440px;padding:14px 16px;border-radius:14px;border:1px solid rgba(251,191,36,.45);background:#121b36;color:#eef2ff;box-shadow:0 18px 50px rgba(0,0,0,.5);font:14px "Segoe UI",Inter,system-ui,Arial,sans-serif}
+.idle-warn b{color:#fbbf24}.idle-warn span{flex:1 1 200px;color:#c3cbe8;font-size:13px}
+.idle-warn button{height:34px;padding:0 14px;border:0;border-radius:9px;background:linear-gradient(135deg,#5b8cff,#9b6bff);color:#fff;font-weight:600;cursor:pointer}
