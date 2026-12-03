@@ -123,6 +123,7 @@ let unsubUser = null;
 show("loading");
 onAuthStateChanged(auth, async user => {
   if (unsubUser) { unsubUser(); unsubUser = null; }
+  document.querySelectorAll(".uchip").forEach(c => c.remove());
   if (!user) { progRef = null; show("login"); return; }
   const isAdmin = (user.email || "").toLowerCase() === ADMIN && user.emailVerified;
   const uref = doc(db, "users", user.uid);
