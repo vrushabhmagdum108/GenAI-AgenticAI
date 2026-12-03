@@ -117,15 +117,14 @@ let profUser = null, profAdmin = false, profSince = null;
 function doneCount() { return Object.keys(readLocal().done || {}).length; }
 function chip(u, isAdmin, since) {
   profUser = u; profAdmin = isAdmin; profSince = since;
-  const host = document.querySelector("aside#sidebar") || document.querySelector("aside.xs") || document.querySelector("#side");
-  if (!host) return;
-  host.querySelectorAll(".uchip").forEach(c => c.remove());
+  const host = document.body; document.body.classList.add("has-uchip");
+  document.querySelectorAll(".uchip").forEach(c => c.remove());
   const av = u.photoURL ? `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : `<span class="ua">${esc((u.displayName || u.email)[0].toUpperCase())}</span>`;
   const c = document.createElement("div"); c.className = "uchip";
-  c.innerHTML = `<button class="u-row" aria-expanded="false" aria-label="Open profile">${av}<div class="ut"><b>${esc(u.displayName || "Signed in")}</b><span class="role ${isAdmin ? "adm" : ""}">${isAdmin ? "Admin" : "User"}</span></div><svg class="u-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg></button>
+  c.innerHTML = `<button class="u-row" aria-expanded="false" aria-label="Open profile">${av}<div class="ut"><b>${esc(u.displayName || "Signed in")}</b><span class="role ${isAdmin ? "adm" : ""}">${isAdmin ? "Admin" : "User"}</span></div><svg class="u-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
   <div class="u-pop" hidden><div class="u-head">${av}<div><b>${esc(u.displayName || "")}</b><span>${esc(u.email)}</span></div></div>
    <dl><dt>Role</dt><dd><span class="role ${isAdmin ? "adm" : ""}">${isAdmin ? "Admin (owner)" : "User"}</span></dd>
-   <dt>Access</dt><dd class="ok">Approved</dd><dt>Member since</dt><dd>${since ? esc(since) : "—"}</dd>
+   <dt>Access</dt><dd class="u-ok">Approved</dd><dt>Member since</dt><dd>${since ? esc(since) : "—"}</dd>
    <dt>Topics completed</dt><dd><b class="u-done">${doneCount()}</b> / 164</dd><dt>Auto sign-out</dt><dd>After 60 min of inactivity</dd></dl>
    <div class="u-acts">${isAdmin ? `<a class="ub" href="${ROOT}pages/admin.html">Admin page</a>` : ""}<a class="ub" href="${ROOT}pages/syllabus.html">My progress</a><button class="ub out" id="uOut">Sign out</button></div></div>`;
   host.appendChild(c);
@@ -165,7 +164,7 @@ if (okUid) open(); else show("loading");
 setTimeout(() => { if (!settled && !okUid) show("error", { msg: "This is taking longer than usual. Check your internet connection, then refresh the page." }); }, 15000);
 onAuthStateChanged(auth, async user => {
   if (unsubUser) { unsubUser(); unsubUser = null; }
-  document.querySelectorAll(".uchip").forEach(c => c.remove());
+  document.querySelectorAll(".uchip").forEach(c => c.remove()); document.body.classList.remove("has-uchip");
   if (unsubProg) { unsubProg(); unsubProg = null; } clearTimeout(pushT);
   settled = true;
   if (user && lastActive() && Date.now() - lastActive() >= IDLE_MS) { idleSignedOut = true; localStorage.removeItem(OKEY); idleUser = null; await signOut(auth); return; }
