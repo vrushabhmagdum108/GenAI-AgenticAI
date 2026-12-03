@@ -25,11 +25,12 @@ const DKEY='genai_syllabus137_v1';
 const did=n=>(track==='genai'?'t':'lg')+n;
 function doneMap(){try{return (JSON.parse(localStorage.getItem(DKEY)||'{}').done)||{};}catch(e){return {};}}
 function isDone(n){return !!doneMap()[did(n)];}
-function setDone(n,v){try{const o=JSON.parse(localStorage.getItem(DKEY)||'{}');o.done=o.done||{};if(v)o.done[did(n)]=1;else delete o.done[did(n)];localStorage.setItem(DKEY,JSON.stringify(o));}catch(e){} updateNav(current); paintDone();}
+function setDone(n,v){try{const o=JSON.parse(localStorage.getItem(DKEY)||'{}');o.done=o.done||{};if(v)o.done[did(n)]=1;else delete o.done[did(n)];o.ts=Date.now();localStorage.setItem(DKEY,JSON.stringify(o));}catch(e){} if(window.PROGRESS)window.PROGRESS.save(); updateNav(current); paintDone();}
 function paintDone(){const d=isDone(current),b=$('#doneBtn'),c=$('#doneCard');
   if(b){b.classList.toggle('on',d);b.querySelector('.lbl').textContent=d?'Completed':'Mark as done';b.setAttribute('aria-pressed',d);}
   if(c){c.classList.toggle('on',d);c.querySelector('b').textContent=d?'Topic completed':'Finished this topic?';c.querySelector('p').textContent=d?'It is ticked in your Syllabus tracker. Click again to undo.':'Mark it as done. It is saved here and in your Syllabus tracker.';c.querySelector('button span').textContent=d?'Completed':'Mark as done';}}
 window.addEventListener('storage',e=>{if(e.key===DKEY){updateNav(current);paintDone();}});
+if(window.PROGRESS)window.PROGRESS.initFolder(false);
 let current=1;
 function setTrack(k){
   if(!TRACKS[k]) k='genai';
