@@ -1,0 +1,23 @@
+AI Visual Learning - GenAI & Agentic AI
+=======================================
+Open index.html in any browser (no internet or server needed).
+
+To run the Python code from the GenAI tab on your computer:
+
+  pip install nltk spacy textblob scikit-learn pandas numpy gensim
+  pip install torch transformers sentencepiece sentence-transformers
+  python -m spacy download en_core_web_sm
+  python -c "import nltk; [nltk.download(p) for p in ['punkt','punkt_tab','stopwords','wordnet','omw-1.4','averaged_perceptron_tagger_eng','vader_lexicon']]"
+
+Module 2 (GloVe topics) downloads the 66 MB "glove-wiki-gigaword-50" vectors
+automatically the first time you run gensim.downloader.load(...).
+
+Sample data files (copy them into the same folder as your Python script):
+  data/loan_sms.py        - 40 bank SMS + 15 complaints (Module 3, topic 40)
+  data/loan_sms_large.py  - about 400 bank SMS (Module 4)
+  data/dl_common.py       - helper functions used by Module 4 code
+
+Module 4 topics 40-44 download pre-trained models from Hugging Face the first
+time they run (about 0.3-1.6 GB each). Note: transformers version 5 removed the
+old translation / summarization / question-answering pipelines, so this code
+uses AutoModel classes and generate(), which work on current versions.
