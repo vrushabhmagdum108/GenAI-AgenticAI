@@ -2389,7 +2389,7 @@ function renderOverview(){
   <h2 class="sec">Enterprise Agentic AI Architecture Lab</h2>
   <p class="lead">Live simulators that show how enterprise multi-agent AI applications work inside. Each project uses the same simple pattern: <b>4 agents + 1 human approval</b>, orchestrated by LangGraph.</p>
   <div class="grid g4">
-   ${PROJECTS.map(p=>`<div class="card${p===P?' hi':''}"><div class="k">Project ${p.num} · Live</div><h3>${esc(p.name)}</h3><p>${esc(p.domain)}</p><div style="height:12px"></div><button class="btn${p===P?' pri':''}" data-p="${p.id}">${svgIco('play')}Open project</button></div>`).join('')}
+   ${PROJECTS.map(p=>`<div class="card${p===P?' hi':''}" style="display:flex;flex-direction:column"><div class="k">Project ${p.num} · Live</div><h3>${esc(p.name)}</h3><p>${esc(p.domain)}</p><div style="flex:1;min-height:12px"></div><button class="btn${p===P?' pri':''}" style="align-self:flex-start" data-p="${p.id}">${svgIco('play')}Open project</button></div>`).join('')}
    ${UPCOMING.map(u=>`<div class="card" style="opacity:.6"><div class="k">Project ${u[0]} · Upcoming</div><h3>${esc(u[1])}</h3><p>Not implemented yet.</p></div>`).join('')}
   </div>
   <div class="sp"></div><h2 class="sec">How to use this lab</h2><p class="lead">Recommended order for learning and practising your explanation.</p>
