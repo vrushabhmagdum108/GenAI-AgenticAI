@@ -18,6 +18,7 @@ const ADMIN = "vrushabhmagdum108@gmail.com";
 const SITE = "GenAI Atlas";
 const PKEY = "genai_syllabus137_v1";          // same key the tracker and topic pages use
 const UKEY = "genai_atlas_uid";               // which user the local copy belongs to
+const OKEY = "genai_atlas_ok";                // uid last seen as approved: lets the page open at once on return visits
 const IN_PAGES = /\/pages\//.test(location.pathname);
 const ROOT = IN_PAGES ? "../" : "";
 
@@ -122,13 +123,17 @@ function chip(u, isAdmin) {
 }
 
 /* ---------- main flow ---------- */
-let unsubUser = null;
-show("loading");
+let unsubUser = null, settled = false;
+const okUid = localStorage.getItem(OKEY);
+if (okUid) open(); else show("loading");
+setTimeout(() => { if (!settled && !okUid) show("error", { msg: "This is taking longer than usual. Check your internet connection, then refresh the page." }); }, 15000);
 onAuthStateChanged(auth, async user => {
   if (unsubUser) { unsubUser(); unsubUser = null; }
   document.querySelectorAll(".uchip").forEach(c => c.remove());
   if (unsubProg) { unsubProg(); unsubProg = null; } clearTimeout(pushT);
-  if (!user) { progRef = null; show("login"); return; }
+  settled = true;
+  if (!user) { progRef = null; localStorage.removeItem(OKEY); show("login"); return; }
+  if (localStorage.getItem(OKEY) === user.uid) { open(); }
   const isAdmin = (user.email || "").toLowerCase() === ADMIN && user.emailVerified;
   const uref = doc(db, "users", user.uid);
   try {
@@ -139,15 +144,15 @@ onAuthStateChanged(auth, async user => {
     }
     if (isAdmin && (!s.exists() || s.data().status !== "approved")) await updateDoc(uref, { status: "approved", decidedAt: serverTimestamp() });
     else if (s.exists()) updateDoc(uref, { name: user.displayName || "", photo: user.photoURL || "", lastSeen: serverTimestamp() }).catch(() => {});
-  } catch (e) { show("error", { user, msg: "Could not reach the database. Check your internet connection and refresh." }); return; }
+  } catch (e) { if (localStorage.getItem(OKEY) === user.uid) return; show("error", { user, msg: "Could not reach the database. Check your internet connection and refresh." }); return; }
   let started = false;
   unsubUser = onSnapshot(uref, async s => {
     const st = s.exists() ? s.data().status : "pending";
     if (st === "approved") {
-      if (!started) { started = true; try { await startSync(user.uid); } catch (e) {} chip(user, isAdmin); }
-      open();
+      localStorage.setItem(OKEY, user.uid); open();
+      if (!started) { started = true; chip(user, isAdmin); try { await startSync(user.uid); } catch (e) {} }
       if (window.onAuthReady) window.onAuthReady({ user, isAdmin, db });
-    } else { started = false; progRef = null; if (unsubProg) { unsubProg(); unsubProg = null; } show(st === "rejected" ? "rejected" : "pending", { user }); }
+    } else { started = false; progRef = null; localStorage.removeItem(OKEY); if (unsubProg) { unsubProg(); unsubProg = null; } show(st === "rejected" ? "rejected" : "pending", { user }); }
   }, () => show("error", { user }));
 });
 export { auth, db };
