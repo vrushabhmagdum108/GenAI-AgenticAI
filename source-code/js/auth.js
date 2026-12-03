@@ -112,18 +112,32 @@ async function startSync(uid) {
   });
 }
 
-/* ---------- signed-in chip in the sidebar ---------- */
-function chip(u, isAdmin) {
+/* ---------- profile card, pinned to the bottom of the sidebar on every page ---------- */
+let profUser = null, profAdmin = false, profSince = null;
+function doneCount() { return Object.keys(readLocal().done || {}).length; }
+function chip(u, isAdmin, since) {
+  profUser = u; profAdmin = isAdmin; profSince = since;
   const host = document.querySelector("aside#sidebar") || document.querySelector("aside.xs") || document.querySelector("#side");
-  if (!host || host.querySelector(".uchip")) return;
+  if (!host) return;
+  host.querySelectorAll(".uchip").forEach(c => c.remove());
+  const av = u.photoURL ? `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : `<span class="ua">${esc((u.displayName || u.email)[0].toUpperCase())}</span>`;
   const c = document.createElement("div"); c.className = "uchip";
-  c.innerHTML = `${u.photoURL ? `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : `<span class="ua">${esc((u.displayName || u.email)[0].toUpperCase())}</span>`}
-    <div class="ut"><b>${esc(u.displayName || "Signed in")}</b><span>${esc(u.email)}</span></div>
-    ${isAdmin ? `<a class="ub" href="${ROOT}pages/admin.html" title="Admin: approve users">Admin</a>` : ""}<button class="ub" id="uOut" title="Sign out">Sign out</button>`;
+  c.innerHTML = `<button class="u-row" aria-expanded="false" aria-label="Open profile">${av}<div class="ut"><b>${esc(u.displayName || "Signed in")}</b><span class="role ${isAdmin ? "adm" : ""}">${isAdmin ? "Admin" : "User"}</span></div><svg class="u-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg></button>
+  <div class="u-pop" hidden><div class="u-head">${av}<div><b>${esc(u.displayName || "")}</b><span>${esc(u.email)}</span></div></div>
+   <dl><dt>Role</dt><dd><span class="role ${isAdmin ? "adm" : ""}">${isAdmin ? "Admin (owner)" : "User"}</span></dd>
+   <dt>Access</dt><dd class="ok">Approved</dd><dt>Member since</dt><dd>${since ? esc(since) : "—"}</dd>
+   <dt>Topics completed</dt><dd><b class="u-done">${doneCount()}</b> / 164</dd><dt>Auto sign-out</dt><dd>After 60 min of inactivity</dd></dl>
+   <div class="u-acts">${isAdmin ? `<a class="ub" href="${ROOT}pages/admin.html">Admin page</a>` : ""}<a class="ub" href="${ROOT}pages/syllabus.html">My progress</a><button class="ub out" id="uOut">Sign out</button></div></div>`;
   host.appendChild(c);
+  const row = c.querySelector(".u-row"), pop = c.querySelector(".u-pop");
+  row.onclick = e => { e.stopPropagation(); const o = pop.hidden; pop.hidden = !o; row.setAttribute("aria-expanded", o); if (o) c.querySelector(".u-done").textContent = doneCount(); };
+  document.addEventListener("click", e => { if (!c.contains(e.target)) { pop.hidden = true; row.setAttribute("aria-expanded", false); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { pop.hidden = true; row.setAttribute("aria-expanded", false); } });
   c.querySelector("#uOut").onclick = () => signOut(auth);
 }
-
+window.addEventListener("progress-remote", () => { const d = document.querySelector(".uchip .u-done"); if (d) d.textContent = doneCount(); });
+// the Projects Lab redraws its sidebar: put the card back when that happens
+new MutationObserver(() => { if (profUser && !document.querySelector(".uchip")) chip(profUser, profAdmin, profSince); }).observe(document.body, { childList: true, subtree: true });
 
 /* ---------- sign out after 60 minutes of inactivity (any tab's activity counts) ---------- */
 let idleUser = null, warnEl = null, lastWrite = 0;
@@ -174,7 +188,7 @@ onAuthStateChanged(auth, async user => {
     const st = s.exists() ? s.data().status : "pending";
     if (st === "approved") {
       localStorage.setItem(OKEY, user.uid); open();
-      if (!started) { started = true; chip(user, isAdmin); try { await startSync(user.uid); } catch (e) {} }
+      if (!started) { started = true; const ra = s.data() && s.data().requestedAt; chip(user, isAdmin, ra && ra.toDate ? ra.toDate().toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" }) : null); try { await startSync(user.uid); } catch (e) {} }
       if (window.onAuthReady) window.onAuthReady({ user, isAdmin, db });
     } else { started = false; progRef = null; localStorage.removeItem(OKEY); if (unsubProg) { unsubProg(); unsubProg = null; } show(st === "rejected" ? "rejected" : "pending", { user }); }
   }, () => show("error", { user }));
