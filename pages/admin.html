@@ -6,8 +6,8 @@
 <title>Admin — GenAI Atlas</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <script>try{if(!localStorage.getItem("genai_atlas_ok")||Date.now()-(+localStorage.getItem("genai_atlas_last")||0)>36e5)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
-<link rel="stylesheet" href="../css/gate.css?v=11">
-<link rel="stylesheet" href="../css/shell.css?v=11">
+<link rel="stylesheet" href="../css/gate.css?v=12">
+<link rel="stylesheet" href="../css/shell.css?v=12">
 <style>
 :root{--bg:#060a17;--bg2:#0a1022;--panel:#0d1428;--panel2:#121b36;--panel3:#18234a;--line:#1c2747;--line2:#2b3a68;--text:#eef2ff;--soft:#c3cbe8;--muted:#8a95bd;--dim:#5a6590;
 --blue:#5b8cff;--green:#34d399;--amber:#fbbf24;--red:#fb7185;--grad:linear-gradient(135deg,#5b8cff 0%,#9b6bff 100%);
@@ -48,6 +48,7 @@ h1{font-size:32px;line-height:1.1;margin:6px 0 8px;letter-spacing:-.3px}
 .ok:focus-visible,.no:focus-visible,.tb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .you{font-size:12px;color:var(--dim)}
 .empty{padding:40px;text-align:center;color:var(--muted)}
+.note{margin-top:24px;padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px}.note.approved{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#34d399}.note.rejected{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.4);color:#fb7185}
 .deny{max-width:520px;margin:80px auto;text-align:center;color:var(--muted)}
 @media(max-width:900px){main{padding:0 16px 50px}.topbar{margin:0 -16px;padding:10px 16px 10px 64px}html body.xs-page{padding-top:0}.stats{grid-template-columns:1fr 1fr}
  .row{grid-template-columns:1fr auto;}.row.h{display:none}.row .pg,.row .dt{grid-column:1/-1}}
@@ -56,13 +57,13 @@ h1{font-size:32px;line-height:1.1;margin:6px 0 8px;letter-spacing:-.3px}
 </head>
 <body>
 <div id="gate"></div>
-<script src="../js/shell.js?v=11"></script>
+<script src="../js/shell.js?v=12"></script>
 <main>
   <div class="topbar"><div class="crumb">Admin › <b>Access requests</b></div><button class="tb" id="csv">Download CSV</button></div>
   <div id="app"><div class="empty">Loading…</div></div>
 </main>
 <script type="module">
-import { db } from "../js/auth.js?v=11";
+import { db } from "../js/auth.js?v=12";
 import { collection, onSnapshot, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const TOTAL = 164;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -73,7 +74,7 @@ function render() {
   const c = k => users.filter(u => u.status === k).length;
   const list = users.filter(u => filter === "all" || u.status === filter)
     .sort((a, b) => (b.requestedAt?.seconds || 0) - (a.requestedAt?.seconds || 0));
-  app.innerHTML = `<div class="kick">GenAI Atlas · Owner</div><h1>Access requests</h1><p class="sub">Approve or reject people who signed in. Approved users enter the site at once; rejected users see "Approval failed".</p>
+  app.innerHTML = banner + `<div class="kick">GenAI Atlas · Owner</div><h1>Access requests</h1><p class="sub">Approve or reject people who signed in. Approved users enter the site at once; rejected users see "Approval failed".</p>
   <div class="stats"><div class="stat p"><small>Awaiting approval</small><b>${c("pending")}</b></div><div class="stat a"><small>Approved</small><b>${c("approved")}</b></div>
    <div class="stat r"><small>Rejected</small><b>${c("rejected")}</b></div><div class="stat"><small>All users</small><b>${users.length}</b></div></div>
   <div class="fl">${[["pending", "Awaiting"], ["approved", "Approved"], ["rejected", "Rejected"], ["all", "All"]].map(([k, t]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${t}</button>`).join("")}</div>
@@ -105,11 +106,23 @@ function listen() {
     () => { app.innerHTML = '<div class="empty">Reconnecting…</div>'; setTimeout(() => { if (curUid) listen(); }, 2500); }));
   unsubs.push(onSnapshot(collection(db, "progress"), s => { prog = {}; s.docs.forEach(d => prog[d.id] = d.data().count || Object.keys(d.data().done || {}).length); render(); }, () => {}));
 }
+/* one-click links from the request email: admin.html#approve=<uid> or #reject=<uid> */
+let banner = "";
+async function fromEmail() {
+  const m = location.hash.match(/^#(approve|reject)=([A-Za-z0-9_-]+)$/); if (!m) return;
+  const status = m[1] === "approve" ? "approved" : "rejected";
+  try { await updateDoc(doc(db, "users", m[2]), { status, decidedAt: serverTimestamp() });
+        banner = `<div class="note ${status}">${status === "approved" ? "✓ Approved" : "✕ Rejected"} from the email link. The user's screen updates automatically.</div>`;
+        filter = status; }
+  catch (e) { banner = '<div class="note rejected">That request could not be found. It may have been removed.</div>'; }
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  render();
+}
 window.onAuthReady = ({ user, isAdmin }) => {
   if (curUid === user.uid) return;
   curUid = user.uid; me = user.uid; stop();
   if (!isAdmin) { app.innerHTML = `<div class="deny"><h1>Owner only</h1><p>This page is only for the site owner.</p></div>`; return; }
-  listen();
+  listen(); fromEmail();
 };
 </script>
 </body>
