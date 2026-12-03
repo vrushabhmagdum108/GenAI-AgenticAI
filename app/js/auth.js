@@ -77,7 +77,7 @@ function notifyOwner(u) {
 }
 
 /* ---------- progress sync: localStorage <-> Firestore progress/{uid} ---------- */
-let progRef = null, pushT = null, lastPushed = "";
+let progRef = null, pushT = null, lastPushed = "", unsubProg = null;
 function readLocal() { try { return JSON.parse(localStorage.getItem(PKEY) || "{}"); } catch (e) { return {}; } }
 function writeLocal(done, ts) {
   const o = readLocal(); o.done = done || {}; o.ts = ts || Date.now();
@@ -99,7 +99,10 @@ async function startSync(uid) {
   else if (!sameUser) { writeLocal({}, Date.now()); pushNow(); }
   else pushNow();
   localStorage.setItem(UKEY, uid);
-  onSnapshot(progRef, s => {
+  if (unsubProg) unsubProg();
+  const myRef = progRef;
+  unsubProg = onSnapshot(myRef, s => {
+    if (progRef !== myRef) return;
     if (!s.exists() || s.metadata.hasPendingWrites) return;
     const d = s.data(), key = JSON.stringify(d.done || {});
     if (key !== JSON.stringify(readLocal().done || {})) { lastPushed = key; writeLocal(d.done, d.ts); }
@@ -124,6 +127,7 @@ show("loading");
 onAuthStateChanged(auth, async user => {
   if (unsubUser) { unsubUser(); unsubUser = null; }
   document.querySelectorAll(".uchip").forEach(c => c.remove());
+  if (unsubProg) { unsubProg(); unsubProg = null; } clearTimeout(pushT);
   if (!user) { progRef = null; show("login"); return; }
   const isAdmin = (user.email || "").toLowerCase() === ADMIN && user.emailVerified;
   const uref = doc(db, "users", user.uid);
@@ -143,7 +147,7 @@ onAuthStateChanged(auth, async user => {
       if (!started) { started = true; try { await startSync(user.uid); } catch (e) {} chip(user, isAdmin); }
       open();
       if (window.onAuthReady) window.onAuthReady({ user, isAdmin, db });
-    } else { started = false; progRef = null; show(st === "rejected" ? "rejected" : "pending", { user }); }
+    } else { started = false; progRef = null; if (unsubProg) { unsubProg(); unsubProg = null; } show(st === "rejected" ? "rejected" : "pending", { user }); }
   }, () => show("error", { user }));
 });
 export { auth, db };
