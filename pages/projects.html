@@ -7,11 +7,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1629'/%3E%3Cpath d='M9 22l7-12 7 12z' fill='none' stroke='%236d8cff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='18' r='2' fill='%2334d399'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#0a0f1d; --bg2:#0d1324; --panel:#101729; --panel2:#131b31; --line:#1e2842; --line2:#2a3555;
-  --text:#e7eaf3; --muted:#8a93a9; --dim:#5f6880;
-  --accent:#6d8cff; --accent2:#4f6fe8; --green:#34d399; --amber:#fbbf24; --red:#f87171; --violet:#a78bfa; --cyan:#22d3ee;
+  --bg:#060a17; --bg2:#0a1022; --panel:#0d1428; --panel2:#121b36; --line:#1c2747; --line2:#2b3a68;
+  --text:#eef2ff; --muted:#8a95bd; --dim:#5a6590;
+  --accent:#5b8cff; --accent2:#4a78f0; --green:#34d399; --amber:#fbbf24; --red:#f87171; --violet:#a78bfa; --cyan:#22d3ee;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-  --sans:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --sans:"Segoe UI Variable Text","Segoe UI",Inter,ui-sans-serif,system-ui,-apple-system,Roboto,Arial,sans-serif;
   --r:12px;
 }
 *{box-sizing:border-box}
@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-famil
 button{font-family:inherit}
 a{color:var(--accent)}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#1f2944;border-radius:8px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
-.app{display:grid;grid-template-columns:262px 1fr;height:calc(100vh - 47px);overflow:hidden}
+.app{display:grid;grid-template-columns:304px 1fr;height:100vh;overflow:hidden}
 
 /* ---------- sidebar ---------- */
 .side{background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto}
@@ -352,8 +352,8 @@ body.compact .phead .row1{margin-bottom:4px}
 @media (max-width:1250px){.ws{grid-template-columns:minmax(0,1fr) 300px}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.rag-ws{grid-template-columns:1fr}.rag-side{border-left:0;border-top:1px solid var(--line)}}
 @media (max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.ws{grid-template-columns:1fr;grid-template-rows:62vh 220px auto}.insp{grid-column:1;grid-row:3}.g2,.g3,.g4{grid-template-columns:1fr}.lane.l1,.lane.l2{grid-template-columns:1fr 1fr}}
 </style>
-</head>
-<body><style>.xnav{position:relative;z-index:9999;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 14px;background:#0b1020;border-bottom:1px solid #222b45;font:600 13px Inter,"Segoe UI",Arial,sans-serif}.xnav a{color:#aab4d4;text-decoration:none;padding:7px 12px;border-radius:9px}.xnav a:hover{background:#1a2340;color:#fff}.xnav a.on{background:linear-gradient(135deg,#5b8cff,#8b5cf6);color:#fff}.xnav b{color:#fff;margin-right:8px;font-size:14px;white-space:nowrap}.xnav{flex-wrap:nowrap;overflow-x:auto}.xnav a{white-space:nowrap;flex:none}@media(max-width:600px){.xnav b{display:none}}</style><nav class="xnav"><b>AI Visual Learning</b><a href="../index.html#genai">GenAI</a><a href="../index.html#agentic">Agentic AI</a><a href="projects.html" class="on">Projects Lab</a><a href="projects-list.html">Project List</a><a href="syllabus.html">Syllabus</a><a href="tracker.html">30-Day Tracker</a></nav>
+<style>#side>.brand{display:none!important}#side{background:linear-gradient(180deg,rgba(10,16,34,.97),rgba(7,11,24,.97))}</style><link rel="stylesheet" href="../css/shell.css"><script>window.XS={tab:"projects",course:"Course: <b>Projects Lab</b> · 4 live projects",nav:[{group:'Projects',tag:'P',items:[{label:'Projects Lab (4 live projects)',href:'projects.html',on:true},{label:'Project list (8 solutions)',href:'projects-list.html',on:false}]}],into:'#side'};</script></head>
+<body>
 <div class="app">
   <aside class="side" id="side"></aside>
   <main class="main">
@@ -2775,5 +2775,5 @@ function renderInterview(){
   P=PROJECTS.find(p=>p.id===pid); renderShell(); renderViews(); show(v);
 })();
 </script>
-</body>
+<script src="../js/shell.js"></script></body>
 </html>
