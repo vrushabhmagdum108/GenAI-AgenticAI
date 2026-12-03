@@ -20,6 +20,16 @@ const ic=n=>`<svg class="icon" viewBox="0 0 24 24">${ICON[n]}</svg>`;
 
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 let visited=new Set();
+/* done marks: shared with the Syllabus tracker page (same localStorage key and topic ids) */
+const DKEY='genai_syllabus137_v1';
+const did=n=>(track==='genai'?'t':'lg')+n;
+function doneMap(){try{return (JSON.parse(localStorage.getItem(DKEY)||'{}').done)||{};}catch(e){return {};}}
+function isDone(n){return !!doneMap()[did(n)];}
+function setDone(n,v){try{const o=JSON.parse(localStorage.getItem(DKEY)||'{}');o.done=o.done||{};if(v)o.done[did(n)]=1;else delete o.done[did(n)];localStorage.setItem(DKEY,JSON.stringify(o));}catch(e){} updateNav(current); paintDone();}
+function paintDone(){const d=isDone(current),b=$('#doneBtn'),c=$('#doneCard');
+  if(b){b.classList.toggle('on',d);b.querySelector('.lbl').textContent=d?'Completed':'Mark as done';b.setAttribute('aria-pressed',d);}
+  if(c){c.classList.toggle('on',d);c.querySelector('b').textContent=d?'Topic completed':'Finished this topic?';c.querySelector('p').textContent=d?'It is ticked in your Syllabus tracker. Click again to undo.':'Mark it as done. It is saved here and in your Syllabus tracker.';c.querySelector('button span').textContent=d?'Completed':'Mark as done';}}
+window.addEventListener('storage',e=>{if(e.key===DKEY){updateNav(current);paintDone();}});
 let current=1;
 function setTrack(k){
   if(!TRACKS[k]) k='genai';
@@ -41,17 +51,19 @@ function buildNav(){
     m.topics.forEach(n=>{
       const t=TOPICS[n-1], b=document.createElement('button');
       b.className='nav-item'; b.dataset.n=n;
-      b.innerHTML=`<span class="n">${String(n).padStart(2,'0')}</span><span>${esc(t.title)}${t.capstone?'<i class="cap-tag">FINAL</i>':''}</span>`;
-      b.onclick=()=>{go(n);closeMenu();window.scrollTo({top:0});};
+      b.innerHTML=`<span class="n">${String(n).padStart(2,'0')}</span><span class="tt">${esc(t.title)}${t.capstone?'<i class="cap-tag">FINAL</i>':''}</span><span class="dk" role="checkbox" tabindex="0" title="Mark as done" aria-label="Mark ${esc(t.title)} as done"></span>`;
+      b.onclick=e=>{if(e.target.closest('.dk')){e.stopPropagation();setDone(n,!isDone(n));return;}go(n);closeMenu();window.scrollTo({top:0});};
+      b.querySelector('.dk').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();setDone(n,!isDone(n));}};
       d.appendChild(b);
     });
     nav.appendChild(d);
   });
 }
 function updateNav(cur){
-  document.querySelectorAll('.nav-item').forEach(b=>{const n=+b.dataset.n; b.classList.toggle('active',n===cur); b.classList.toggle('visited',visited.has(n));});
-  $('#progTxt').textContent=`${visited.size} / ${TOPICS.length}`;
-  $('#progBar').style.width=(visited.size/TOPICS.length*100)+'%';
+  const dm=doneMap();let dn=0;
+  document.querySelectorAll('.nav-item').forEach(b=>{const n=+b.dataset.n,d=!!dm[did(n)];if(d)dn++; b.classList.toggle('active',n===cur); b.classList.toggle('visited',visited.has(n)); b.classList.toggle('done',d); const k=b.querySelector('.dk'); if(k){k.setAttribute('aria-checked',d);k.title=d?'Completed (click to undo)':'Mark as done';}});
+  $('#progTxt').textContent=`${dn} / ${TOPICS.length}`;
+  $('#progBar').style.width=(dn/TOPICS.length*100)+'%';
   const a=document.querySelector('.nav-item.active'), sb=$('#sidebar');
   if(a){ const r=a.getBoundingClientRect(), q=sb.getBoundingClientRect(); if(r.top<q.top+60||r.bottom>q.bottom-20) sb.scrollTop+=r.top-q.top-sb.clientHeight/2; }
 }
@@ -88,13 +100,17 @@ function go(n){
   $('#fname').textContent=t.capstone?'loan_approval_system.py':'example.py';
   $('#takeaway').textContent=t.takeaway;
   const prev=TOPICS[n-2], next=TOPICS[n];
+  $('#doneSlot').innerHTML=`<div class="donecard" id="doneCard"><span class="dci"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div><b></b><p></p></div><button class="dcb"><span></span></button></div>`;
+  $('#doneCard').querySelector('.dcb').onclick=()=>setDone(current,!isDone(current));
   $('#pager').innerHTML=(prev?`<button class="pg" data-go="${n-1}"><small>← Previous topic</small><span>${esc(prev.title)}</span></button>`:'')+
                         (next?`<button class="pg next" data-go="${n+1}"><small>Next topic →</small><span>${esc(next.title)}</span></button>`:'');
   document.querySelectorAll('.pg').forEach(b=>b.onclick=()=>{go(+b.dataset.go);window.scrollTo({top:0,behavior:'smooth'});});
   $('#tbPrev').disabled=!prev; $('#tbNext').disabled=!next;
   updateNav(n);
+  paintDone();
   Player.load(t);
 }
+$('#doneBtn').onclick=()=>setDone(current,!isDone(current));
 $('#tbPrev').onclick=()=>{go(current-1);window.scrollTo({top:0});};
 $('#tbNext').onclick=()=>{go(current+1);window.scrollTo({top:0});};
 $('#copyBtn').onclick=()=>{
