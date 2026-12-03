@@ -45,6 +45,7 @@ function show(state, extra = {}) {
     login: { ic: "logo", t: `Welcome to ${SITE}`, p: "GenAI and Agentic AI, step by step, with live animations, real code and projects. Sign in with your Google account to continue.",
       b: `<button class="g-btn" id="gIn">${gIcon}<span>Sign in with Google</span></button>${extra.err ? `<p class="g-err">${esc(extra.err)}</p>` : ""}<p class="g-small">New users need approval from the owner before they can enter.</p>` },
     pending: { ic: "wait", t: "Awaiting approval", p: "Your request has been sent to the owner. This page opens automatically as soon as you are approved, so you can keep it open or come back later.", b: who + out },
+    revoked: { ic: "no", t: "Access revoked", p: "The owner has removed your access to this site. If you think this is a mistake, contact the owner.", b: who + out },
     rejected: { ic: "no", t: "Approval failed", p: "The owner did not approve access for this account. If you think this is a mistake, contact the owner or sign in with a different Google account.", b: who + out },
     error: { ic: "no", t: "Something went wrong", p: extra.msg || "Please refresh the page and try again.", b: `<button class="g-btn" onclick="location.reload()">Refresh</button>` + (u ? out : "") }
   }[state];
@@ -190,7 +191,7 @@ onAuthStateChanged(auth, async user => {
       localStorage.setItem(OKEY, user.uid); open();
       if (!started) { started = true; const ra = s.data() && s.data().requestedAt; chip(user, isAdmin, ra && ra.toDate ? ra.toDate().toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" }) : null); try { await startSync(user.uid); } catch (e) {} }
       if (window.onAuthReady) window.onAuthReady({ user, isAdmin, db });
-    } else { started = false; progRef = null; localStorage.removeItem(OKEY); if (unsubProg) { unsubProg(); unsubProg = null; } show(st === "rejected" ? "rejected" : "pending", { user }); }
+    } else { started = false; progRef = null; localStorage.removeItem(OKEY); if (unsubProg) { unsubProg(); unsubProg = null; } show(st === "rejected" ? (s.data().revoked ? "revoked" : "rejected") : "pending", { user }); }
   }, () => show("error", { user }));
 });
 export { auth, db };
