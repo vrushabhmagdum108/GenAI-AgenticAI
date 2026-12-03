@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — GenAI Atlas</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("gated")</script>
+<link rel="stylesheet" href="../css/gate.css">
+<link rel="stylesheet" href="../css/shell.css">
+<style>
+:root{--bg:#060a17;--bg2:#0a1022;--panel:#0d1428;--panel2:#121b36;--panel3:#18234a;--line:#1c2747;--line2:#2b3a68;--text:#eef2ff;--soft:#c3cbe8;--muted:#8a95bd;--dim:#5a6590;
+--blue:#5b8cff;--green:#34d399;--amber:#fbbf24;--red:#fb7185;--grad:linear-gradient(135deg,#5b8cff 0%,#9b6bff 100%);
+--sans:"Segoe UI Variable Text","Segoe UI",Inter,ui-sans-serif,system-ui,-apple-system,Roboto,Arial,sans-serif;--mono:"JetBrains Mono","Cascadia Code",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+main{padding:0 40px 70px;max-width:1240px}
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:14px 40px;margin:0 -40px;background:rgba(6,10,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(28,39,71,.7)}
+.crumb{flex:1;font-size:13px;color:var(--muted)}.crumb b{color:var(--text)}
+.tb{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:600;color:var(--soft)}
+.tb:hover{border-color:var(--line2);color:#fff}
+.kick{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;color:#b9a3ff;margin-top:30px}
+h1{font-size:32px;line-height:1.1;margin:6px 0 8px;letter-spacing:-.3px}
+.sub{color:var(--muted);margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat small{display:block;color:var(--muted);font-size:12px;font-weight:600}.stat b{font-size:24px;font-family:var(--mono)}
+.stat.p b{color:var(--amber)}.stat.a b{color:var(--green)}.stat.r b{color:var(--red)}
+.fl{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);margin-bottom:12px}
+.fl button{height:32px;padding:0 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.fl button.on{background:var(--panel3);color:#fff}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) 1.1fr 1fr 1.2fr auto;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.row.h{border-top:0;background:var(--panel2);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);font-weight:700;padding:10px 16px}
+.who{display:flex;align-items:center;gap:12px}.who img,.who .ua{width:36px;height:36px;border-radius:50%;flex:none}
+.who .ua{display:grid;place-items:center;background:var(--grad);font-weight:700}
+.who b{display:block;font-size:14px}.who span{display:block;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:20px;justify-self:start}
+.st.pending{background:rgba(251,191,36,.12);color:var(--amber)}.st.approved{background:rgba(52,211,153,.12);color:var(--green)}.st.rejected{background:rgba(251,113,133,.12);color:var(--red)}
+.pg{font-size:12.5px;color:var(--muted)}.pg b{font-family:var(--mono);color:var(--text)}
+.bar{height:5px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--grad)}
+.dt{font-size:12.5px;color:var(--muted)}
+.act{display:flex;gap:6px;justify-content:flex-end}
+.ok,.no{height:32px;padding:0 12px;border-radius:9px;font-size:13px;font-weight:600}
+.ok{background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.45)}.ok:hover{background:rgba(52,211,153,.24)}
+.no{background:rgba(251,113,133,.1);color:var(--red);border:1px solid rgba(251,113,133,.4)}.no:hover{background:rgba(251,113,133,.2)}
+.ok:focus-visible,.no:focus-visible,.tb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.you{font-size:12px;color:var(--dim)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.deny{max-width:520px;margin:80px auto;text-align:center;color:var(--muted)}
+@media(max-width:900px){main{padding:0 16px 50px}.topbar{margin:0 -16px;padding:10px 16px 10px 64px}html body.xs-page{padding-top:0}.stats{grid-template-columns:1fr 1fr}
+ .row{grid-template-columns:1fr auto;}.row.h{display:none}.row .pg,.row .dt{grid-column:1/-1}}
+</style>
+<script>window.XS={tab:"",course:"Course: <b>Admin</b> · access requests",nav:[{group:'Admin',tag:'A',items:[{label:'Access requests',href:'admin.html',on:true}]}]};</script>
+</head>
+<body>
+<div id="gate"></div>
+<script src="../js/shell.js"></script>
+<main>
+  <div class="topbar"><div class="crumb">Admin › <b>Access requests</b></div><button class="tb" id="csv">Download CSV</button></div>
+  <div id="app"><div class="empty">Loading…</div></div>
+</main>
+<script type="module">
+import { db } from "../js/auth.js";
+import { collection, onSnapshot, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const TOTAL = 164;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = t => t && t.toDate ? t.toDate().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "—";
+let users = [], prog = {}, filter = "pending", me = null;
+const app = document.getElementById("app");
+function render() {
+  const c = k => users.filter(u => u.status === k).length;
+  const list = users.filter(u => filter === "all" || u.status === filter)
+    .sort((a, b) => (b.requestedAt?.seconds || 0) - (a.requestedAt?.seconds || 0));
+  app.innerHTML = `<div class="kick">GenAI Atlas · Owner</div><h1>Access requests</h1><p class="sub">Approve or reject people who signed in. Approved users enter the site at once; rejected users see "Approval failed".</p>
+  <div class="stats"><div class="stat p"><small>Awaiting approval</small><b>${c("pending")}</b></div><div class="stat a"><small>Approved</small><b>${c("approved")}</b></div>
+   <div class="stat r"><small>Rejected</small><b>${c("rejected")}</b></div><div class="stat"><small>All users</small><b>${users.length}</b></div></div>
+  <div class="fl">${[["pending", "Awaiting"], ["approved", "Approved"], ["rejected", "Rejected"], ["all", "All"]].map(([k, t]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${t}</button>`).join("")}</div>
+  <div class="tbl"><div class="row h"><span>User</span><span>Status</span><span>Requested</span><span>Progress</span><span></span></div>
+  ${list.map(u => { const n = prog[u.id] || 0, self = u.id === me;
+    return `<div class="row"><div class="who">${u.photo ? `<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">` : `<span class="ua">${esc((u.name || u.email || "?")[0].toUpperCase())}</span>`}<div><b>${esc(u.name || "—")}</b><span>${esc(u.email)}</span></div></div>
+    <span class="st ${esc(u.status)}">${u.status === "pending" ? "Awaiting" : esc(u.status)}</span>
+    <span class="dt">${fmt(u.requestedAt)}<br>Last seen: ${fmt(u.lastSeen)}</span>
+    <div class="pg"><b>${n}</b> / ${TOTAL} topics<div class="bar"><i style="width:${Math.round(n / TOTAL * 100)}%"></i></div></div>
+    <div class="act">${self ? '<span class="you">You (owner)</span>' : (u.status !== "approved" ? `<button class="ok" data-a="approved" data-id="${u.id}">Approve</button>` : "") + (u.status !== "rejected" ? `<button class="no" data-a="rejected" data-id="${u.id}">${u.status === "approved" ? "Remove access" : "Reject"}</button>` : "")}</div></div>`; }).join("") || `<div class="empty">No users here.</div>`}</div>`;
+  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
+  app.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => {
+    b.disabled = true; b.textContent = "Saving…";
+    try { await updateDoc(doc(db, "users", b.dataset.id), { status: b.dataset.a, decidedAt: serverTimestamp() }); }
+    catch (e) { b.disabled = false; b.textContent = "Try again"; }
+  });
+}
+document.getElementById("csv").onclick = () => {
+  const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const L = [["Name", "Email", "Status", "Requested", "Last seen", "Topics done", "Total topics"].map(q).join(",")]
+    .concat(users.map(u => [u.name, u.email, u.status, fmt(u.requestedAt), fmt(u.lastSeen), prog[u.id] || 0, TOTAL].map(q).join(",")));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + L.join("\r\n")], { type: "text/csv" })); a.download = "genai-atlas-users.csv"; a.click();
+};
+window.onAuthReady = ({ user, isAdmin }) => {
+  if (window.__adminStarted) return; window.__adminStarted = true; me = user.uid;
+  if (!isAdmin) { app.innerHTML = `<div class="deny"><h1>Owner only</h1><p>This page is only for the site owner.</p></div>`; return; }
+  onSnapshot(collection(db, "users"), s => { users = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, () => { app.innerHTML = '<div class="empty">Could not load users. Check that the database rules are published.</div>'; });
+  onSnapshot(collection(db, "progress"), s => { prog = {}; s.docs.forEach(d => prog[d.id] = d.data().count || Object.keys(d.data().done || {}).length); render(); });
+};
+</script>
+</body>
+</html>
