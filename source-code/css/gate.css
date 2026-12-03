@@ -26,15 +26,28 @@ html.gated body{overflow:hidden}
 .g-link:hover{background:rgba(91,140,255,.1)}
 .g-foot{position:relative;font-size:12px;color:#5a6590;letter-spacing:.3px}
 @media(prefers-reduced-motion:reduce){.g-spin{animation:none}}
-/* signed-in chip in the sidebar */
-.uchip{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 6px 4px;padding:10px 12px;border:1px solid #1c2747;border-radius:14px;background:#0a1022;font-family:"Segoe UI Variable Text","Segoe UI",Inter,ui-sans-serif,system-ui,Roboto,Arial,sans-serif}
-.uchip img,.uchip .ua{width:32px;height:32px;border-radius:50%;flex:none}
+/* profile card pinned to the bottom of the sidebar */
+.uchip{position:sticky;bottom:0;z-index:30;margin:16px -6px -30px;padding:10px 6px 14px;background:linear-gradient(180deg,rgba(7,11,24,0),#070b18 22%);font-family:"Segoe UI Variable Text","Segoe UI",Inter,ui-sans-serif,system-ui,Roboto,Arial,sans-serif}
+#side .uchip{margin:auto 0 0;padding:10px 12px 12px;bottom:0}
+.u-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border:1px solid #1c2747;border-radius:14px;background:#0d1428;color:#eef2ff;cursor:pointer;text-align:left;font:inherit}
+.u-row:hover{border-color:#2b3a68}.u-row:focus-visible{outline:2px solid #5b8cff;outline-offset:2px}
+.uchip img,.uchip .ua{width:34px;height:34px;border-radius:50%;flex:none}
 .uchip .ua{display:grid;place-items:center;background:linear-gradient(135deg,#5b8cff,#9b6bff);color:#fff;font-weight:700}
-.uchip .ut{flex:1 1 150px;min-width:0}.uchip .ut b{display:block;font-size:13px;color:#eef2ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.uchip .ut span{display:block;font-size:11.5px;color:#8a95bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.uchip .ub{flex:none;font:600 11.5px inherit;font-family:inherit;color:#c3cbe8;background:#121b36;border:1px solid #2b3a68;border-radius:8px;padding:5px 8px;cursor:pointer;text-decoration:none}
-.uchip .ub:hover{color:#fff;border-color:#5b8cff}
-#side .uchip{margin:10px 12px}
+.uchip .ut{flex:1;min-width:0}.uchip .ut b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:1px 8px;border-radius:20px;background:rgba(91,140,255,.15);color:#9fb8ff}
+.role.adm{background:rgba(251,191,36,.14);color:#fbbf24}
+.u-chev{color:#5a6590;flex:none;transition:transform .2s}.u-row[aria-expanded="true"] .u-chev{transform:rotate(180deg)}
+.u-pop{position:absolute;left:6px;right:6px;bottom:calc(100% - 4px);padding:16px;border:1px solid #2b3a68;border-radius:16px;background:#0d1428;box-shadow:0 -18px 50px rgba(0,0,0,.55);color:#eef2ff}
+#side .u-pop{left:12px;right:12px}
+.u-pop[hidden]{display:none}
+.u-head{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #1c2747;margin-bottom:10px}
+.u-head img,.u-head .ua{width:42px;height:42px}
+.u-head b{display:block;font-size:14.5px}.u-head span{display:block;font-size:12px;color:#8a95bd;word-break:break-all}
+.u-pop dl{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;margin:0 0 14px;font-size:12.5px}
+.u-pop dt{color:#8a95bd}.u-pop dd{margin:0;text-align:right;color:#c3cbe8}.u-pop dd.ok{color:#34d399;font-weight:600}
+.u-acts{display:flex;flex-wrap:wrap;gap:6px}
+.ub{flex:1 1 auto;text-align:center;font:600 12.5px inherit;font-family:inherit;color:#c3cbe8;background:#121b36;border:1px solid #2b3a68;border-radius:9px;padding:7px 10px;cursor:pointer;text-decoration:none}
+.ub:hover{color:#fff;border-color:#5b8cff}.ub.out{color:#fb7185;border-color:rgba(251,113,133,.4)}
 .idle-warn{position:fixed;right:20px;bottom:20px;z-index:9998;display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:440px;padding:14px 16px;border-radius:14px;border:1px solid rgba(251,191,36,.45);background:#121b36;color:#eef2ff;box-shadow:0 18px 50px rgba(0,0,0,.5);font:14px "Segoe UI",Inter,system-ui,Arial,sans-serif}
 .idle-warn b{color:#fbbf24}.idle-warn span{flex:1 1 200px;color:#c3cbe8;font-size:13px}
 .idle-warn button{height:34px;padding:0 14px;border:0;border-radius:9px;background:linear-gradient(135deg,#5b8cff,#9b6bff);color:#fff;font-weight:600;cursor:pointer}

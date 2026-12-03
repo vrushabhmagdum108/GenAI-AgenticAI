@@ -6,8 +6,8 @@
 <title>Admin — GenAI Atlas</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <script>try{if(!localStorage.getItem("genai_atlas_ok")||Date.now()-(+localStorage.getItem("genai_atlas_last")||0)>36e5)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
-<link rel="stylesheet" href="../css/gate.css?v=8">
-<link rel="stylesheet" href="../css/shell.css?v=8">
+<link rel="stylesheet" href="../css/gate.css?v=9">
+<link rel="stylesheet" href="../css/shell.css?v=9">
 <style>
 :root{--bg:#060a17;--bg2:#0a1022;--panel:#0d1428;--panel2:#121b36;--panel3:#18234a;--line:#1c2747;--line2:#2b3a68;--text:#eef2ff;--soft:#c3cbe8;--muted:#8a95bd;--dim:#5a6590;
 --blue:#5b8cff;--green:#34d399;--amber:#fbbf24;--red:#fb7185;--grad:linear-gradient(135deg,#5b8cff 0%,#9b6bff 100%);
@@ -56,13 +56,13 @@ h1{font-size:32px;line-height:1.1;margin:6px 0 8px;letter-spacing:-.3px}
 </head>
 <body>
 <div id="gate"></div>
-<script src="../js/shell.js?v=8"></script>
+<script src="../js/shell.js?v=9"></script>
 <main>
   <div class="topbar"><div class="crumb">Admin › <b>Access requests</b></div><button class="tb" id="csv">Download CSV</button></div>
   <div id="app"><div class="empty">Loading…</div></div>
 </main>
 <script type="module">
-import { db } from "../js/auth.js?v=8";
+import { db } from "../js/auth.js?v=9";
 import { collection, onSnapshot, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const TOTAL = 164;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
