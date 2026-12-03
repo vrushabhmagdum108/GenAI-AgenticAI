@@ -4,22 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Syllabus — GenAI & Agentic AI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#070b17;--bg2:#0c1224;--card:#111a33;--card2:#16213f;--line:#222d4d;--text:#e8ecfb;--muted:#9aa6c9;--dim:#6b779c;
---blue:#5b8cff;--violet:#8b5cf6;--grad:linear-gradient(135deg,#5b8cff,#8b5cf6);--green:#34d399;--amber:#fbbf24}
+:root{--bg:#060a17;--bg2:#0a1022;--card:#0d1428;--card2:#121b36;--line:#1c2747;--text:#eef2ff;--muted:#8a95bd;--dim:#5a6590;--blue:#5b8cff;--violet:#9b6bff;--grad:linear-gradient(135deg,#5b8cff 0%,#9b6bff 100%);--green:#34d399;--amber:#fbbf24;--sans:"Segoe UI Variable Text","Segoe UI",Inter,ui-sans-serif,system-ui,-apple-system,Roboto,Arial,sans-serif;--mono:"JetBrains Mono","Cascadia Code",ui-monospace,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(1200px 500px at 70% -10%,#1a2660 0,transparent 60%),var(--bg);color:var(--text);font:15px/1.55 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-h1,h2,.num,.big{font-family:"Space Grotesk",Inter,sans-serif}
-.wrap{max-width:1180px;margin:0 auto;padding:36px max(4vw,16px) 70px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,.num,.big{font-family:var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 40px 70px}@media(max-width:900px){.wrap{padding:16px 16px 50px}}
 .top{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
-.kick{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:.4px}
+.kick{color:#b9a3ff;font-weight:700;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
 h1{margin:4px 0 6px;font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-.8px}
 .sub{color:var(--muted);max-width:620px}
-.tabs{display:flex;gap:4px;padding:5px;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
-.tabs button{border:0;background:none;color:var(--muted);font:600 15px Inter,sans-serif;padding:0 22px;height:44px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+.tabs button{border:0;background:none;color:var(--muted);font:600 14px var(--sans);padding:0 22px;height:44px;border-radius:10px;cursor:pointer;white-space:nowrap}
 .tabs button:hover{color:var(--text)}
-.tabs button.on{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(91,140,255,.35)}
+.tabs button.on{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(91,140,255,.3)}
 .tabs button:focus-visible,input:focus-visible,.mh:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
@@ -29,7 +28,7 @@ h1{margin:4px 0 6px;font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spaci
 .stat .bar i{display:block;height:100%;background:var(--green);border-radius:6px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
 .tools input{flex:1 1 260px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);padding:0 14px;font:inherit;font-size:16px}
-.chip{border:1px solid var(--line);background:var(--bg2);color:var(--muted);border-radius:12px;height:44px;padding:0 14px;font:600 14px Inter;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--bg2);color:var(--muted);border-radius:12px;height:44px;padding:0 14px;font:600 14px var(--sans);cursor:pointer}
 .chip.on{color:#fff;border-color:var(--blue);background:#1a2552}
 .part{display:flex;align-items:center;gap:12px;margin:30px 0 14px}
 .part h2{margin:0;font-size:22px;letter-spacing:-.3px}
@@ -39,9 +38,10 @@ h1{margin:4px 0 6px;font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spaci
 .mod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative}
 .mod::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
 .mod.built::before{background:linear-gradient(90deg,#34d399,#22d3ee)}
+.mh:hover{background:rgba(255,255,255,.02)}
 .mh{display:flex;gap:14px;align-items:center;padding:16px 18px;cursor:pointer;width:100%;border:0;background:none;color:inherit;text-align:left;font:inherit}
 .num{width:48px;height:48px;border-radius:13px;background:var(--card2);display:grid;place-content:center;font-weight:700;font-size:19px;flex:none;color:#c9d4ff;line-height:1}
-.num small{font:600 9px Inter;letter-spacing:.8px;color:var(--dim);text-align:center;margin-bottom:2px}
+.num small{font:700 9px var(--sans);letter-spacing:.8px;color:var(--dim);text-align:center;margin-bottom:2px}
 .mod.built .num{color:var(--green)}
 .mt{flex:1}
 .mt b{display:block;font-size:16.5px;font-weight:600;line-height:1.3}
@@ -53,7 +53,7 @@ h1{margin:4px 0 6px;font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spaci
 ol{list-style:none;margin:0;padding:0 18px 14px;display:none}
 .mod.open ol{display:block}
 li{display:flex;gap:12px;padding:9px 6px;border-top:1px solid var(--line);align-items:baseline}
-li i{font-style:normal;font:600 12.5px "Space Grotesk";color:var(--dim);width:30px;flex:none;text-align:right}
+li i{font-style:normal;font:700 12px var(--mono);color:var(--dim);width:30px;flex:none;text-align:right}
 li.done i{color:var(--green)}
 li span{flex:1}
 li em{font-style:normal;font-size:12px;color:var(--green)}
@@ -66,8 +66,8 @@ mark{background:#3b3a10;color:#fff;border-radius:3px;padding:0 2px}
 @media(max-width:600px){.tabs{width:100%}.tabs button{flex:1;padding:0 10px}.top{align-items:stretch}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
-<body><style>.xnav{position:relative;z-index:9999;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 14px;background:#0b1020;border-bottom:1px solid #222b45;font:600 13px Inter,"Segoe UI",Arial,sans-serif}.xnav a{color:#aab4d4;text-decoration:none;padding:7px 12px;border-radius:9px}.xnav a:hover{background:#1a2340;color:#fff}.xnav a.on{background:linear-gradient(135deg,#5b8cff,#8b5cf6);color:#fff}.xnav b{color:#fff;margin-right:8px;font-size:14px;white-space:nowrap}.xnav{flex-wrap:nowrap;overflow-x:auto}.xnav a{white-space:nowrap;flex:none}@media(max-width:600px){.xnav b{display:none}}</style><nav class="xnav"><b>AI Visual Learning</b><a href="../index.html#genai">GenAI</a><a href="../index.html#agentic">Agentic AI</a><a href="projects.html">Projects Lab</a><a href="projects-list.html">Project List</a><a href="syllabus.html" class="on">Syllabus</a><a href="tracker.html">30-Day Tracker</a></nav>
+<link rel="stylesheet" href="../css/shell.css"><script>window.XS={tab:"syllabus",course:"Course: <b>Syllabus</b> · 164 topics",nav:[{group:'Syllabus',tag:'S1',items:[{label:'GenAI syllabus',href:'syllabus.html#genai',id:'genai',on:!/agentic/.test(location.hash)},{label:'Agentic AI syllabus',href:'syllabus.html#agentic',id:'agentic',on:/agentic/.test(location.hash)}]},{group:'Track your progress',tag:'S2',items:[{label:'30-Day Tracker',href:'tracker.html',on:false}]}]};</script></head>
+<body>
 <div class="wrap">
   <div class="top">
     <div><div class="kick">Smart Loan Approval System · Learning path</div><h1>Syllabus</h1>
@@ -119,12 +119,13 @@ function render(){
   document.getElementById('list').innerHTML=html||'<div class="empty">No topics match your search.</div>';
   document.querySelectorAll('.mh').forEach(b=>b.onclick=()=>{const m=b.parentElement;m.classList.toggle('open');b.setAttribute('aria-expanded',m.classList.contains('open'));});
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));try{history.replaceState(null,'','#'+tab)}catch(e){}render();});
+window.addEventListener('hashchange',()=>{const t=location.hash==='#agentic'?'agentic':'genai';const b=document.querySelector('[data-t="'+t+'"]');if(b&&tab!==t)b.click();});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.xs-item[data-id]').forEach(x=>x.classList.toggle('on',x.dataset.id===tab));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));try{if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab)}catch(e){}render();});
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));render();});
 document.getElementById('q').oninput=render;
 document.getElementById('tog').onclick=e=>{allOpen=!allOpen;e.target.textContent=allOpen?'Collapse all':'Expand all';render();};
 if(location.hash==='#agentic')document.querySelector('[data-t="agentic"]').click();else render();
 }
 </script>
-</body>
+<script src="../js/shell.js"></script></body>
 </html>

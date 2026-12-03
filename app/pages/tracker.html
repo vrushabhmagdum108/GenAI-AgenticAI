@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GenAI & Agentic AI Tracker</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
 /* VOICE: calm study planner, clear and encouraging
    IDEA: an engineering course datasheet with a progress gauge
@@ -108,8 +108,13 @@ h1{margin:0;font-size:clamp(26px,3.6vw,40px);line-height:1.08;letter-spacing:-.5
 .bar{position:static}.bar input[type=search]{flex-basis:100%}.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
-<body><style>.xnav{position:relative;z-index:9999;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 14px;background:#0b1020;border-bottom:1px solid #222b45;font:600 13px Inter,"Segoe UI",Arial,sans-serif}.xnav a{color:#aab4d4;text-decoration:none;padding:7px 12px;border-radius:9px}.xnav a:hover{background:#1a2340;color:#fff}.xnav a.on{background:linear-gradient(135deg,#5b8cff,#8b5cf6);color:#fff}.xnav b{color:#fff;margin-right:8px;font-size:14px;white-space:nowrap}.xnav{flex-wrap:nowrap;overflow-x:auto}.xnav a{white-space:nowrap;flex:none}@media(max-width:600px){.xnav b{display:none}}</style><nav class="xnav"><b>AI Visual Learning</b><a href="../index.html#genai">GenAI</a><a href="../index.html#agentic">Agentic AI</a><a href="projects.html">Projects Lab</a><a href="projects-list.html">Project List</a><a href="syllabus.html">Syllabus</a><a href="tracker.html" class="on">30-Day Tracker</a></nav>
+<style>:root,:root[data-theme]{color-scheme:dark;--bg:#060a17;--card:#0d1428;--ink:#eef2ff;--muted:#8a95bd;--line:#1c2747;--blue:#5b8cff;--blue2:#7da2ff;--soft:#121b36;--green:#34d399;--gsoft:rgba(52,211,153,.12);--hero:linear-gradient(135deg,rgba(91,140,255,.22),rgba(155,107,255,.18))}
+body{font-family:"Segoe UI Variable Text","Segoe UI",Inter,ui-sans-serif,system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg)}
+h1,h2,.dn,.big,.ring b,.stat span{font-family:inherit!important}
+.hero{border-bottom:1px solid var(--line)}.stat{box-shadow:none}.btn.pri{background:linear-gradient(135deg,#5b8cff,#9b6bff);border-color:transparent}
+.seg .btn.on{background:linear-gradient(135deg,#5b8cff,#9b6bff);color:#fff}.dn,.mc .mb,.phase .pp,.mini{font-family:"JetBrains Mono",Consolas,monospace}
+.day.today{border-color:#5b8cff}.bar{top:8px}@media(max-width:900px){.bar{position:static}}</style><link rel="stylesheet" href="../css/shell.css"><script>window.XS={tab:"syllabus",course:"Course: <b>30-Day Tracker</b> · 137 topics",nav:[{group:'Syllabus',tag:'S1',items:[{label:'GenAI syllabus',href:'syllabus.html#genai',id:'genai',on:false},{label:'Agentic AI syllabus',href:'syllabus.html#agentic',id:'agentic',on:false}]},{group:'Track your progress',tag:'S2',items:[{label:'30-Day Tracker',href:'tracker.html',on:true}]}]};</script></head>
+<body>
 <div class="hero"><div class="hin">
   <div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="12"/><circle id="ringC" cx="66" cy="66" r="56" fill="none" stroke="#3ccf84" stroke-width="12" stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9"/></svg><b id="pct">0%</b></div>
   <div><h1>GenAI &amp; Agentic AI Syllabus</h1><div class="sub">137 topics · 12 modules · 30 days. Python prerequisites are separate.</div></div>
@@ -368,5 +373,5 @@ async function dl(name,blob){const a=document.createElement('a');a.href=URL.crea
 document.querySelectorAll('.menu .btn').forEach(b=>b.addEventListener('click',()=>{if(b.id!=='reset')b.closest('details').open=false;}));
 document.getElementById('expxl').onclick=()=>dl('GenAI_Tracker_Progress.xlsx',buildXlsx());
 </script>
-</body>
+<script src="../js/shell.js"></script></body>
 </html>
