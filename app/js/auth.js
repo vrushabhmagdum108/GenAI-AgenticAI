@@ -18,7 +18,9 @@ const ADMIN = "vrushabhmagdum108@gmail.com";
 const SITE = "GenAI Atlas";
 const PKEY = "genai_syllabus137_v1";          // same key the tracker and topic pages use
 const UKEY = "genai_atlas_uid";               // which user the local copy belongs to
-const OKEY = "genai_atlas_ok";                // uid last seen as approved: lets the page open at once on return visits
+const OKEY = "genai_atlas_ok";
+const LKEY = "genai_atlas_last";              // last activity time, shared by all tabs
+const IDLE_MS = 60 * 60 * 1000, WARN_MS = 55 * 60 * 1000;   // sign out after 60 minutes with no activity                // uid last seen as approved: lets the page open at once on return visits
 const IN_PAGES = /\/pages\//.test(location.pathname);
 const ROOT = IN_PAGES ? "../" : "";
 
@@ -122,6 +124,26 @@ function chip(u, isAdmin) {
   c.querySelector("#uOut").onclick = () => signOut(auth);
 }
 
+
+/* ---------- sign out after 60 minutes of inactivity (any tab's activity counts) ---------- */
+let idleUser = null, warnEl = null, lastWrite = 0;
+const lastActive = () => +(localStorage.getItem(LKEY) || 0);
+function touch() { const now = Date.now(); if (now - lastWrite > 15000) { lastWrite = now; localStorage.setItem(LKEY, String(now)); } if (warnEl) { warnEl.remove(); warnEl = null; } }
+["click", "keydown", "scroll", "mousemove", "touchstart", "wheel"].forEach(ev => window.addEventListener(ev, touch, { passive: true, capture: true }));
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkIdle(); });
+let idleSignedOut = false;
+function checkIdle() {
+  if (!idleUser) return; const gap = Date.now() - lastActive();
+  if (gap >= IDLE_MS) { idleSignedOut = true; localStorage.removeItem(OKEY); signOut(auth); return; }
+  if (gap >= WARN_MS && !warnEl) {
+    warnEl = document.createElement("div"); warnEl.className = "idle-warn";
+    warnEl.innerHTML = `<b>Still there?</b><span>You will be signed out in ${Math.max(1, Math.ceil((IDLE_MS - gap) / 60000))} minutes because of inactivity.</span><button>Stay signed in</button>`;
+    warnEl.querySelector("button").onclick = () => { lastWrite = 0; touch(); };
+    document.body.appendChild(warnEl);
+  }
+}
+setInterval(checkIdle, 20000);
+
 /* ---------- main flow ---------- */
 let unsubUser = null, settled = false;
 const okUid = localStorage.getItem(OKEY);
@@ -132,7 +154,9 @@ onAuthStateChanged(auth, async user => {
   document.querySelectorAll(".uchip").forEach(c => c.remove());
   if (unsubProg) { unsubProg(); unsubProg = null; } clearTimeout(pushT);
   settled = true;
-  if (!user) { progRef = null; localStorage.removeItem(OKEY); show("login"); return; }
+  if (user && lastActive() && Date.now() - lastActive() >= IDLE_MS) { idleSignedOut = true; localStorage.removeItem(OKEY); idleUser = null; await signOut(auth); return; }
+  if (!user) { progRef = null; idleUser = null; localStorage.removeItem(OKEY); show("login", idleSignedOut ? { err: "You were signed out after 60 minutes of inactivity. Please sign in again." } : {}); idleSignedOut = false; return; }
+  idleUser = user; lastWrite = 0; touch();
   if (localStorage.getItem(OKEY) === user.uid) { open(); }
   const isAdmin = (user.email || "").toLowerCase() === ADMIN && user.emailVerified;
   const uref = doc(db, "users", user.uid);
