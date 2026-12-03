@@ -75,7 +75,8 @@ function notifyOwner(u) {
   fetch("https://formsubmit.co/ajax/" + ADMIN, {
     method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ _subject: `${SITE}: access request from ${u.displayName || u.email}`, _template: "table", _captcha: "false",
-      Name: u.displayName || "", Email: u.email, Requested: new Date().toLocaleString(), Approve_here: admin })
+      Name: u.displayName || "", Email: u.email, Requested: new Date().toLocaleString(),
+      Approve: admin + "#approve=" + u.uid, Reject: admin + "#reject=" + u.uid, All_requests: admin })
   }).catch(() => {});
 }
 
