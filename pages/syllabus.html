@@ -94,8 +94,8 @@ mark{background:rgba(251,191,36,.25);color:#fff;border-radius:3px}
 </style>
 <link rel="stylesheet" href="../css/shell.css">
 <script>window.XS={tab:"syllabus",course:"Course: <b>Syllabus</b> · 164 topics",nav:[{group:'Syllabus',tag:'S',items:[{label:'GenAI syllabus',href:'#genai',id:'genai',on:!/agentic/.test(location.hash)},{label:'Agentic AI syllabus',href:'#agentic',id:'agentic',on:/agentic/.test(location.hash)}]}]};</script>
-</head>
-<body>
+<script>document.documentElement.classList.add("gated")</script><link rel="stylesheet" href="../css/gate.css"></head>
+<body><div id="gate"></div>
 <script src="../js/shell.js"></script>
 <script src="../js/progress.js"></script>
 <main>
@@ -159,7 +159,7 @@ function render(){
   });
   document.getElementById('list').innerHTML=h||'<div class="empty">No topics match. Clear the search or pick another filter.</div>';
   document.querySelectorAll('.mh').forEach(b=>b.onclick=()=>{const m=b.parentElement;m.classList.toggle('open');open[b.dataset.k]=m.classList.contains('open')?1:0;b.setAttribute('aria-expanded',m.classList.contains('open'));});
-  document.querySelectorAll('.chk').forEach(c=>c.onchange=()=>{if(c.checked)S.done[c.dataset.id]=1;else delete S.done[c.dataset.id];persist();queueXlsx();render();});
+  document.querySelectorAll('.chk').forEach(c=>c.onchange=()=>{if(c.checked)S.done[c.dataset.id]=1;else delete S.done[c.dataset.id];persist();render();});
   stats();sideMods();
 }
 function stats(){
@@ -177,19 +177,20 @@ window.addEventListener('hashchange',()=>{const t=/agentic/.test(location.hash)?
 document.querySelectorAll('.fl button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.fl button').forEach(x=>x.classList.toggle('on',x===b));render();});
 document.getElementById('q').oninput=render;
 document.getElementById('tog').onclick=e=>{allOpen=!allOpen;open={};e.target.textContent=allOpen?'Collapse all':'Expand all';render();};
-{const rb=document.getElementById('reset');let armed=0,rt;rb.onclick=()=>{if(!armed){armed=1;rb.textContent='Click again to clear';rt=setTimeout(()=>{armed=0;rb.textContent='Reset';},4000);return;}clearTimeout(rt);armed=0;rb.textContent='Reset';S.done={};persist();queueXlsx();render();};}
+{const rb=document.getElementById('reset');let armed=0,rt;rb.onclick=()=>{if(!armed){armed=1;rb.textContent='Click again to clear';rt=setTimeout(()=>{armed=0;rb.textContent='Reset';},4000);return;}clearTimeout(rt);armed=0;rb.textContent='Reset';S.done={};persist();render();};}
 function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();}
 document.getElementById('expxl').onclick=()=>dl('GenAI_Tracker_Progress.xlsx',buildXlsx());
 document.getElementById('expx').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const L=[['ID','Track','Module key','Module','No.','Topic','Lesson','Status'].map(q).join(',')];trackerRows().forEach(r=>L.push(r.map(q).join(',')));dl('genai-tracker-progress.csv',new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}));};
 document.getElementById('imp').onclick=()=>document.getElementById('file').click();
 function csvRows(t){const out=[];let row=[],cell='',qq=false;for(let i=0;i<t.length;i++){const c=t[i];if(qq){if(c==='"'){if(t[i+1]==='"'){cell+='"';i++;}else qq=false;}else cell+=c;}else if(c==='"')qq=true;else if(c===','){row.push(cell);cell='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(cell);out.push(row);row=[];cell='';}else cell+=c;}if(cell||row.length){row.push(cell);out.push(row);}return out;}
-document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const done=d=>{S.done=d;persist();queueXlsx();render();note('Progress loaded ('+Object.keys(d).length+' topics done).');};
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const done=d=>{S.done=d;persist();render();note('Progress loaded ('+Object.keys(d).length+' topics done).');};
   if(/\.xlsx$/i.test(f.name))f.arrayBuffer().then(readXlsx).then(r=>done(r.done)).catch(()=>note('Could not read this Excel file. Use one downloaded from this page.'));
   else f.text().then(t=>{try{if(/\.csv$/i.test(f.name)){const rows=csvRows(t.replace(/^\ufeff/,''));const hr=rows.findIndex(r=>{const l=r.map(x=>x.trim().toLowerCase());return l.includes('id')&&l.includes('status');});if(hr<0)throw 0;const H=rows[hr].map(x=>x.trim().toLowerCase()),iI=H.indexOf('id'),iS=H.indexOf('status');const d={};rows.slice(hr+1).forEach(r=>{if(r[iI]&&/^done$/i.test((r[iS]||'').trim()))d[r[iI].trim()]=1;});done(d);}else{const o=JSON.parse(t);done(o.done||{});}}catch(err){note('Could not read this file. Use an Excel, CSV or JSON file saved from this page.');}});
   e.target.value='';};
-window.PROGRESS.initFolder(true);
+window.addEventListener('progress-remote',()=>{reload();render();});
+foldMsg('Progress is saved to your account automatically. It shows on any device you sign in from.','ok');
 render();
 }
 </script>
-</body>
+<script type="module" src="../js/auth.js"></script></body>
 </html>
