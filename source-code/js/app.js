@@ -1,0 +1,128 @@
+/* =====================================================================
+   app.js — navigation, topic rendering, progress, keyboard shortcuts
+   ===================================================================== */
+(function(){
+const TRACKS=window.TRACKS, Player=window.Player;
+let track='genai', TOPICS=[], MODULES=[];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ICON={   // Lucide-style outline icons (inline, no network needed)
+  help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  bank:'<path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="M12 3 3 8h18z"/>',
+  book:'<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',
+  list:'<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>',
+  layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/>',
+  scale:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+  terminal:'<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>'
+};
+const ic=n=>`<svg class="icon" viewBox="0 0 24 24">${ICON[n]}</svg>`;
+
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+let visited=new Set();
+let current=1;
+function setTrack(k){
+  if(!TRACKS[k]) k='genai';
+  track=k; const t=TRACKS[k]; TOPICS=t.topics; MODULES=t.modules;
+  visited=new Set(store.get(t.store,[])); store.set('ai_last_track',k);
+  document.querySelectorAll('#tracks button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  $('#course').innerHTML='Course: <b>'+esc(t.course)+'</b> · '+TOPICS.length+' topics';
+  $('#stepLbl').textContent=t.stepLabel;
+  buildNav();
+}
+document.querySelectorAll('#tracks button').forEach(b=>b.onclick=()=>{ if(b.dataset.k!==track){ setTrack(b.dataset.k); go(store.get('ai_last_'+b.dataset.k,1)); window.scrollTo({top:0}); } });
+
+/* ---------- sidebar ---------- */
+function buildNav(){
+  const nav=$('#nav'); nav.innerHTML='';
+  MODULES.forEach((m,mi)=>{
+    const d=document.createElement('div'); d.className='mod'+(m.advanced?' adv':'');
+    d.innerHTML=`<div class="mod-h"><span>M${mi+1}</span>${esc(m.name)}${m.advanced?'<i class="adv-tag">ADVANCED</i>':''}</div>`;
+    m.topics.forEach(n=>{
+      const t=TOPICS[n-1], b=document.createElement('button');
+      b.className='nav-item'; b.dataset.n=n;
+      b.innerHTML=`<span class="n">${String(n).padStart(2,'0')}</span><span>${esc(t.title)}${t.capstone?'<i class="cap-tag">FINAL</i>':''}</span>`;
+      b.onclick=()=>{go(n);closeMenu();window.scrollTo({top:0});};
+      d.appendChild(b);
+    });
+    nav.appendChild(d);
+  });
+}
+function updateNav(cur){
+  document.querySelectorAll('.nav-item').forEach(b=>{const n=+b.dataset.n; b.classList.toggle('active',n===cur); b.classList.toggle('visited',visited.has(n));});
+  $('#progTxt').textContent=`${visited.size} / ${TOPICS.length}`;
+  $('#progBar').style.width=(visited.size/TOPICS.length*100)+'%';
+  const a=document.querySelector('.nav-item.active'), sb=$('#sidebar');
+  if(a){ const r=a.getBoundingClientRect(), q=sb.getBoundingClientRect(); if(r.top<q.top+60||r.bottom>q.bottom-20) sb.scrollTop+=r.top-q.top-sb.clientHeight/2; }
+}
+function closeMenu(){ $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show'); }
+$('#menuBtn').onclick=()=>{ $('#sidebar').classList.add('open'); $('#scrim').classList.add('show'); };
+$('#scrim').onclick=closeMenu;
+
+/* ---------- topic page ---------- */
+function go(n){
+  n=Math.max(1,Math.min(TOPICS.length,n)); current=n;
+  const t=TOPICS[n-1], mod=MODULES[t.module];
+  visited.add(n); store.set(TRACKS[track].store,[...visited]); store.set('ai_last_'+track,n);
+  const hh='#'+track+'/t'+n; if(location.hash!==hh){ try{ history.replaceState(null,'',hh); }catch(e){ location.hash=hh.slice(1); } }
+  document.body.classList.toggle('cap',!!t.capstone);
+  $('#crumb').innerHTML=`${esc(TRACKS[track].name)} &nbsp;›&nbsp; ${esc(TRACKS[track].course)} &nbsp;›&nbsp; <b>Topic ${n} of ${TOPICS.length}</b>`;
+  const flag=t.capstone?'<span class="flag cap">Final project</span>':mod.advanced?'<span class="flag adv">Advanced</span>':'';
+  $('#topicHead').innerHTML=`<div class="hero fade"><div class="badge">${String(n).padStart(2,'0')}</div><div><div class="kicker">Module ${t.module+1} · ${esc(mod.name)}${flag}</div><h1>${esc(t.title)}</h1></div></div>`;
+  const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  const nli=a=>a.map(x=>{const n=(t.notes||[]).find(k=>x.startsWith(k[0]));return `<li>${x}${n?`<span class="pnote">${n[1]}</span>`:''}</li>`;}).join('');
+  $('#cards').innerHTML=
+    `<div class="card what wide"><div class="ch"><span class="ic">${ic('help')}</span>What is it?</div>`+
+      `<div class="defs-wrap"><span class="lab">Definition${t.definition.length>1?'s':''}</span>${t.definition.map(d=>`<div class="defn"><b class="term">${d.term}</b><p>${d.text}</p></div>`).join('')}</div>`+
+      `<div class="simple"><span>In simple words</span>${Array.isArray(t.explain)?`<ul class="spts">${li(t.explain)}</ul>`:`<p>${t.explain}</p>`}</div></div>`+
+    `<div class="card traits"><div class="ch"><span class="ic">${ic('list')}</span>Key characteristics</div>${t.traits.map(g=>(g.group?`<div class="tgroup">${g.group}</div>`:'')+`<ul>${nli(g.items)}</ul>`).join('')}</div>`+
+    `<div class="card why"><div class="ch"><span class="ic">${ic('target')}</span>Why is it used?</div><ul>${nli(t.why)}</ul></div>`+
+    (t.pros?`<div class="card pros wide"><div class="ch"><span class="ic">${ic('scale')}</span>Advantages &amp; Disadvantages</div><div class="pc"><div class="pcol adv"><div class="ph2">Advantages</div><ul>${li(t.pros.adv)}</ul></div><div class="pcol dis"><div class="ph2">Disadvantages</div><ul>${li(t.pros.dis)}</ul></div></div></div>`:'')+
+    (t.types?`<div class="card types wide"><div class="ch"><span class="ic">${ic('layers')}</span>Types &amp; which one is best</div><p class="tintro">${t.types.intro}</p><div class="tscroll"><table class="ttable"><thead><tr><th>Type</th><th>How it works</th><th>Result on our example</th><th>Best for</th></tr></thead><tbody>${t.types.rows.map(r=>`<tr class="${r[4]?'best':''}"><td><b>${r[0]}</b>${r[4]?'<span class="bestb">★ BEST</span>':''}</td><td>${r[1]}</td><td class="res">${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div><div class="rec"><span>Recommendation</span><p>${t.types.best}</p></div></div>`:'');
+  $('#example').innerHTML=`<div class="card ex"><div class="ch"><span class="ic">${ic('bank')}</span>Practical example <small>Smart Loan Approval System</small></div><ol>${t.example.map(x=>`<li>${x}</li>`).join('')}</ol>${t.exp?`<div class="exshow"><span class="lab2">What this example shows</span><ul>${li(t.exp)}</ul></div>`:''}</div>`;
+  if(t.terms) $('#example').insertAdjacentHTML('beforeend',`<div class="card terms"><div class="ch"><span class="ic">${ic('help')}</span>Key terms in simple words</div><div class="tgrid">${t.terms.map(x=>`<div class="tm"><b>${x.term}</b><p>${x.text}</p></div>`).join('')}</div></div>`);
+  if(t.deep) $('#example').insertAdjacentHTML('beforeend',`<div class="card deep"><div class="ch"><span class="ic">${ic('book')}</span>Deeper explanation <small>${t.deep.title}</small></div>${t.deep.intro?`<p class="dintro">${t.deep.intro}</p>`:''}<ol class="dsteps">${t.deep.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${t.deep.note?`<div class="dnote">${t.deep.note}</div>`:''}</div>`);
+  $('#code').innerHTML=window.highlightPython(t.code);
+  $('#output').textContent=t.output||'';
+  $('#outBox').style.display=t.output?'':'none';
+  $('#fname').textContent=t.capstone?'loan_approval_system.py':'example.py';
+  $('#takeaway').textContent=t.takeaway;
+  const prev=TOPICS[n-2], next=TOPICS[n];
+  $('#pager').innerHTML=(prev?`<button class="pg" data-go="${n-1}"><small>← Previous topic</small><span>${esc(prev.title)}</span></button>`:'')+
+                        (next?`<button class="pg next" data-go="${n+1}"><small>Next topic →</small><span>${esc(next.title)}</span></button>`:'');
+  document.querySelectorAll('.pg').forEach(b=>b.onclick=()=>{go(+b.dataset.go);window.scrollTo({top:0,behavior:'smooth'});});
+  $('#tbPrev').disabled=!prev; $('#tbNext').disabled=!next;
+  updateNav(n);
+  Player.load(t);
+}
+$('#tbPrev').onclick=()=>{go(current-1);window.scrollTo({top:0});};
+$('#tbNext').onclick=()=>{go(current+1);window.scrollTo({top:0});};
+$('#copyBtn').onclick=()=>{
+  const txt=TOPICS[current-1].code, b=$('#copyBtn');
+  const done=()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1400);};
+  const fallback=()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();};
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(txt).then(done,fallback); else fallback();
+};
+
+/* ---------- controls ---------- */
+$('#bPlay').onclick=()=>Player.toggle();
+$('#bNext').onclick=()=>{Player.pause();Player.next();};
+$('#bPrev').onclick=()=>Player.prev();
+$('#bReset').onclick=()=>Player.reset(false);
+$('#speed').onchange=e=>{Player.speed=+e.target.value;};
+document.addEventListener('keydown',e=>{
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if(e.code==='Space'){e.preventDefault();Player.toggle();}
+  else if(e.key==='ArrowRight'){Player.pause();Player.next();}
+  else if(e.key==='ArrowLeft') Player.prev();
+  else if(e.key==='r'||e.key==='R') Player.reset(false);
+  else if(e.key===']'){go(current+1);window.scrollTo({top:0});}
+  else if(e.key==='['){go(current-1);window.scrollTo({top:0});}
+});
+function parseHash(){ let m=location.hash.match(/^#(genai|agentic)\/t(\d+)$/); if(m) return [m[1],+m[2]]; m=location.hash.match(/^#(genai|agentic)$/); if(m) return [m[1],store.get('ai_last_'+m[1],1)]; m=location.hash.match(/^#t(\d+)$/); return m?['agentic',+m[1]]:null; }
+window.addEventListener('hashchange',()=>{const h=parseHash(); if(!h) return; if(h[0]!==track) setTrack(h[0]); if(h[1]!==current||h[0]!==track) go(h[1]); else go(h[1]);});
+
+const h0=parseHash();
+setTrack(h0?h0[0]:store.get('ai_last_track','genai'));
+go(h0?h0[1]:store.get('ai_last_'+track,1));
+})();
