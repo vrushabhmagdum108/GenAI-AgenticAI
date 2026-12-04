@@ -63,6 +63,8 @@ function open() {
   stopBg(); if (heroTl) { heroTl.kill(); heroTl = null; }
 }
 
+const ROW1 = [["Tokenization", "c1"], ["Word2Vec", "c1"], ["TF-IDF", "c1"], ["LSTM", "c1"], ["Attention", "c2"], ["Transformers", "c2"], ["BERT vs GPT", "c2"], ["Prompt engineering", "c2"], ["Embeddings", "c3"], ["Vector databases", "c3"], ["RAG pipeline", "c3"], ["Re-ranking", "c3"], ["LoRA & QLoRA", "c2"], ["RLHF & DPO", "c2"], ["Quantization", "c1"], ["Structured output", "c1"]];
+const ROW2 = [["LangGraph", "c2"], ["StateGraph", "c2"], ["Tool calling", "c3"], ["ReAct agents", "c3"], ["Multi-agent systems", "c1"], ["Supervisor pattern", "c1"], ["MCP", "c3"], ["A2A protocol", "c3"], ["Human-in-the-loop", "c2"], ["Agent memory", "c2"], ["AML Investigation Copilot", "ok"], ["Cyber Threat Intelligence", "ok"], ["M&A Due Diligence", "ok"], ["IT Helpdesk Agent", "ok"], ["FastAPI + Docker", "c1"], ["LangSmith tracing", "c1"]];
 /* ---------- landing layout: aurora + agent network canvas + live agent console (GSAP) + sign-in card ---------- */
 function buildShell() {
   if (gate.querySelector(".g-card")) return;
@@ -89,9 +91,13 @@ function buildShell() {
     </section>
     <div class="g-side"><div class="g-card" role="dialog" aria-live="polite"></div></div>
   </div>
+  <div class="g-marquee" aria-hidden="true">${[ROW1, ROW2].map((r, i) => `<div class="gm-row ${i ? "rev" : ""}"><div class="gm-track">${[...r, ...r].map(([t, c]) => `<span class="${c}"><i></i>${t}</span>`).join("")}</div></div>`).join("")}</div>
+  <div class="g-spot" aria-hidden="true"></div>
   <div class="g-foot">${SITE} · Generative AI &amp; Agentic AI</div>`;
   startBg(gate.querySelector(".g-bg"));
   startHero(P);
+  const spot = gate.querySelector(".g-spot");
+  gate.addEventListener("pointermove", e => { spot.style.setProperty("--x", e.clientX + "px"); spot.style.setProperty("--y", e.clientY + "px"); spot.style.opacity = 1; });
 }
 const loadGsap = () => window.gsap ? Promise.resolve(window.gsap) : new Promise(res => {
   const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js";
