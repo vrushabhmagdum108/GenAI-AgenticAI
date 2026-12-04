@@ -155,11 +155,3 @@ body.has-uchip .phead{padding-right:280px!important}
 @media(max-height:860px) and (min-width:921px){.g-stats{display:none}.g-proj{display:none}}
 @media(max-width:620px){.gp-cands{grid-template-columns:1fr}.gp-top{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.g-btn::after,.gp-caret,.g-proj{animation:none}}
-/* tokenizer view on the headline */
-.g-hero h2 em{position:relative;display:inline-block;cursor:help}
-.g-tok{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;flex-wrap:nowrap;gap:6px;pointer-events:none}
-.g-tok span{opacity:0;display:inline-flex;flex-direction:column;align-items:center;padding:4px 10px 3px;border-radius:10px;border:1px solid rgba(123,140,255,.55);background:rgba(13,20,40,.85);box-shadow:0 0 18px rgba(91,140,255,.25)}
-.g-tok b{font:700 clamp(18px,2.4vw,30px)/1.1 "JetBrains Mono",Consolas,monospace;color:#c4d2ff;letter-spacing:0}
-.g-tok i{font:600 10px "JetBrains Mono",Consolas,monospace;font-style:normal;color:#5eead4;margin-top:2px}
-.g-tok span:nth-child(3n+2){border-color:rgba(155,107,255,.55)}.g-tok span:nth-child(3n){border-color:rgba(52,211,153,.5)}
-.g-burst{position:fixed;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;z-index:3;box-shadow:0 0 10px currentColor}
