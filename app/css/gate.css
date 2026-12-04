@@ -127,3 +127,31 @@ body.has-uchip .phead{padding-right:280px!important}
 @media(max-height:860px) and (min-width:921px){.gm-row.rev{display:none}}
 @media(max-width:920px){.g-marquee{margin-top:4px}.gm-row.rev{display:none}}
 @media(prefers-reduced-motion:reduce){.gm-track{animation:none}.g-marquee{animation:none}}
+/* next-token prediction */
+.g-pred{margin:20px 0 0;max-width:640px;padding:12px 14px;border:1px solid #24305a;border-radius:14px;background:rgba(10,16,34,.62);backdrop-filter:blur(8px)}
+.gp-top{display:flex;align-items:center;gap:10px;font:13.5px "JetBrains Mono",Consolas,monospace;color:#c3cbe8;min-height:22px;white-space:nowrap;overflow:hidden}
+.gp-tag{flex:none;font:700 10px "Segoe UI",Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#b9a3ff;background:rgba(155,107,255,.14);padding:3px 8px;border-radius:6px}
+.gp-prompt b{color:#5eead4;font-weight:700}
+.gp-caret{width:8px;height:16px;background:#7da2ff;border-radius:1px;animation:gBlink 1s steps(2) infinite;flex:none}
+.gp-cands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;min-height:30px}
+.gp-c{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 10px;border:1px solid #1f2a4d;border-radius:10px;font:600 12px "JetBrains Mono",Consolas,monospace;color:#a9b3d6;transition:border-color .3s,background .3s,color .3s}
+.gp-bar{height:6px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden}.gp-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#5b8cff,#9b6bff)}
+.gp-p{color:#8a95bd;font-size:11px}
+.gp-c.win{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.08);color:#eef2ff}.gp-c.win .gp-bar i{background:linear-gradient(90deg,#34d399,#5eead4)}.gp-c.win .gp-p{color:#34d399}
+.g-pred+.g-console{margin-top:16px}
+/* project carousel */
+.g-side{display:flex;flex-direction:column;gap:16px;align-items:stretch}
+.g-proj{border:1px solid #24305a;border-radius:18px;background:rgba(10,16,34,.62);backdrop-filter:blur(8px);padding:14px 16px;animation:gIn .7s .5s ease-out both}
+.gpj-head{display:flex;align-items:center;justify-content:space-between;font:700 10.5px "Segoe UI",Inter,sans-serif;letter-spacing:1.1px;text-transform:uppercase;color:#5a6590;margin-bottom:10px}
+.gpj-dots{display:flex;gap:6px}.gpj-dots i{width:7px;height:7px;border-radius:50%;background:#24305a;cursor:pointer;transition:.3s}.gpj-dots i.on{width:18px;border-radius:4px;background:linear-gradient(90deg,#5b8cff,#9b6bff)}
+.gpj-stage{position:relative;height:64px}
+.gpj{position:absolute;inset:0;display:flex;align-items:center;gap:12px;opacity:0}
+.gpj-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#5b8cff,#9b6bff);box-shadow:0 8px 22px rgba(123,108,255,.35)}
+.gpj b{display:block;font-size:14.5px;color:#eef2ff}.gpj div>span{display:block;font-size:12.5px;color:#8a95bd}.gpj em{display:block;font-style:normal;font-size:11.5px;color:#5eead4;margin-top:2px}
+/* magnetic button shine */
+.g-btn{position:relative;overflow:hidden}
+.g-btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(123,140,255,.28),transparent);transform:skewX(-20deg);animation:gSweep 4.5s ease-in-out infinite}
+@keyframes gSweep{0%,70%{left:-60%}100%{left:130%}}
+@media(max-height:860px) and (min-width:921px){.g-stats{display:none}.g-proj{display:none}}
+@media(max-width:620px){.gp-cands{grid-template-columns:1fr}.gp-top{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.g-btn::after,.gp-caret,.g-proj{animation:none}}

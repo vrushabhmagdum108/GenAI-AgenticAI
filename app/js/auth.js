@@ -63,6 +63,11 @@ function open() {
   stopBg(); if (heroTl) { heroTl.kill(); heroTl = null; }
 }
 
+const PI = p => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const PROJ = [["AML Investigation & SAR Copilot", "Banking · Financial crime compliance", PI('<path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M12 3 3 8h18z"/>')],
+  ["Cyber Threat Intelligence", "Cybersecurity · Vulnerability prioritisation", PI('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>')],
+  ["M&A Due Diligence Assistant", "Finance · Legal · Mergers & acquisitions", PI('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>')],
+  ["IT Helpdesk Resolution Agent", "IT operations · Service desk", PI('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>')]];
 const ROW1 = [["Tokenization", "c1"], ["Word2Vec", "c1"], ["TF-IDF", "c1"], ["LSTM", "c1"], ["Attention", "c2"], ["Transformers", "c2"], ["BERT vs GPT", "c2"], ["Prompt engineering", "c2"], ["Embeddings", "c3"], ["Vector databases", "c3"], ["RAG pipeline", "c3"], ["Re-ranking", "c3"], ["LoRA & QLoRA", "c2"], ["RLHF & DPO", "c2"], ["Quantization", "c1"], ["Structured output", "c1"]];
 const ROW2 = [["LangGraph", "c2"], ["StateGraph", "c2"], ["Tool calling", "c3"], ["ReAct agents", "c3"], ["Multi-agent systems", "c1"], ["Supervisor pattern", "c1"], ["MCP", "c3"], ["A2A protocol", "c3"], ["Human-in-the-loop", "c2"], ["Agent memory", "c2"], ["AML Investigation Copilot", "ok"], ["Cyber Threat Intelligence", "ok"], ["M&A Due Diligence", "ok"], ["IT Helpdesk Agent", "ok"], ["FastAPI + Docker", "c1"], ["LangSmith tracing", "c1"]];
 /* ---------- landing layout: aurora + agent network canvas + live agent console (GSAP) + sign-in card ---------- */
@@ -83,13 +88,16 @@ function buildShell() {
       <div class="g-brand"><div class="g-logo sm">${logo}</div><span>${SITE}</span></div>
       <h2><span class="w">From</span> <span class="w">tokens</span> <span class="w">to</span> <em><span class="w">autonomous</span> <span class="w">agents.</span></em></h2>
       <p class="g-lead">A visual, hands-on path through Generative AI and Agentic AI: NLP, transformers and LLMs, RAG, fine-tuning, LangGraph agents and real projects.</p>
+      <div class="g-pred" aria-hidden="true"><div class="gp-top"><span class="gp-tag">next token</span><span class="gp-prompt"></span><span class="gp-caret"></span></div><div class="gp-cands"></div></div>
       <div class="g-console" aria-hidden="true">
         <div class="gc-top"><span class="d"></span><span class="d"></span><span class="d"></span><b>agent_run.py</b><span class="gc-st"><i></i>running</span></div>
         <div class="gc-body">${svg}<div class="gc-log"></div></div>
       </div>
       <div class="g-stats"><div><b data-n="164">164</b><span>topics</span></div><div><b data-n="12">12</b><span>modules</span></div><div><b data-n="4">4</b><span>live projects</span></div><div><b>Python</b><span>real code</span></div></div>
     </section>
-    <div class="g-side"><div class="g-card" role="dialog" aria-live="polite"></div></div>
+    <div class="g-side"><div class="g-card" role="dialog" aria-live="polite"></div>
+      <div class="g-proj" aria-label="Projects you will build"><div class="gpj-head"><span>Projects you will build</span><span class="gpj-dots">${PROJ.map((_, i) => `<i data-i="${i}"></i>`).join("")}</span></div><div class="gpj-stage">${PROJ.map(([n, d, ic], i) => `<div class="gpj" data-i="${i}"><span class="gpj-ic">${ic}</span><div><b>${n}</b><span>${d}</span><em>4 agents · human approval · LangGraph</em></div></div>`).join("")}</div></div>
+    </div>
   </div>
   <div class="g-marquee" aria-hidden="true">${[ROW1, ROW2].map((r, i) => `<div class="gm-row ${i ? "rev" : ""}"><div class="gm-track">${[...r, ...r].map(([t, c]) => `<span class="${c}"><i></i>${t}</span>`).join("")}</div></div>`).join("")}</div>
   <div class="g-spot" aria-hidden="true"></div>
@@ -110,7 +118,9 @@ async function startHero(P) {
   const lines = LOG.map(([who, c, t]) => { const d = document.createElement("div"); d.className = "gl"; d.innerHTML = `<span class="${c}">${who === "done" ? "✔" : "▸"} ${who}</span> <em></em>`; d._t = t; log.appendChild(d); return d; });
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const gsap = await loadGsap();
-  if (!gsap || still || !gate.isConnected) { lines.forEach(l => { l.style.opacity = 1; l.querySelector("em").textContent = l._t; }); return; }
+  if (!gsap || still || !gate.isConnected) { lines.forEach(l => { l.style.opacity = 1; l.querySelector("em").textContent = l._t; });
+    gate.querySelector(".gp-prompt").innerHTML = "From tokens to autonomous <b>agents</b>"; gate.querySelector(".gp-cands").innerHTML = [["agents", .88], ["models", .08], ["systems", .04]].map(([w, p], k) => `<div class="gp-c ${k ? "" : "win"}"><span class="gp-w">${w}</span><span class="gp-bar"><i style="width:${p * 100}%"></i></span><span class="gp-p">${p.toFixed(2)}</span></div>`).join("");
+    const s0 = gate.querySelector(".gpj"); if (s0) s0.style.opacity = 1; return; }
   const node = id => gate.querySelector(`.gn[data-n="${id}"]`);
   const type = (l) => { const em = l.querySelector("em"), o = { n: 0 }; return gsap.timeline().set(l, { opacity: 1, y: 0 })
     .to(o, { n: l._t.length, duration: Math.min(0.9, l._t.length * 0.028), ease: "none", onUpdate: () => { em.textContent = l._t.slice(0, Math.round(o.n)); } }); };
@@ -136,6 +146,34 @@ async function startHero(P) {
      .from(".g-stats > div", { y: 16, opacity: 0, stagger: .08, duration: .5 }, "-=.5")
      .from(".g-card", { x: 40, opacity: 0, duration: .9 }, .3);
   gate.querySelectorAll(".g-stats b[data-n]").forEach(b => { const o = { v: 0 }; gsap.to(o, { v: +b.dataset.n, duration: 1.6, delay: .9, ease: "power2.out", onUpdate: () => b.textContent = Math.round(o.v) }); });
+  // next-token prediction: shows how an LLM picks the next word
+  const PRED = [["Agents can plan, use tools and", [["remember", .71], ["reason", .18], ["code", .11]]],
+    ["RAG grounds every answer in your", [["documents", .84], ["data", .10], ["prompt", .06]]],
+    ["From tokens to autonomous", [["agents", .88], ["models", .08], ["systems", .04]]]];
+  const pp = gate.querySelector(".gp-prompt"), pc = gate.querySelector(".gp-cands");
+  const predTl = gsap.timeline({ repeat: -1, delay: 1.2 });
+  PRED.forEach(([txt, cands]) => {
+    predTl.call(() => { pp.textContent = txt; pc.innerHTML = cands.map(([w, p]) => `<div class="gp-c"><span class="gp-w">${w}</span><span class="gp-bar"><i style="width:0"></i></span><span class="gp-p">0.00</span></div>`).join(""); })
+      .add(() => { pc.querySelectorAll(".gp-c").forEach((el, k) => { const o = { v: 0 }, pv = cands[k][1];
+        gsap.to(el.querySelector("i"), { width: pv * 100 + "%", duration: .9, ease: "power2.out", delay: k * .08 });
+        gsap.to(o, { v: pv, duration: .9, delay: k * .08, ease: "power2.out", onUpdate: () => el.querySelector(".gp-p").textContent = o.v.toFixed(2) }); }); })
+      .to({}, { duration: 1.2 })
+      .call(() => { const win = pc.querySelector(".gp-c"); win.classList.add("win"); })
+      .to({}, { duration: .5 })
+      .call(() => { const w = cands[0][0]; const span = document.createElement("b"); span.textContent = " " + w; pp.appendChild(span); gsap.from(span, { opacity: 0, y: 6, duration: .4 }); })
+      .to({}, { duration: 1.8 });
+  });
+  // project carousel
+  const slides = [...gate.querySelectorAll(".gpj")], dots = [...gate.querySelectorAll(".gpj-dots i")]; let cur = 0;
+  const showP = i => { slides.forEach((s, k) => { if (k === i) gsap.fromTo(s, { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: .55, ease: "power2.out" }); else if (k === cur) gsap.to(s, { autoAlpha: 0, x: -24, duration: .4 }); else gsap.set(s, { autoAlpha: 0 }); });
+    dots.forEach((d, k) => d.classList.toggle("on", k === i)); cur = i; };
+  gsap.set(slides, { autoAlpha: 0 }); showP(0);
+  let pTimer = setInterval(() => { if (!gate.isConnected || gate.hidden) return clearInterval(pTimer); showP((cur + 1) % slides.length); }, 3600);
+  dots.forEach((d, k) => d.onclick = () => { if (k !== cur) showP(k); });
+  // magnetic sign-in button
+  gate.addEventListener("pointermove", e => { const b = gate.querySelector(".g-btn"); if (!b) return; const r = b.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy);
+    gsap.to(b, d < 140 ? { x: dx * .14, y: dy * .25, duration: .4, ease: "power3.out", overwrite: "auto" } : { x: 0, y: 0, duration: .6, ease: "elastic.out(1,.5)", overwrite: "auto" }); });
   // gentle 3D tilt of the card with the mouse
   const card = gate.querySelector(".g-card"), rx = gsap.quickTo(card, "rotationX", { duration: .6 }), ry = gsap.quickTo(card, "rotationY", { duration: .6 });
   gsap.set(card, { transformPerspective: 900 });
