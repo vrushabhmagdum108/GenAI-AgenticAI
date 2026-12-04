@@ -69,7 +69,11 @@ function updateNav(cur){
   if(a){ const r=a.getBoundingClientRect(), q=sb.getBoundingClientRect(); if(r.top<q.top+60||r.bottom>q.bottom-20) sb.scrollTop+=r.top-q.top-sb.clientHeight/2; }
 }
 function closeMenu(){ $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show'); }
-$('#menuBtn').onclick=()=>{ $('#sidebar').classList.add('open'); $('#scrim').classList.add('show'); };
+const DESK=()=>matchMedia('(min-width:901px)').matches;
+function setSb(off){ document.querySelector('.app').classList.toggle('sb-off',off); try{localStorage.setItem('genai_sb_off',off?'1':'')}catch(e){} }
+try{ if(localStorage.getItem('genai_sb_off')) setSb(true); }catch(e){}
+$('#sbCol').onclick=()=>setSb(true);
+$('#menuBtn').onclick=()=>{ if(DESK()){ setSb(false); return; } $('#sidebar').classList.add('open'); $('#scrim').classList.add('show'); };
 $('#scrim').onclick=closeMenu;
 
 /* ---------- topic page ---------- */

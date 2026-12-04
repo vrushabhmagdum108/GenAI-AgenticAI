@@ -14,6 +14,14 @@ body.xs-page>*:not(.xs):not(.xs-menu):not(.xs-scrim):not(.uchip):not(.idle-warn)
 .xs-in{position:static;width:auto;padding:22px 14px 14px;background:none;border:0;overflow:visible;z-index:auto}
 .xs-brand{display:flex;align-items:center;gap:12px;padding:0 8px 20px}
 .xs-logo{width:40px;height:40px;border-radius:12px;background:var(--xs-grad);display:grid;place-items:center;box-shadow:0 8px 24px rgba(123,108,255,.45);flex:none}
+.xs-brand .sb-col{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--xs-muted);border:1px solid var(--xs-line);background:var(--xs-panel);cursor:pointer}
+.xs-brand .sb-col:hover{color:#fff;border-color:var(--xs-line2)}
+body.xs-page{transition:padding-left .25s}
+.xs{transition:transform .25s}
+body.xs-off.xs-page{padding-left:0}
+body.xs-off .xs:not(.xs-in){transform:translateX(-100%)}
+body.xs-off .xs-menu{display:grid}
+body.xs-off .topbar{padding-left:72px!important}
 .xs-brand h2{font-size:16px;font-weight:700;letter-spacing:.1px;line-height:1.2;margin:0;color:var(--xs-text);font-family:var(--xs-sans)}
 .xs-brand small{display:block;color:var(--xs-muted);font-size:12px;font-weight:500;margin-top:2px}
 .xs-tracks{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 6px 12px;padding:4px;border:1px solid var(--xs-line);border-radius:12px;background:var(--xs-bg2)}
@@ -32,7 +40,9 @@ body.xs-page>*:not(.xs):not(.xs-menu):not(.xs-scrim):not(.uchip):not(.idle-warn)
 .xs-menu{display:none;position:fixed;top:12px;left:12px;z-index:70;width:40px;height:40px;border-radius:10px;border:1px solid var(--xs-line);background:var(--xs-panel);color:#cdd5f3;cursor:pointer;place-items:center}
 .xs-scrim{display:none}
 @media (max-width:900px){
+ .xs-brand .sb-col{display:none}
  body.xs-page{padding-left:0;padding-top:58px}
+ body.xs-off .topbar{padding-left:64px!important}
  .xs:not(.xs-in){transform:translateX(-100%);transition:transform .3s;width:300px}
  .xs.open{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.6)}
  .xs-menu{display:grid}

@@ -25,6 +25,13 @@ aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:linear-gradi
 aside::-webkit-scrollbar{width:6px}aside::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px 20px}
 .logo{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 24px rgba(123,108,255,.45)}
+.brand>div:nth-child(2){flex:1;min-width:0}
+.sb-col{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--muted);border:1px solid var(--line);background:var(--panel)}
+.sb-col:hover{color:#fff;border-color:var(--line2)}
+.app{transition:grid-template-columns .25s}
+.app.sb-off{grid-template-columns:0 minmax(0,1fr)}
+.app.sb-off>aside{visibility:hidden;padding:0;border:0;overflow:hidden}
+.app.sb-off .menu-btn{display:grid;place-items:center}
 .brand h2{font-size:16px;font-weight:700;letter-spacing:.1px;line-height:1.2}
 .brand small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:2px}
 .prog{margin:0 6px 18px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,rgba(91,140,255,.08),rgba(155,107,255,.06))}
@@ -230,6 +237,8 @@ pre.code{margin:0;padding:18px 20px;overflow-x:auto;font-family:var(--mono);font
   aside{position:fixed;left:0;top:0;width:300px;transform:translateX(-100%);transition:transform .3s}
   aside.open{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.6)}
   .menu-btn{display:grid;place-items:center}
+  .sb-col{display:none}
+  .app.sb-off{grid-template-columns:1fr}.app.sb-off>aside{visibility:visible;padding:22px 14px 30px;border-right:1px solid var(--line);overflow-y:auto}
   main{padding:0 16px 40px}
   .topbar{margin:0 -16px;padding-left:16px;padding-right:16px}
   .hero{gap:14px}.hero .badge{flex-basis:48px;height:48px;font-size:17px}.hero h1{font-size:23px}
