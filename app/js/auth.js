@@ -112,8 +112,11 @@ const loadGsap = () => window.gsap ? Promise.resolve(window.gsap) : new Promise(
   s.onload = () => res(window.gsap); s.onerror = () => res(null); document.head.appendChild(s); });
 let heroTl = null;
 async function startHero(P) {
-  const LOG = [["user", "c1", "Which policy covers flood damage?"], ["planner", "c2", "plan: retrieve → check → answer"], ["rag", "c3", "4 chunks from vector DB · score 0.91"],
-    ["tool", "c3", "tool_call(policy) → HOME-PLUS"], ["llm", "c2", "drafting a grounded answer…"], ["critic", "c1", "cited ✓ · no hallucination ✓"], ["done", "ok", "answer ready in 1.8s"]];
+  const RUNS = [["Which policy covers flood damage?", "plan: retrieve → check → answer", "4 chunks from vector DB · score 0.91", "tool_call(policy) → HOME-PLUS", "drafting a grounded answer…", "cited ✓ · no hallucination ✓", "answer ready in 1.8s"],
+    ["Summarise the Q3 risk report", "plan: read → extract → summarise", "6 chunks from report.pdf · score 0.88", "tool_call(calc_ratios) → 3 alerts", "writing a 5-point summary…", "facts checked ✓ · sources cited ✓", "summary ready in 2.3s"],
+    ["Is this transaction suspicious?", "plan: profile → screen → decide", "12 similar past cases · score 0.93", "tool_call(sanctions_check) → clear", "risk score 0.27 → low", "rules passed ✓ · audit log saved ✓", "decision ready in 1.2s"]];
+  let run = 0;
+  const LOG = [["user", "c1"], ["planner", "c2"], ["rag", "c3"], ["tool", "c3"], ["llm", "c2"], ["critic", "c1"], ["done", "ok"]].map((r, k) => [...r, RUNS[0][k]]);
   const log = gate.querySelector(".gc-log"), pk = gate.querySelector(".gpk");
   const lines = LOG.map(([who, c, t]) => { const d = document.createElement("div"); d.className = "gl"; d.innerHTML = `<span class="${c}">${who === "done" ? "✔" : "▸"} ${who}</span> <em></em>`; d._t = t; log.appendChild(d); return d; });
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -128,7 +131,7 @@ async function startHero(P) {
   const send = (f, t, col) => { const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("r", 4); c.setAttribute("class", "pk " + col); c.setAttribute("filter", "url(#gGlow)"); c.setAttribute("cx", P[f][2]); c.setAttribute("cy", P[f][3]); c.style.opacity = 0; pk.appendChild(c);
     return gsap.timeline().set(c, { opacity: 1 }).fromTo(c, { attr: { cx: P[f][2], cy: P[f][3] } }, { attr: { cx: P[t][2], cy: P[t][3] }, duration: .6, ease: "power1.inOut", immediateRender: false }).to(c, { opacity: 0, duration: .15 }); };
   gsap.set(lines, { opacity: 0, y: 4 });
-  heroTl = gsap.timeline({ repeat: -1, repeatDelay: .4, onRepeat: () => { gsap.set(lines, { opacity: 0 }); lines.forEach(l => l.querySelector("em").textContent = ""); } });
+  heroTl = gsap.timeline({ repeat: -1, repeatDelay: .4, onRepeat: () => { run = (run + 1) % RUNS.length; gsap.set(lines, { opacity: 0 }); lines.forEach((l, k) => { l.querySelector("em").textContent = ""; l._t = RUNS[run][k]; }); } });
   heroTl.add(hit("user")).add(type(lines[0]), "<").add(send("user", "plan", "c1"), ">-.3")
     .add(hit("plan")).add(type(lines[1]), "<").add(send("plan", "rag", "c2"), ">-.2").add(send("plan", "tool", "c2"), "<")
     .add(hit("rag")).add(type(lines[2]), "<").add(hit("tool"), ">-.4").add(type(lines[3]), "<")
@@ -138,14 +141,32 @@ async function startHero(P) {
     .add(gsap.to(gate.querySelectorAll(".gn .gb"), { stroke: "#34d399", duration: .3, stagger: .05, yoyo: true, repeat: 1 }))
     .add(type(lines[6]), "<").to({}, { duration: 2.4 });
   // entrance
+  const em = gate.querySelector(".g-hero h2 em"), ews = em.querySelectorAll(".w");
+  const tok = document.createElement("span"); tok.className = "g-tok";
+  tok.innerHTML = [["auto", 4384], ["nom", 6351], ["ous", 788], [" agent", 8479], ["s", 82], [".", 13]].map(([t, id]) => `<span><b>${t.replace(" ", "·")}</b><i>${id}</i></span>`).join("");
+  em.appendChild(tok);
+  const tokChips = tok.querySelectorAll("span");
   const ent = gsap.timeline({ defaults: { ease: "power3.out" } });
   ent.from(".g-brand", { y: 16, opacity: 0, duration: .6 })
-     .from(".g-hero h2 .w", { y: 40, opacity: 0, rotateX: -50, transformOrigin: "50% 100%", stagger: .08, duration: .8 }, "-=.3")
+     .from(".g-hero h2 > .w", { y: 40, opacity: 0, rotateX: -50, transformOrigin: "50% 100%", stagger: .08, duration: .8 }, "-=.3")
+     .set(ews, { opacity: 0 }, 0)
+     .fromTo(tokChips, { opacity: 0, y: 14, scale: .8 }, { opacity: 1, y: 0, scale: 1, stagger: .09, duration: .45, ease: "back.out(2)" }, "-=.2")
+     .to(tokChips, { opacity: 0, scale: .9, filter: "blur(6px)", stagger: .04, duration: .35, delay: .7 })
+     .fromTo(ews, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", stagger: .1, duration: .5 }, "-=.25")
+     .set(tokChips, { filter: "none" })
      .from(".g-lead", { y: 14, opacity: 0, duration: .6 }, "-=.45")
      .from(".g-console", { y: 30, opacity: 0, scale: .97, duration: .8 }, "-=.35")
      .from(".g-stats > div", { y: 16, opacity: 0, stagger: .08, duration: .5 }, "-=.5")
      .from(".g-card", { x: 40, opacity: 0, duration: .9 }, .3);
   gate.querySelectorAll(".g-stats b[data-n]").forEach(b => { const o = { v: 0 }; gsap.to(o, { v: +b.dataset.n, duration: 1.6, delay: .9, ease: "power2.out", onUpdate: () => b.textContent = Math.round(o.v) }); });
+  // hover the gradient words to see how a tokenizer splits them
+  em.addEventListener("mouseenter", () => { gsap.to(ews, { opacity: 0, duration: .2, overwrite: true }); gsap.to(tokChips, { opacity: 1, y: 0, scale: 1, stagger: .03, duration: .25, overwrite: true }); });
+  em.addEventListener("mouseleave", () => { gsap.to(tokChips, { opacity: 0, duration: .2, overwrite: true }); gsap.to(ews, { opacity: 1, duration: .3, overwrite: true }); });
+  // particle burst when Sign in is clicked
+  gate.addEventListener("click", e => { const b = e.target.closest(".g-btn"); if (!b) return; const r = b.getBoundingClientRect();
+    for (let k = 0; k < 18; k++) { const d = document.createElement("i"); d.className = "g-burst"; d.style.left = e.clientX + "px"; d.style.top = e.clientY + "px"; d.style.background = ["#5b8cff", "#9b6bff", "#34d399"][k % 3]; gate.appendChild(d);
+      const ang = Math.random() * 6.283, dist = 40 + Math.random() * 80;
+      gsap.to(d, { x: Math.cos(ang) * dist, y: Math.sin(ang) * dist, opacity: 0, scale: .3, duration: .7 + Math.random() * .4, ease: "power2.out", onComplete: () => d.remove() }); } });
   // next-token prediction: shows how an LLM picks the next word
   const PRED = [["Agents can plan, use tools and", [["remember", .71], ["reason", .18], ["code", .11]]],
     ["RAG grounds every answer in your", [["documents", .84], ["data", .10], ["prompt", .06]]],
