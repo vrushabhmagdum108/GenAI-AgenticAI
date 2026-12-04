@@ -121,6 +121,7 @@ async function startHero(P) {
   const lines = LOG.map(([who, c, t]) => { const d = document.createElement("div"); d.className = "gl"; d.innerHTML = `<span class="${c}">${who === "done" ? "✔" : "▸"} ${who}</span> <em></em>`; d._t = t; log.appendChild(d); return d; });
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const gsap = await loadGsap();
+  if (!gate.querySelector(".gc-log") || gate.hidden) return;   // the user was let in while GSAP loaded
   if (!gsap || still || !gate.isConnected) { lines.forEach(l => { l.style.opacity = 1; l.querySelector("em").textContent = l._t; });
     gate.querySelector(".gp-prompt").innerHTML = "From tokens to autonomous <b>agents</b>"; gate.querySelector(".gp-cands").innerHTML = [["agents", .88], ["models", .08], ["systems", .04]].map(([w, p], k) => `<div class="gp-c ${k ? "" : "win"}"><span class="gp-w">${w}</span><span class="gp-bar"><i style="width:${p * 100}%"></i></span><span class="gp-p">${p.toFixed(2)}</span></div>`).join("");
     const s0 = gate.querySelector(".gpj"); if (s0) s0.style.opacity = 1; return; }
