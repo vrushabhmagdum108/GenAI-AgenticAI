@@ -54,7 +54,8 @@ html.gated body{overflow:hidden}
 @keyframes gIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes gShine{to{background-position:-200% 0}}
 .g-card{position:relative;z-index:2;width:100%;text-align:center;background:linear-gradient(180deg,rgba(18,27,54,.82),rgba(10,16,34,.82));backdrop-filter:blur(14px);border:1px solid #24305a;border-radius:24px;padding:36px 32px 30px;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04);animation:gIn .7s .1s ease-out both}
-.g-card::before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(140deg,rgba(91,140,255,.6),transparent 40%,transparent 60%,rgba(155,107,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@property --gAng{syntax:"<angle>";inherits:false;initial-value:0deg}
+.g-card::before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1.5px;background:conic-gradient(from var(--gAng),rgba(91,140,255,.15) 0deg,rgba(91,140,255,.15) 200deg,#5b8cff 260deg,#b28cff 300deg,#5eead4 330deg,rgba(91,140,255,.15) 360deg);animation:gRot 5s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 @media(max-width:920px){.g-wrap{grid-template-columns:1fr;gap:28px;max-width:560px}.g-hero{text-align:center;max-width:none}.g-brand{justify-content:center}.g-hero h2{margin:18px 0 12px}.g-lead{margin:0 auto}.g-console{text-align:left;margin:22px auto 18px}.g-stats{margin:0 auto}#gate{justify-content:flex-start}}
 @media(max-width:520px){.g-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.g-card{padding:28px 20px 24px}}
 @media(prefers-reduced-motion:reduce){.g-hero,.g-card,.g-hero h2 em,.g-hero h2 em .w,.g-aurora b,.ge,.gc-st i{animation:none}}
@@ -155,3 +156,7 @@ body.has-uchip .phead{padding-right:280px!important}
 @media(max-height:860px) and (min-width:921px){.g-stats{display:none}.g-proj{display:none}}
 @media(max-width:620px){.gp-cands{grid-template-columns:1fr}.gp-top{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.g-btn::after,.gp-caret,.g-proj{animation:none}}
+@keyframes gRot{to{--gAng:360deg}}
+.g-card::after{content:"";position:absolute;inset:-30px;border-radius:40px;z-index:-1;background:conic-gradient(from var(--gAng),transparent 0deg,transparent 240deg,rgba(123,108,255,.22) 300deg,transparent 360deg);filter:blur(28px);animation:gRot 5s linear infinite;pointer-events:none}
+.grip{fill:none;stroke:currentColor;stroke-width:1.5}
+@media(prefers-reduced-motion:reduce){.g-card::before,.g-card::after{animation:none}}

@@ -57,10 +57,16 @@ function show(state, extra = {}) {
   const bi = document.getElementById("gIn"); if (bi) bi.onclick = login;
   const bo = document.getElementById("gOut"); if (bo) bo.onclick = () => signOut(auth);
 }
+let opening = false;
 function open() {
+  const animate = window.gsap && gate && !gate.hidden && gate.querySelector(".g-card") && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.remove("gated");
-  if (gate) { gate.hidden = true; gate.innerHTML = ""; }
-  stopBg(); if (heroTl) { heroTl.kill(); heroTl = null; }
+  const done = () => { opening = false; if (gate) { gate.hidden = true; gate.innerHTML = ""; window.gsap && gsap.set(gate, { clearProps: "all" }); } stopBg(); if (heroTl) { heroTl.kill(); heroTl = null; } };
+  if (!animate) { if (!opening) done(); return; }
+  if (opening) return; opening = true;
+  const page = [...document.body.children].filter(e => e !== gate && !/^(SCRIPT|STYLE|LINK)$/.test(e.tagName));
+  gsap.to(gate, { opacity: 0, scale: 1.06, filter: "blur(10px)", duration: .75, ease: "power2.in", onComplete: done });
+  gsap.fromTo(page, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .7, delay: .35, ease: "power3.out", clearProps: "opacity,transform" });
 }
 
 const PI = p => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -78,7 +84,7 @@ function buildShell() {
   const P = Object.fromEntries(N.map(n => [n[0], n]));
   const svg = `<svg class="gc-graph" viewBox="0 0 330 190" aria-hidden="true">
     <defs><filter id="gGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-    ${E.map(([f, t]) => `<line class="ge" x1="${P[f][2]}" y1="${P[f][3]}" x2="${P[t][2]}" y2="${P[t][3]}"/>`).join("")}
+    ${E.map(([f, t]) => `<line class="ge" data-e="${f}-${t}" x1="${P[f][2]}" y1="${P[f][3]}" x2="${P[t][2]}" y2="${P[t][3]}"/>`).join("")}
     <path class="ge loop" d="M300 80 C 290 30, 250 30, 240 78"/>
     ${N.map(([id, l, x, y, c]) => `<g class="gn ${c}" data-n="${id}" transform="translate(${x} ${y})"><circle class="gh" r="17"/><circle class="gb" r="12"/><text y="31">${l}</text></g>`).join("")}
     <g class="gpk"></g></svg>`;
@@ -125,9 +131,15 @@ async function startHero(P) {
   const node = id => gate.querySelector(`.gn[data-n="${id}"]`);
   const type = (l) => { const em = l.querySelector("em"), o = { n: 0 }; return gsap.timeline().set(l, { opacity: 1, y: 0 })
     .to(o, { n: l._t.length, duration: Math.min(0.9, l._t.length * 0.028), ease: "none", onUpdate: () => { em.textContent = l._t.slice(0, Math.round(o.n)); } }); };
-  const hit = id => gsap.timeline().to(node(id).querySelector(".gh"), { attr: { r: 22 }, opacity: 1, duration: .25, ease: "power2.out" }).to(node(id).querySelector(".gh"), { attr: { r: 17 }, opacity: .35, duration: .6 });
+  const svgEl = gate.querySelector(".gc-graph");
+  const hit = id => { const g = node(id), rp = document.createElementNS("http://www.w3.org/2000/svg", "circle"); rp.setAttribute("class", "grip"); rp.setAttribute("r", 12); rp.style.opacity = 0; g.appendChild(rp);
+    return gsap.timeline().to(g.querySelector(".gh"), { attr: { r: 22 }, opacity: 1, duration: .25, ease: "power2.out" })
+      .fromTo(rp, { attr: { r: 12 }, opacity: .9 }, { attr: { r: 30 }, opacity: 0, duration: .9, ease: "power2.out" }, 0)
+      .to(g.querySelector(".gh"), { attr: { r: 17 }, opacity: .35, duration: .6 }, .25); };
+  const edge = (f, t) => svgEl.querySelector(`line[data-e="${f}-${t}"]`);
   const send = (f, t, col) => { const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("r", 4); c.setAttribute("class", "pk " + col); c.setAttribute("filter", "url(#gGlow)"); c.setAttribute("cx", P[f][2]); c.setAttribute("cy", P[f][3]); c.style.opacity = 0; pk.appendChild(c);
-    return gsap.timeline().set(c, { opacity: 1 }).fromTo(c, { attr: { cx: P[f][2], cy: P[f][3] } }, { attr: { cx: P[t][2], cy: P[t][3] }, duration: .6, ease: "power1.inOut", immediateRender: false }).to(c, { opacity: 0, duration: .15 }); };
+    const ln = edge(f, t);
+    return gsap.timeline().set(c, { opacity: 1 }).add(ln ? gsap.to(ln, { stroke: col === "c3" ? "#34d399" : col === "c2" ? "#9b6bff" : "#5b8cff", strokeWidth: 2.4, strokeOpacity: 1, duration: .25 }) : gsap.timeline(), 0).fromTo(c, { attr: { cx: P[f][2], cy: P[f][3] } }, { attr: { cx: P[t][2], cy: P[t][3] }, duration: .6, ease: "power1.inOut", immediateRender: false }, 0).to(c, { opacity: 0, duration: .15 }).add(ln ? gsap.to(ln, { stroke: "#2b3a68", strokeWidth: 1.4, duration: 1.6, delay: .4 }) : gsap.timeline()); };
   gsap.set(lines, { opacity: 0, y: 4 });
   heroTl = gsap.timeline({ repeat: -1, repeatDelay: .4, onRepeat: () => { gsap.set(lines, { opacity: 0 }); lines.forEach(l => l.querySelector("em").textContent = ""); } });
   heroTl.add(hit("user")).add(type(lines[0]), "<").add(send("user", "plan", "c1"), ">-.3")
@@ -137,6 +149,7 @@ async function startHero(P) {
     .add(hit("llm")).add(type(lines[4]), "<").add(send("llm", "critic", "c2"), ">-.2")
     .add(hit("critic")).add(type(lines[5]), "<")
     .add(gsap.to(gate.querySelectorAll(".gn .gb"), { stroke: "#34d399", duration: .3, stagger: .05, yoyo: true, repeat: 1 }))
+    .add(gsap.to(gate.querySelectorAll(".ge"), { stroke: "#34d399", strokeWidth: 2, duration: .35, stagger: .04, yoyo: true, repeat: 1, repeatDelay: .8 }), "<")
     .add(type(lines[6]), "<").to({}, { duration: 2.4 });
   // entrance
   const ent = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -175,6 +188,9 @@ async function startHero(P) {
   gate.addEventListener("pointermove", e => { const b = gate.querySelector(".g-btn"); if (!b) return; const r = b.getBoundingClientRect();
     const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy);
     gsap.to(b, d < 140 ? { x: dx * .14, y: dy * .25, duration: .4, ease: "power3.out", overwrite: "auto" } : { x: 0, y: 0, duration: .6, ease: "elastic.out(1,.5)", overwrite: "auto" }); });
+  // depth: layers drift at different speeds with the mouse
+  const layers = [[".g-aurora", 28], [".g-bg", 12], [".g-console", -8], [".g-pred", -5], [".g-marquee", 6]].map(([s, k]) => { const el = gate.querySelector(s); return el && [gsap.quickTo(el, "x", { duration: 1.2, ease: "power3.out" }), gsap.quickTo(el, "y", { duration: 1.2, ease: "power3.out" }), k]; }).filter(Boolean);
+  gate.addEventListener("pointermove", e => { const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5; layers.forEach(([qx, qy, k]) => { qx(nx * k); qy(ny * k); }); });
   // gentle 3D tilt of the card with the mouse
   const card = gate.querySelector(".g-card"), rx = gsap.quickTo(card, "rotationX", { duration: .6 }), ry = gsap.quickTo(card, "rotationY", { duration: .6 });
   gsap.set(card, { transformPerspective: 900 });
