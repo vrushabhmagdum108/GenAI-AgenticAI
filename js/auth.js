@@ -60,58 +60,80 @@ function show(state, extra = {}) {
 function open() {
   document.documentElement.classList.remove("gated");
   if (gate) { gate.hidden = true; gate.innerHTML = ""; }
-  stopBg(); cancelAnimationFrame(orbRaf);
+  stopBg(); if (heroTl) { heroTl.kill(); heroTl = null; }
 }
 
-/* ---------- landing layout: animated agent network + hero + card ---------- */
+/* ---------- landing layout: aurora + agent network canvas + live agent console (GSAP) + sign-in card ---------- */
 function buildShell() {
   if (gate.querySelector(".g-card")) return;
-  const steps = ["Tokens", "Embeddings", "Attention", "LLMs", "RAG", "Tools", "Agents"];
+  const N = [["user", "User", 28, 95, "c1"], ["plan", "Planner", 98, 95, "c2"], ["rag", "RAG", 168, 38, "c3"], ["tool", "Tool", 168, 152, "c3"], ["llm", "LLM", 238, 95, "c2"], ["critic", "Critic", 300, 95, "c1"]];
+  const E = [["user", "plan"], ["plan", "rag"], ["plan", "tool"], ["rag", "llm"], ["tool", "llm"], ["llm", "critic"]];
+  const P = Object.fromEntries(N.map(n => [n[0], n]));
+  const svg = `<svg class="gc-graph" viewBox="0 0 330 190" aria-hidden="true">
+    <defs><filter id="gGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    ${E.map(([f, t]) => `<line class="ge" x1="${P[f][2]}" y1="${P[f][3]}" x2="${P[t][2]}" y2="${P[t][3]}"/>`).join("")}
+    <path class="ge loop" d="M300 80 C 290 30, 250 30, 240 78"/>
+    ${N.map(([id, l, x, y, c]) => `<g class="gn ${c}" data-n="${id}" transform="translate(${x} ${y})"><circle class="gh" r="17"/><circle class="gb" r="12"/><text y="31">${l}</text></g>`).join("")}
+    <g class="gpk"></g></svg>`;
   gate.innerHTML = `<div class="g-aurora" aria-hidden="true"><b></b><b></b><b></b></div><canvas class="g-bg" aria-hidden="true"></canvas>
   <div class="g-wrap">
     <section class="g-hero">
       <div class="g-brand"><div class="g-logo sm">${logo}</div><span>${SITE}</span></div>
-      <h2>From tokens to <em>autonomous agents</em>.</h2>
-      <p class="g-lead">A visual, hands-on path through Generative AI and Agentic AI: NLP foundations, transformers and LLMs, RAG, fine-tuning, LangGraph agents and real projects.</p>
-      <div class="g-flow" aria-label="Learning path">${steps.map((s, i) => `<span style="--i:${i}">${s}</span>`).join('<i aria-hidden="true"></i>')}</div>
-      <div class="g-stats"><div><b>164</b><span>topics</span></div><div><b>12</b><span>modules</span></div><div><b>4</b><span>live projects</span></div><div><b>Python</b><span>real code</span></div></div>
+      <h2><span class="w">From</span> <span class="w">tokens</span> <span class="w">to</span> <em><span class="w">autonomous</span> <span class="w">agents.</span></em></h2>
+      <p class="g-lead">A visual, hands-on path through Generative AI and Agentic AI: NLP, transformers and LLMs, RAG, fine-tuning, LangGraph agents and real projects.</p>
+      <div class="g-console" aria-hidden="true">
+        <div class="gc-top"><span class="d"></span><span class="d"></span><span class="d"></span><b>agent_run.py</b><span class="gc-st"><i></i>running</span></div>
+        <div class="gc-body">${svg}<div class="gc-log"></div></div>
+      </div>
+      <div class="g-stats"><div><b data-n="164">164</b><span>topics</span></div><div><b data-n="12">12</b><span>modules</span></div><div><b data-n="4">4</b><span>live projects</span></div><div><b>Python</b><span>real code</span></div></div>
     </section>
-    <div class="g-side">
-      <div class="g-orbit" aria-hidden="true"><svg class="g-osvg" width="1" height="1"><defs><linearGradient id="gLn" x1="0" x2="1"><stop offset="0" stop-color="#5b8cff" stop-opacity=".0"/><stop offset="1" stop-color="#9b6bff" stop-opacity=".55"/></linearGradient></defs><ellipse class="g-ell" cx="0" cy="0" rx="300" ry="260"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/></svg><span class="g-chip"><i class="c2"></i>LLM</span><span class="g-chip"><i class="c1"></i>Planner</span><span class="g-chip"><i class="c3"></i>Tools</span><span class="g-chip"><i class="c2"></i>Memory</span><span class="g-chip"><i class="c1"></i>RAG</span><span class="g-chip"><i class="c3"></i>Vector DB</span><span class="g-chip"><i class="c2"></i>MCP</span><span class="g-chip"><i class="c1"></i>Critic</span></div>
-      <div class="g-card" role="dialog" aria-live="polite"></div>
-    </div>
+    <div class="g-side"><div class="g-card" role="dialog" aria-live="polite"></div></div>
   </div>
   <div class="g-foot">${SITE} · Generative AI &amp; Agentic AI</div>`;
   startBg(gate.querySelector(".g-bg"));
-  startOrbit();
+  startHero(P);
 }
-let orbRaf = 0;
-function startOrbit() {
-  cancelAnimationFrame(orbRaf);
-  const o = gate.querySelector(".g-orbit"); if (!o) return;
-  const chips = [...o.querySelectorAll(".g-chip")], lines = [...o.querySelectorAll("line")], ell = o.querySelector(".g-ell");
+const loadGsap = () => window.gsap ? Promise.resolve(window.gsap) : new Promise(res => {
+  const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js";
+  s.onload = () => res(window.gsap); s.onerror = () => res(null); document.head.appendChild(s); });
+let heroTl = null;
+async function startHero(P) {
+  const LOG = [["user", "c1", "Which policy covers flood damage?"], ["planner", "c2", "plan: retrieve → check → answer"], ["rag", "c3", "4 chunks from vector DB · score 0.91"],
+    ["tool", "c3", "tool_call(policy) → HOME-PLUS"], ["llm", "c2", "drafting a grounded answer…"], ["critic", "c1", "cited ✓ · no hallucination ✓"], ["done", "ok", "answer ready in 1.8s"]];
+  const log = gate.querySelector(".gc-log"), pk = gate.querySelector(".gpk");
+  const lines = LOG.map(([who, c, t]) => { const d = document.createElement("div"); d.className = "gl"; d.innerHTML = `<span class="${c}">${who === "done" ? "✔" : "▸"} ${who}</span> <em></em>`; d._t = t; log.appendChild(d); return d; });
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let rx = 0, ry = 0, base = 0, last = 0;
-  function fit() {
-    const side = gate.querySelector(".g-side"), card = gate.querySelector(".g-card"); if (!side || !card) return;
-    const s = side.getBoundingClientRect(), c = card.getBoundingClientRect();
-    const hero = gate.querySelector(".g-hero > h2"), hr = hero ? Math.max(...[...gate.querySelectorAll(".g-hero > *")].map(e => e.getBoundingClientRect().right)) : 0;
-    const cx = s.left + s.width / 2, room = Math.min(innerWidth - cx - 70, cx - hr - 70);
-    // chips (about 110x32) must never touch the card: pick the smallest ry that clears its corners
-    const Xt = c.width / 2 + 58, Yt = c.height / 2 + 20;
-    rx = Math.min(c.width / 2 + 200, room);
-    const ryNeed = rx > Xt + 10 ? Yt / Math.sqrt(1 - (Xt / rx) ** 2) + 8 : 1e9;
-    ry = Math.max(ryNeed, c.height / 2 + 90);
-    const ok = innerWidth >= 1200 && c.height > 200 && ry <= innerHeight / 2 - 22;
-    o.style.display = ok ? "" : "none"; ell.setAttribute("rx", rx); ell.setAttribute("ry", ry);
-  }
-  function tick(ts) {
-    const dt = Math.min(50, ts - (last || ts)); last = ts; base += dt * 0.00007;
-    chips.forEach((ch, k) => { const t = base + k * Math.PI * 2 / chips.length, x = rx * Math.cos(t), y = ry * Math.sin(t);
-      ch.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`; lines[k].setAttribute("x2", x); lines[k].setAttribute("y2", y); });
-    if (!still && gate.isConnected && !gate.hidden) orbRaf = requestAnimationFrame(tick);
-  }
-  fit(); addEventListener("resize", fit); const card = gate.querySelector(".g-card"); if (card && window.ResizeObserver) new ResizeObserver(fit).observe(card); orbRaf = requestAnimationFrame(tick);
+  const gsap = await loadGsap();
+  if (!gsap || still || !gate.isConnected) { lines.forEach(l => { l.style.opacity = 1; l.querySelector("em").textContent = l._t; }); return; }
+  const node = id => gate.querySelector(`.gn[data-n="${id}"]`);
+  const type = (l) => { const em = l.querySelector("em"), o = { n: 0 }; return gsap.timeline().set(l, { opacity: 1, y: 0 })
+    .to(o, { n: l._t.length, duration: Math.min(0.9, l._t.length * 0.028), ease: "none", onUpdate: () => { em.textContent = l._t.slice(0, Math.round(o.n)); } }); };
+  const hit = id => gsap.timeline().to(node(id).querySelector(".gh"), { attr: { r: 22 }, opacity: 1, duration: .25, ease: "power2.out" }).to(node(id).querySelector(".gh"), { attr: { r: 17 }, opacity: .35, duration: .6 });
+  const send = (f, t, col) => { const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("r", 4); c.setAttribute("class", "pk " + col); c.setAttribute("filter", "url(#gGlow)"); c.setAttribute("cx", P[f][2]); c.setAttribute("cy", P[f][3]); c.style.opacity = 0; pk.appendChild(c);
+    return gsap.timeline().set(c, { opacity: 1 }).fromTo(c, { attr: { cx: P[f][2], cy: P[f][3] } }, { attr: { cx: P[t][2], cy: P[t][3] }, duration: .6, ease: "power1.inOut", immediateRender: false }).to(c, { opacity: 0, duration: .15 }); };
+  gsap.set(lines, { opacity: 0, y: 4 });
+  heroTl = gsap.timeline({ repeat: -1, repeatDelay: .4, onRepeat: () => { gsap.set(lines, { opacity: 0 }); lines.forEach(l => l.querySelector("em").textContent = ""); } });
+  heroTl.add(hit("user")).add(type(lines[0]), "<").add(send("user", "plan", "c1"), ">-.3")
+    .add(hit("plan")).add(type(lines[1]), "<").add(send("plan", "rag", "c2"), ">-.2").add(send("plan", "tool", "c2"), "<")
+    .add(hit("rag")).add(type(lines[2]), "<").add(hit("tool"), ">-.4").add(type(lines[3]), "<")
+    .add(send("rag", "llm", "c3")).add(send("tool", "llm", "c3"), "<")
+    .add(hit("llm")).add(type(lines[4]), "<").add(send("llm", "critic", "c2"), ">-.2")
+    .add(hit("critic")).add(type(lines[5]), "<")
+    .add(gsap.to(gate.querySelectorAll(".gn .gb"), { stroke: "#34d399", duration: .3, stagger: .05, yoyo: true, repeat: 1 }))
+    .add(type(lines[6]), "<").to({}, { duration: 2.4 });
+  // entrance
+  const ent = gsap.timeline({ defaults: { ease: "power3.out" } });
+  ent.from(".g-brand", { y: 16, opacity: 0, duration: .6 })
+     .from(".g-hero h2 .w", { y: 40, opacity: 0, rotateX: -50, transformOrigin: "50% 100%", stagger: .08, duration: .8 }, "-=.3")
+     .from(".g-lead", { y: 14, opacity: 0, duration: .6 }, "-=.45")
+     .from(".g-console", { y: 30, opacity: 0, scale: .97, duration: .8 }, "-=.35")
+     .from(".g-stats > div", { y: 16, opacity: 0, stagger: .08, duration: .5 }, "-=.5")
+     .from(".g-card", { x: 40, opacity: 0, duration: .9 }, .3);
+  gate.querySelectorAll(".g-stats b[data-n]").forEach(b => { const o = { v: 0 }; gsap.to(o, { v: +b.dataset.n, duration: 1.6, delay: .9, ease: "power2.out", onUpdate: () => b.textContent = Math.round(o.v) }); });
+  // gentle 3D tilt of the card with the mouse
+  const card = gate.querySelector(".g-card"), rx = gsap.quickTo(card, "rotationX", { duration: .6 }), ry = gsap.quickTo(card, "rotationY", { duration: .6 });
+  gsap.set(card, { transformPerspective: 900 });
+  gate.addEventListener("pointermove", e => { ry((e.clientX / innerWidth - .5) * 6); rx(-(e.clientY / innerHeight - .5) * 6); });
 }
 let bgRaf = 0, bgStop = null;
 function stopBg() { if (bgStop) bgStop(); bgStop = null; }
@@ -139,7 +161,7 @@ function startBg(cv) {
     const dt = Math.min(50, ts - (last || ts)); last = ts;
     ctx.clearRect(0, 0, W, H);
     ctx.font = '12px "JetBrains Mono",Consolas,monospace';
-    if (W > 920) for (const l of labels) { l.y -= l.v * dt * .06; if (l.y < -20) { l.y = H + 20; l.x = Math.random() * W; } ctx.fillStyle = `rgba(160,175,230,${l.a})`; ctx.fillText(l.w, l.x, l.y); }
+    if (false) for (const l of labels) { l.y -= l.v * dt * .06; if (l.y < -20) { l.y = H + 20; l.x = Math.random() * W; } ctx.fillStyle = `rgba(160,175,230,${l.a})`; ctx.fillText(l.w, l.x, l.y); }
     const r = R();
     for (const n of nodes) { n.x += n.vx * dt * .06; n.y += n.vy * dt * .06;
       if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20; n.f *= .95; }
