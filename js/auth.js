@@ -43,7 +43,7 @@ function show(state, extra = {}) {
   const V = {
     loading: { ic: "spin", t: "Checking your account…", p: "One moment." },
     login: { ic: "logo", t: "Sign in to continue", p: "Use your Google account. New accounts are reviewed by the owner before they can enter.",
-      b: `<button class="g-btn" id="gIn">${gIcon}<span>Sign in with Google</span></button>${extra.err ? `<p class="g-err">${esc(extra.err)}</p>` : ""}<p class="g-small">Your progress is saved to your account and follows you to any device.</p>` },
+      b: `<button class="g-btn" id="gIn">${gIcon}<span>Sign in with Google</span></button>${extra.err ? `<p class="g-err">${esc(extra.err)}</p>` : ""}<div class="g-trust"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure Google sign-in</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Owner approval</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Progress synced</span></div>` },
     pending: { ic: "wait", t: "Awaiting approval", p: "Your request has been sent to the owner. This page opens automatically as soon as you are approved, so you can keep it open or come back later.", b: who + out },
     revoked: { ic: "no", t: "Access revoked", p: "The owner has removed your access to this site. If you think this is a mistake, contact the owner.", b: who + out },
     rejected: { ic: "no", t: "Approval failed", p: "The owner did not approve access for this account. If you think this is a mistake, contact the owner or sign in with a different Google account.", b: who + out },
@@ -60,14 +60,14 @@ function show(state, extra = {}) {
 function open() {
   document.documentElement.classList.remove("gated");
   if (gate) { gate.hidden = true; gate.innerHTML = ""; }
-  stopBg();
+  stopBg(); cancelAnimationFrame(orbRaf);
 }
 
 /* ---------- landing layout: animated agent network + hero + card ---------- */
 function buildShell() {
   if (gate.querySelector(".g-card")) return;
   const steps = ["Tokens", "Embeddings", "Attention", "LLMs", "RAG", "Tools", "Agents"];
-  gate.innerHTML = `<canvas class="g-bg" aria-hidden="true"></canvas>
+  gate.innerHTML = `<div class="g-aurora" aria-hidden="true"><b></b><b></b><b></b></div><canvas class="g-bg" aria-hidden="true"></canvas>
   <div class="g-wrap">
     <section class="g-hero">
       <div class="g-brand"><div class="g-logo sm">${logo}</div><span>${SITE}</span></div>
@@ -76,10 +76,42 @@ function buildShell() {
       <div class="g-flow" aria-label="Learning path">${steps.map((s, i) => `<span style="--i:${i}">${s}</span>`).join('<i aria-hidden="true"></i>')}</div>
       <div class="g-stats"><div><b>164</b><span>topics</span></div><div><b>12</b><span>modules</span></div><div><b>4</b><span>live projects</span></div><div><b>Python</b><span>real code</span></div></div>
     </section>
-    <div class="g-card" role="dialog" aria-live="polite"></div>
+    <div class="g-side">
+      <div class="g-orbit" aria-hidden="true"><svg class="g-osvg" width="1" height="1"><defs><linearGradient id="gLn" x1="0" x2="1"><stop offset="0" stop-color="#5b8cff" stop-opacity=".0"/><stop offset="1" stop-color="#9b6bff" stop-opacity=".55"/></linearGradient></defs><ellipse class="g-ell" cx="0" cy="0" rx="300" ry="260"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/></svg><span class="g-chip"><i class="c2"></i>LLM</span><span class="g-chip"><i class="c1"></i>Planner</span><span class="g-chip"><i class="c3"></i>Tools</span><span class="g-chip"><i class="c2"></i>Memory</span><span class="g-chip"><i class="c1"></i>RAG</span><span class="g-chip"><i class="c3"></i>Vector DB</span><span class="g-chip"><i class="c2"></i>MCP</span><span class="g-chip"><i class="c1"></i>Critic</span></div>
+      <div class="g-card" role="dialog" aria-live="polite"></div>
+    </div>
   </div>
   <div class="g-foot">${SITE} · Generative AI &amp; Agentic AI</div>`;
   startBg(gate.querySelector(".g-bg"));
+  startOrbit();
+}
+let orbRaf = 0;
+function startOrbit() {
+  cancelAnimationFrame(orbRaf);
+  const o = gate.querySelector(".g-orbit"); if (!o) return;
+  const chips = [...o.querySelectorAll(".g-chip")], lines = [...o.querySelectorAll("line")], ell = o.querySelector(".g-ell");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let rx = 0, ry = 0, base = 0, last = 0;
+  function fit() {
+    const side = gate.querySelector(".g-side"), card = gate.querySelector(".g-card"); if (!side || !card) return;
+    const s = side.getBoundingClientRect(), c = card.getBoundingClientRect();
+    const hero = gate.querySelector(".g-hero > h2"), hr = hero ? Math.max(...[...gate.querySelectorAll(".g-hero > *")].map(e => e.getBoundingClientRect().right)) : 0;
+    const cx = s.left + s.width / 2, room = Math.min(innerWidth - cx - 70, cx - hr - 70);
+    // chips (about 110x32) must never touch the card: pick the smallest ry that clears its corners
+    const Xt = c.width / 2 + 58, Yt = c.height / 2 + 20;
+    rx = Math.min(c.width / 2 + 200, room);
+    const ryNeed = rx > Xt + 10 ? Yt / Math.sqrt(1 - (Xt / rx) ** 2) + 8 : 1e9;
+    ry = Math.max(ryNeed, c.height / 2 + 90);
+    const ok = innerWidth >= 1200 && c.height > 200 && ry <= innerHeight / 2 - 22;
+    o.style.display = ok ? "" : "none"; ell.setAttribute("rx", rx); ell.setAttribute("ry", ry);
+  }
+  function tick(ts) {
+    const dt = Math.min(50, ts - (last || ts)); last = ts; base += dt * 0.00007;
+    chips.forEach((ch, k) => { const t = base + k * Math.PI * 2 / chips.length, x = rx * Math.cos(t), y = ry * Math.sin(t);
+      ch.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`; lines[k].setAttribute("x2", x); lines[k].setAttribute("y2", y); });
+    if (!still && gate.isConnected && !gate.hidden) orbRaf = requestAnimationFrame(tick);
+  }
+  fit(); addEventListener("resize", fit); const card = gate.querySelector(".g-card"); if (card && window.ResizeObserver) new ResizeObserver(fit).observe(card); orbRaf = requestAnimationFrame(tick);
 }
 let bgRaf = 0, bgStop = null;
 function stopBg() { if (bgStop) bgStop(); bgStop = null; }
@@ -93,10 +125,10 @@ function startBg(cv) {
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.max(34, Math.min(95, Math.round(W * H / 20000)));
+    const n = Math.max(26, Math.min(70, Math.round(W * H / 26000)));
     nodes = Array.from({ length: n }, (_, i) => { const hub = i < Math.round(n * 0.12);
       return { x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: hub ? 3.4 : 1.2 + Math.random() * 1.3, hub, f: 0, c: COL[i % 3] }; });
-    labels = words.map((w, i) => ({ w, x: Math.random() * W, y: Math.random() * H, v: .08 + Math.random() * .12, a: .07 + Math.random() * .1 }));
+    labels = words.map((w, i) => ({ w, x: Math.random() * W, y: Math.random() * H, v: .06 + Math.random() * .08, a: .04 + Math.random() * .05 }));
     pulses = [];
   }
   const R = () => Math.min(170, Math.max(110, W / 9));
@@ -107,13 +139,13 @@ function startBg(cv) {
     const dt = Math.min(50, ts - (last || ts)); last = ts;
     ctx.clearRect(0, 0, W, H);
     ctx.font = '12px "JetBrains Mono",Consolas,monospace';
-    for (const l of labels) { l.y -= l.v * dt * .06; if (l.y < -20) { l.y = H + 20; l.x = Math.random() * W; } ctx.fillStyle = `rgba(160,175,230,${l.a})`; ctx.fillText(l.w, l.x, l.y); }
+    if (W > 920) for (const l of labels) { l.y -= l.v * dt * .06; if (l.y < -20) { l.y = H + 20; l.x = Math.random() * W; } ctx.fillStyle = `rgba(160,175,230,${l.a})`; ctx.fillText(l.w, l.x, l.y); }
     const r = R();
     for (const n of nodes) { n.x += n.vx * dt * .06; n.y += n.vy * dt * .06;
       if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20; n.f *= .95; }
     for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
       const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < r) { ctx.strokeStyle = `rgba(120,140,255,${(1 - d / r) * .16})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+      if (d < r) { ctx.strokeStyle = `rgba(120,140,255,${(1 - d / r) * .11})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
     if (mouse) for (const n of nodes) { const d = Math.hypot(n.x - mouse.x, n.y - mouse.y);
       if (d < r * 1.3) { ctx.strokeStyle = `rgba(155,107,255,${(1 - d / (r * 1.3)) * .35})`; ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); } }
     spawn += dt; if (spawn > 260 && pulses.length < 40) { spawn = 0; const hubs = nodes.filter(n => n.hub); addPulse(hubs[Math.floor(Math.random() * hubs.length)] || nodes[0]); }
