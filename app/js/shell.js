@@ -4,7 +4,7 @@ const X=window.XS||{};const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;',
 const logo='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M7.2 7.2 10.6 16M16.8 7.2 13.4 16M7.4 6h9.2"/></svg>';
 const tabs=[['genai','../index.html#genai','GenAI'],['agentic','../index.html#agentic','Agentic AI'],['projects','projects.html','Projects'],['syllabus','syllabus.html','Syllabus']];
 let n=0;
-const html=`<div class="xs-brand"><div class="xs-logo">${logo}</div><div><h2>AI Visual Learning</h2><small>Smart Loan Approval System</small></div></div>
+const html=`<div class="xs-brand"><div class="xs-logo">${logo}</div><div style="flex:1;min-width:0"><h2>GenAI Atlas</h2><small>Generative AI &amp; Agentic AI</small></div>${X.into?"":`<button class="sb-col" id="xsCol" aria-label="Collapse sidebar" title="Collapse sidebar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 10l-2 2 2 2"/></svg></button>`}</div>
 <div class="xs-tracks">${tabs.map(([k,h,t])=>`<a href="${h}"${k===X.tab?' class="on"':''}>${t}</a>`).join('')}</div>
 <div class="xs-course">${X.course||''}</div>
 ${(X.nav||[]).map((g,gi)=>`<div class="xs-mod"><span>${esc(g.tag||('S'+(gi+1)))}</span>${esc(g.group)}</div>`+g.items.map(it=>`<a class="xs-item${it.on?' on':''}" href="${it.href}"${it.id?` data-id="${it.id}"`:''}><span class="n">${String(++n).padStart(2,'0')}</span><span>${esc(it.label)}</span></a>`).join('')).join('')}`;
@@ -14,7 +14,11 @@ function mount(){
   const a=document.createElement('aside');a.className='xs';a.innerHTML=html;document.body.prepend(a);
   const m=document.createElement('button');m.className='xs-menu';m.setAttribute('aria-label','Menu');m.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cdd5f3" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
   const s=document.createElement('div');s.className='xs-scrim';document.body.append(m,s);
-  m.onclick=()=>{a.classList.add('open');s.classList.add('show');};s.onclick=()=>{a.classList.remove('open');s.classList.remove('show');};
+  const desk=()=>matchMedia('(min-width:901px)').matches;
+  const setOff=o=>{document.body.classList.toggle('xs-off',o);try{localStorage.setItem('genai_sb_off',o?'1':'')}catch(e){}};
+  try{if(localStorage.getItem('genai_sb_off'))setOff(true);}catch(e){}
+  a.querySelector('#xsCol').onclick=()=>setOff(true);
+  m.onclick=()=>{if(desk()){setOff(false);return;}a.classList.add('open');s.classList.add('show');};s.onclick=()=>{a.classList.remove('open');s.classList.remove('show');};
 }
 mount();
 if(X.into){new MutationObserver(mount).observe(document.querySelector(X.into)||document.body,{childList:true});}

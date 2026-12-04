@@ -42,8 +42,8 @@ function show(state, extra = {}) {
   const out = `<button class="g-link" id="gOut">Use a different account</button>`;
   const V = {
     loading: { ic: "spin", t: "Checking your account…", p: "One moment." },
-    login: { ic: "logo", t: `Welcome to ${SITE}`, p: "GenAI and Agentic AI, step by step, with live animations, real code and projects. Sign in with your Google account to continue.",
-      b: `<button class="g-btn" id="gIn">${gIcon}<span>Sign in with Google</span></button>${extra.err ? `<p class="g-err">${esc(extra.err)}</p>` : ""}<p class="g-small">New users need approval from the owner before they can enter.</p>` },
+    login: { ic: "logo", t: "Sign in to continue", p: "Use your Google account. New accounts are reviewed by the owner before they can enter.",
+      b: `<button class="g-btn" id="gIn">${gIcon}<span>Sign in with Google</span></button>${extra.err ? `<p class="g-err">${esc(extra.err)}</p>` : ""}<p class="g-small">Your progress is saved to your account and follows you to any device.</p>` },
     pending: { ic: "wait", t: "Awaiting approval", p: "Your request has been sent to the owner. This page opens automatically as soon as you are approved, so you can keep it open or come back later.", b: who + out },
     revoked: { ic: "no", t: "Access revoked", p: "The owner has removed your access to this site. If you think this is a mistake, contact the owner.", b: who + out },
     rejected: { ic: "no", t: "Approval failed", p: "The owner did not approve access for this account. If you think this is a mistake, contact the owner or sign in with a different Google account.", b: who + out },
@@ -52,13 +52,92 @@ function show(state, extra = {}) {
   const icon = { logo: `<div class="g-logo">${logo}</div>`, spin: `<div class="g-spin"></div>`,
     wait: `<div class="g-ic wait"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>`,
     no: `<div class="g-ic no"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></div>` }[V.ic];
-  gate.innerHTML = `<div class="g-card" role="dialog" aria-live="polite">${icon}<h1>${V.t}</h1><p>${V.p}</p>${V.b || ""}</div><div class="g-foot">${SITE} · Smart Loan Approval System</div>`;
+  buildShell();
+  gate.querySelector(".g-card").innerHTML = `${icon}<h1>${V.t}</h1><p>${V.p}</p>${V.b || ""}`;
   const bi = document.getElementById("gIn"); if (bi) bi.onclick = login;
   const bo = document.getElementById("gOut"); if (bo) bo.onclick = () => signOut(auth);
 }
 function open() {
   document.documentElement.classList.remove("gated");
   if (gate) { gate.hidden = true; gate.innerHTML = ""; }
+  stopBg();
+}
+
+/* ---------- landing layout: animated agent network + hero + card ---------- */
+function buildShell() {
+  if (gate.querySelector(".g-card")) return;
+  const steps = ["Tokens", "Embeddings", "Attention", "LLMs", "RAG", "Tools", "Agents"];
+  gate.innerHTML = `<canvas class="g-bg" aria-hidden="true"></canvas>
+  <div class="g-wrap">
+    <section class="g-hero">
+      <div class="g-brand"><div class="g-logo sm">${logo}</div><span>${SITE}</span></div>
+      <h2>From tokens to <em>autonomous agents</em>.</h2>
+      <p class="g-lead">A visual, hands-on path through Generative AI and Agentic AI: NLP foundations, transformers and LLMs, RAG, fine-tuning, LangGraph agents and real projects.</p>
+      <div class="g-flow" aria-label="Learning path">${steps.map((s, i) => `<span style="--i:${i}">${s}</span>`).join('<i aria-hidden="true"></i>')}</div>
+      <div class="g-stats"><div><b>164</b><span>topics</span></div><div><b>12</b><span>modules</span></div><div><b>4</b><span>live projects</span></div><div><b>Python</b><span>real code</span></div></div>
+    </section>
+    <div class="g-card" role="dialog" aria-live="polite"></div>
+  </div>
+  <div class="g-foot">${SITE} · Generative AI &amp; Agentic AI</div>`;
+  startBg(gate.querySelector(".g-bg"));
+}
+let bgRaf = 0, bgStop = null;
+function stopBg() { if (bgStop) bgStop(); bgStop = null; }
+function startBg(cv) {
+  stopBg();
+  const ctx = cv.getContext("2d"); if (!ctx) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const words = ["tokens", "embedding", "attention", "LLM", "RAG", "vector DB", "tool_call()", "plan", "reflect", "MCP", "LangGraph", "agent", "memory", "prompt", "RLHF", "LoRA", "state", "handoff"];
+  const COL = ["91,140,255", "155,107,255", "52,211,153"];
+  let W = 0, H = 0, dpr = 1, nodes = [], pulses = [], labels = [], mouse = null, last = 0, spawn = 0;
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.max(34, Math.min(95, Math.round(W * H / 20000)));
+    nodes = Array.from({ length: n }, (_, i) => { const hub = i < Math.round(n * 0.12);
+      return { x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: hub ? 3.4 : 1.2 + Math.random() * 1.3, hub, f: 0, c: COL[i % 3] }; });
+    labels = words.map((w, i) => ({ w, x: Math.random() * W, y: Math.random() * H, v: .08 + Math.random() * .12, a: .07 + Math.random() * .1 }));
+    pulses = [];
+  }
+  const R = () => Math.min(170, Math.max(110, W / 9));
+  function near(a) { const out = []; const r = R(); for (const b of nodes) { if (b === a) continue; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d < r) out.push(b); } return out; }
+  function addPulse(a) { const nb = near(a); if (!nb.length) return; const b = nb[Math.floor(Math.random() * nb.length)];
+    pulses.push({ a, b, t: 0, s: .006 + Math.random() * .008, c: Math.random() < .25 ? COL[2] : a.c, hop: 0 }); }
+  function frame(ts) {
+    const dt = Math.min(50, ts - (last || ts)); last = ts;
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = '12px "JetBrains Mono",Consolas,monospace';
+    for (const l of labels) { l.y -= l.v * dt * .06; if (l.y < -20) { l.y = H + 20; l.x = Math.random() * W; } ctx.fillStyle = `rgba(160,175,230,${l.a})`; ctx.fillText(l.w, l.x, l.y); }
+    const r = R();
+    for (const n of nodes) { n.x += n.vx * dt * .06; n.y += n.vy * dt * .06;
+      if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20; n.f *= .95; }
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < r) { ctx.strokeStyle = `rgba(120,140,255,${(1 - d / r) * .16})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+    if (mouse) for (const n of nodes) { const d = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+      if (d < r * 1.3) { ctx.strokeStyle = `rgba(155,107,255,${(1 - d / (r * 1.3)) * .35})`; ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); } }
+    spawn += dt; if (spawn > 260 && pulses.length < 40) { spawn = 0; const hubs = nodes.filter(n => n.hub); addPulse(hubs[Math.floor(Math.random() * hubs.length)] || nodes[0]); }
+    pulses = pulses.filter(p => { p.t += p.s * dt * .06;
+      if (p.t >= 1) { p.b.f = 1; if (p.hop < 3 && Math.random() < .6) { const nb = near(p.b); if (nb.length) { const c = nb[Math.floor(Math.random() * nb.length)]; pulses.push({ a: p.b, b: c, t: 0, s: p.s, c: p.c, hop: p.hop + 1 }); } } return false; }
+      const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
+      ctx.strokeStyle = `rgba(${p.c},.5)`; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(p.a.x + (p.b.x - p.a.x) * Math.max(0, p.t - .18), p.a.y + (p.b.y - p.a.y) * Math.max(0, p.t - .18)); ctx.lineTo(x, y); ctx.stroke();
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 9); g.addColorStop(0, `rgba(${p.c},.95)`); g.addColorStop(1, `rgba(${p.c},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 9, 0, 6.283); ctx.fill(); return true; });
+    for (const n of nodes) {
+      if (n.hub || n.f > .05) { const rr = n.r * (3 + n.f * 4); const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, rr);
+        g.addColorStop(0, `rgba(${n.c},${.35 + n.f * .5})`); g.addColorStop(1, `rgba(${n.c},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.x, n.y, rr, 0, 6.283); ctx.fill(); }
+      ctx.fillStyle = n.hub ? `rgba(${n.c},.95)` : `rgba(200,210,255,${.45 + n.f * .5})`; ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.283); ctx.fill();
+      if (n.hub) { ctx.strokeStyle = `rgba(${n.c},.45)`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 4 + Math.sin(ts / 600 + n.x) * 1.5, 0, 6.283); ctx.stroke(); }
+    }
+    if (!still) bgRaf = requestAnimationFrame(frame);
+  }
+  const onMove = e => { const b = cv.getBoundingClientRect(); mouse = { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  const onLeave = () => { mouse = null; };
+  const onResize = () => size();
+  const onVis = () => { cancelAnimationFrame(bgRaf); if (!document.hidden && !still) { last = 0; bgRaf = requestAnimationFrame(frame); } };
+  size(); window.addEventListener("resize", onResize); window.addEventListener("pointermove", onMove); document.addEventListener("pointerleave", onLeave); document.addEventListener("visibilitychange", onVis);
+  if (still) { for (let i = 0; i < 6; i++) addPulse(nodes[i]); pulses.forEach(p => p.t = Math.random() * .8); frame(16); } else bgRaf = requestAnimationFrame(frame);
+  bgStop = () => { cancelAnimationFrame(bgRaf); window.removeEventListener("resize", onResize); window.removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", onLeave); document.removeEventListener("visibilitychange", onVis); };
 }
 async function login() {
   const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
