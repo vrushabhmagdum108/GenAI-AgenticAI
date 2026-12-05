@@ -217,7 +217,7 @@ select:focus,input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 3p
 .copy{font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);color:var(--soft);transition:.2s}
 .copy:hover{color:#fff;border-color:var(--blue)}
 pre.code{margin:0;padding:18px 20px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.75;color:#d4d4d4;tab-size:4}
-.tc{color:#6a9955;font-style:italic}.ts{color:#ce9178}.tk{color:#c586c0}.tb{color:#569cd6}.tn{color:#b5cea8}.tf{color:#dcdcaa}.tt{color:#4ec9b0}.tv{color:#9cdcfe}.tq{color:#4fc1ff}.to{color:#d4d4d4}.td{color:#dcdcaa}
+:is(pre.code,.rn-hl) .tc{color:#6a9955;font-style:italic}:is(pre.code,.rn-hl) .ts{color:#ce9178}:is(pre.code,.rn-hl) .tk{color:#c586c0}:is(pre.code,.rn-hl) .tb{color:#569cd6}:is(pre.code,.rn-hl) .tn{color:#b5cea8}:is(pre.code,.rn-hl) .tf{color:#dcdcaa}:is(pre.code,.rn-hl) .tt{color:#4ec9b0}:is(pre.code,.rn-hl) .tv{color:#9cdcfe}:is(pre.code,.rn-hl) .tq{color:#4fc1ff}:is(pre.code,.rn-hl) .to{color:#d4d4d4}:is(pre.code,.rn-hl) .td{color:#dcdcaa}
 .take{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,rgba(91,140,255,.16),rgba(155,107,255,.14));border:1px solid rgba(155,107,255,.35);margin-bottom:26px}
 .take .tag{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:7px 11px;border-radius:9px;background:var(--grad);color:#fff}
 .take p{font-size:15.5px;font-weight:600;color:#fff}
@@ -423,3 +423,14 @@ body.cap #log,body.cap #state{height:260px}
 .rn-pre{margin:0;padding:14px 18px;font:12.5px/1.7 var(--mono);color:#d3dbf5;white-space:pre-wrap;max-height:420px;overflow:auto}
 .rn-pre.err{color:#fda4af}
 @media(max-width:600px){.rn-bar{gap:5px}.rn-btn{padding:0 9px}}
+.rn-btn[hidden],.rn-ed[hidden],.rn-out[hidden],.rn-note[hidden]{display:none!important}
+@media(max-width:600px){
+ .code-card .ch{flex-wrap:wrap;row-gap:10px;padding:10px 12px}
+ .rn-bar{gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+ .rn-btn{height:32px;padding:0 10px;font-size:12px}
+ pre.code,.rn-hl,.rn-ta{font-size:12px;padding:14px 14px}
+ .rn-oh{padding:8px 12px;flex-wrap:wrap}.rn-pre{padding:12px 14px;font-size:12px}.rn-note{padding:10px 14px;font-size:12.5px}
+}
+@media(max-width:360px){.fname{display:none}}
+@media(max-width:900px){.cards{grid-template-columns:1fr!important}}
+@media(max-width:600px){.take{flex-direction:column;align-items:flex-start;gap:10px}.kbd{display:none}}
