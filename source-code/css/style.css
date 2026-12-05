@@ -464,3 +464,16 @@ body.anim-full-open .uchip{display:none}
  .anim-card.is-full .stage-scroll{overflow:visible}
  .anim-card.is-full .statusbar,.anim-card.is-full .inputs{display:none}
 }
+
+/* collapsible modules in the sidebar */
+.mod-ctl{display:flex;gap:6px;justify-content:flex-end;margin:0 4px 10px}
+.mod-ctl button{font:600 11.5px var(--sans,inherit);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer;transition:.2s}
+.mod-ctl button:hover{color:var(--text);border-color:var(--line2)}
+.mod-h{cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px}
+.mod-h:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.mod-h .mod-chev{margin-left:auto;flex:none;opacity:.7;transition:transform .2s}
+.mod.collapsed .mod-h .mod-chev{transform:rotate(-90deg)}
+.mod.collapsed .nav-item{display:none}
+.mod.collapsed .mod-h{margin-bottom:0}
+.mod.collapsed + .mod{margin-top:6px;padding-top:0;border-top:0}
+.mod.collapsed{margin-bottom:6px}
