@@ -323,9 +323,10 @@ function chip(u, isAdmin, since) {
    <dt>Access</dt><dd class="u-ok">Approved</dd><dt>Member since</dt><dd>${since ? esc(since) : "—"}</dd>
    <dt>Topics completed</dt><dd><b class="u-done">${doneCount()}</b> / 164</dd><dt>Auto sign-out</dt><dd>After 60 min of inactivity</dd></dl>
    <div class="u-acts">${isAdmin ? `<a class="ub" href="${ROOT}pages/admin.html">Admin page</a>` : ""}<a class="ub" href="${ROOT}pages/syllabus.html">My progress</a><button class="ub out" id="uOut">Sign out</button></div></div>`;
+  if (window.themeButton) c.prepend(window.themeButton());
   host.appendChild(c);
   const row = c.querySelector(".u-row"), pop = c.querySelector(".u-pop");
-  row.onclick = e => { e.stopPropagation(); const o = pop.hidden; pop.hidden = !o; row.setAttribute("aria-expanded", o); if (o) c.querySelector(".u-done").textContent = doneCount(); };
+  row.onclick = e => { e.stopPropagation(); const o = pop.hidden; pop.hidden = !o; c.querySelectorAll(".th-pop").forEach(p => p.hidden = true); row.setAttribute("aria-expanded", o); if (o) c.querySelector(".u-done").textContent = doneCount(); };
   document.addEventListener("click", e => { if (!c.contains(e.target)) { pop.hidden = true; row.setAttribute("aria-expanded", false); } });
   document.addEventListener("keydown", e => { if (e.key === "Escape") { pop.hidden = true; row.setAttribute("aria-expanded", false); } });
   c.querySelector("#uOut").onclick = () => signOut(auth);
@@ -364,7 +365,7 @@ onAuthStateChanged(auth, async user => {
   if (unsubProg) { unsubProg(); unsubProg = null; } clearTimeout(pushT);
   settled = true;
   if (user && lastActive() && Date.now() - lastActive() >= IDLE_MS) { idleSignedOut = true; localStorage.removeItem(OKEY); idleUser = null; await signOut(auth); return; }
-  if (!user) { progRef = null; idleUser = null; localStorage.removeItem(OKEY); show("login", idleSignedOut ? { err: "You were signed out after 60 minutes of inactivity. Please sign in again." } : {}); idleSignedOut = false; return; }
+  if (!user) { window.saveThemeCloud = null; progRef = null; idleUser = null; localStorage.removeItem(OKEY); show("login", idleSignedOut ? { err: "You were signed out after 60 minutes of inactivity. Please sign in again." } : {}); idleSignedOut = false; return; }
   idleUser = user; lastWrite = 0; touch();
   if (localStorage.getItem(OKEY) === user.uid) { open(); }
   const isAdmin = (user.email || "").toLowerCase() === ADMIN && user.emailVerified;
@@ -379,8 +380,11 @@ onAuthStateChanged(auth, async user => {
     else if (s.exists()) updateDoc(uref, { name: user.displayName || "", photo: user.photoURL || "", lastSeen: serverTimestamp() }).catch(() => {});
   } catch (e) { if (localStorage.getItem(OKEY) === user.uid) return; show("error", { user, msg: "Could not reach the database. Check your internet connection and refresh." }); return; }
   let started = false;
+  // theme is saved per user, so it follows them on every device
+  window.saveThemeCloud = t => updateDoc(uref, { theme: t }).catch(() => {});
   unsubUser = onSnapshot(uref, async s => {
     const st = s.exists() ? s.data().status : "pending";
+    const th = s.exists() && s.data().theme; if (th && window.setTheme) window.setTheme(th, true);
     if (st === "approved") {
       localStorage.setItem(OKEY, user.uid); open();
       if (!started) { started = true; const ra = s.data() && s.data().requestedAt; chip(user, isAdmin, ra && ra.toDate ? ra.toDate().toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" }) : null); try { await startSync(user.uid); } catch (e) {} }
