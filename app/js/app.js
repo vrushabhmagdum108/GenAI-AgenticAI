@@ -47,7 +47,24 @@ function setTrack(k){
   sb.addEventListener('scroll',()=>{ clearTimeout(t); t=setTimeout(()=>store.set('ai_sbscroll_'+track,Math.round(sb.scrollTop)),120); },{passive:true});
   window.addEventListener('pagehide',()=>store.set('ai_sbscroll_'+track,Math.round(sb.scrollTop)));
 })();
-document.querySelectorAll('#tracks button').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(k===track) return; store.set('ai_sbscroll_'+track,Math.round($('#sidebar').scrollTop)); setTrack(k); go(store.get('ai_last_'+k,1)); window.scrollTo({top:0}); });
+/* Projects and Syllabus open inside the app (kept loaded), so switching tabs never reloads the page */
+const PAGES={projects:'pages/projects.html?embed=1',syllabus:'pages/syllabus.html?embed=1'}, frames={};
+let page=null;
+function showPage(p){
+  if(!frames[p]){ const f=document.createElement('iframe'); f.className='pageframe'; f.title=p; f.src=PAGES[p]; document.body.appendChild(f); frames[p]=f; }
+  Object.entries(frames).forEach(([k,f])=>f.classList.toggle('on',k===p));
+  page=p; document.body.classList.add('pagemode');
+  if(location.hash!=='#'+p){ try{history.replaceState(null,'','#'+p);}catch(e){} }
+}
+function hidePage(){ page=null; document.body.classList.remove('pagemode'); Object.values(frames).forEach(f=>f.classList.remove('on')); }
+window.atlasNav=dest=>{
+  if(PAGES[dest]){ showPage(dest); return; }
+  if(!TRACKS[dest]) return;
+  const was=page; hidePage();
+  if(dest!==track){ store.set('ai_sbscroll_'+track,Math.round($('#sidebar').scrollTop)); setTrack(dest); go(store.get('ai_last_'+dest,1)); window.scrollTo({top:0}); }
+  else if(was) go(current);
+};
+document.querySelectorAll('#tracks button').forEach(b=>b.onclick=()=>window.atlasNav(b.dataset.k||b.dataset.p));
 
 /* ---------- sidebar ---------- */
 function buildNav(){
@@ -169,9 +186,11 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='['){go(current-1);window.scrollTo({top:0});}
 });
 function parseHash(){ let m=location.hash.match(/^#(genai|agentic|python)\/t(\d+)$/); if(m) return [m[1],+m[2]]; m=location.hash.match(/^#(genai|agentic|python)$/); if(m) return [m[1],store.get('ai_last_'+m[1],1)]; m=location.hash.match(/^#t(\d+)$/); return m?['agentic',+m[1]]:null; }
-window.addEventListener('hashchange',()=>{const h=parseHash(); if(!h) return; if(h[0]!==track) setTrack(h[0]); if(h[1]!==current||h[0]!==track) go(h[1]); else go(h[1]);});
+window.addEventListener('hashchange',()=>{const pg=location.hash.slice(1); if(PAGES[pg]){showPage(pg);return;} if(page) hidePage(); const h=parseHash(); if(!h) return; if(h[0]!==track) setTrack(h[0]); if(h[1]!==current||h[0]!==track) go(h[1]); else go(h[1]);});
 
 const h0=parseHash();
 setTrack(h0?h0[0]:store.get('ai_last_track','genai'));
+const p0=location.hash.slice(1);
 go(h0?h0[1]:store.get('ai_last_'+track,1));
+if(PAGES[p0]) showPage(p0);
 })();
