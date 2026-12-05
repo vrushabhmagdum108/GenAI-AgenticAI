@@ -226,6 +226,17 @@
         <div class="nl-right"><div class="g-card" role="dialog" aria-live="polite"></div><div data-c="projects"></div><div data-c="orbit"></div></div>
         <div class="full" data-c="marquee"></div><div class="full" data-c="foot"></div>
       </div>`;
+      // side gutters: floating tokens and data streams (wide screens only)
+      const TOK = ["embedding", "attention", "tool_call()", "RAG", "LLM", "vector DB", "plan()", "memory", "MCP", "agent", "softmax", "LangGraph", "tokens", "critic ✓", "retrieve", "LoRA", "state", "handoff"];
+      const COLS = ["#5EEAD4", "#A78BFA", "#F472B6", "#60A5FA", "#FBBF24", "#34D399"];
+      ["l", "r"].forEach((side, si) => {
+        const d = document.createElement("div"); d.className = "nl-side " + side; d.setAttribute("aria-hidden", "true");
+        let h = `<i class="stream" style="left:28%"></i><i class="stream" style="left:72%;animation-delay:-3s"></i>`;
+        for (let k = 0; k < 11; k++) { const t = TOK[(k * 2 + si * 5) % TOK.length], c = COLS[(k + si) % COLS.length];
+          h += `<span class="fl" style="left:${8 + (k * 37 % 70)}%;animation-duration:${16 + (k * 7 % 12)}s;animation-delay:${-k * 2.3}s;--c:${c}">${t}</span>`; }
+        for (let k = 0; k < 6; k++) h += `<b class="dot" style="left:${15 + k * 13}%;top:${10 + (k * 29 % 80)}%;animation-delay:${-k * .9}s;--c:${COLS[(k + si * 2) % COLS.length]}"></b>`;
+        d.innerHTML = h; gate.prepend(d);
+      });
       hydrate(gate);
       slider(gate);
       net(gate.querySelector(".nl-net"));
