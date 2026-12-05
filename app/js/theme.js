@@ -1,4 +1,4 @@
-/* theme.js: theme switcher (Midnight, Aurora Night, Ocean Breeze, Neon Night). Choice is saved per browser. */
+/* theme.js: theme switcher. The choice is saved in this browser and in the user's account, and stays until the user picks another. */
 (function () {
   const KEY = "genai_theme";
   const THEMES = [
@@ -13,7 +13,11 @@
   const get = () => { try { return localStorage.getItem(KEY) || "midnight"; } catch (e) { return "midnight"; } };
   function apply(t, fromCloud) {
     if (!THEMES.some(x => x[0] === t)) t = "midnight";
-    if (!fromCloud && window.saveThemeCloud && t !== get()) window.saveThemeCloud(t);
+    if (!fromCloud) {                       // the user picked a theme: remember when and for whom
+      const at = Date.now();
+      try { localStorage.setItem(KEY + "_at", at); localStorage.setItem(KEY + "_uid", window.__themeUid || ""); } catch (e) {}
+      if (window.saveThemeCloud) window.saveThemeCloud(t, at);
+    }
     if (t === "midnight") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
     try { localStorage.setItem(KEY, t); } catch (e) {}
     document.querySelectorAll(".th-opt").forEach(b => b.classList.toggle("on", b.dataset.t === t));
