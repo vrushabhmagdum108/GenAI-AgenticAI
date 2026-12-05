@@ -347,8 +347,8 @@ html body #gate.nl .gl{white-space:normal;overflow:visible;text-overflow:clip}
 html body #gate.nl .gl em{color:inherit}
 html body #gate.nl .aw,html body #gate.nl .bt,html body #gate.nl .road,html body #gate.nl .nt{overflow:hidden}
 html body #gate.nl .minirag em{color:#1D4ED8}
-/* no horizontal slider: hide the slide bar, change slides with a soft fade/rise instead of sideways motion */
-html body #gate.nl .snav{display:none!important}
-html body #gate.nl .slide{transform:translateY(18px) scale(.985);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-html body #gate.nl .slide.on{transform:none}
-html body #gate.nl .slide.leave{transform:translateY(-14px) scale(.985)}
+/* no vertical scrollbar on the sign-in page (desktop fits the screen; phones still scroll) */
+html body #gate.nl{scrollbar-width:none}
+html body #gate.nl::-webkit-scrollbar{display:none}
+@media(min-width:901px){html body #gate.nl .page{padding-top:22px;padding-bottom:6px}}
+@media(min-width:901px){html body #gate.nl .foot{display:none}}
