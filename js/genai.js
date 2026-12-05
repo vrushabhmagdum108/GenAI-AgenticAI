@@ -1999,6 +1999,66 @@ T.push({
 });
 
 
+/* =========================== MODULE 5 · TRANSFORMERS AND LLMs =========================== */
+const CODE5={"45": "import numpy as np\n\nnp.set_printoptions(precision=2, suppress=True)\nwords = [\"ravi\", \"paid\", \"the\", \"loan\", \"because\", \"it\", \"was\", \"due\"]\n\n# Toy 8-number vectors. Numbers 1-4 hold meaning (person, money, action, small word),\n# numbers 5-8 hold position, so each head can learn something different.\nmeaning = np.array([[3, 0, 0, 0], [0, 1, 3, 0], [0, 0, 0, 2], [0, 3, 0, 0],\n                    [0, 0, 0, 2], [0, 2.5, 0, .5], [0, 0, 2, 1], [0, 1.5, 1, 0]])\npos = np.arange(len(words))[:, None]\nposition = 1.5 * np.hstack([np.cos(pos * np.pi / 4), np.sin(pos * np.pi / 4),\n                            np.cos(pos * np.pi / 8), np.sin(pos * np.pi / 8)])\nX = np.hstack([meaning, position])           # (8 words, 8 numbers)\n\ndef softmax(s):\n    e = np.exp(s - s.max(axis=-1, keepdims=True))\n    return e / e.sum(axis=-1, keepdims=True)\n\ndef attention(Q, K, V):\n    scores = Q @ K.T / np.sqrt(K.shape[-1])  # how well each word matches every word\n    weights = softmax(scores)                # each row adds up to 1\n    return weights @ V, weights\n\n# Multi-head: head 1 looks at the meaning numbers, head 2 at the position numbers\nheads = {\"head 1 (meaning)\": X[:, :4], \"head 2 (position)\": X[:, 4:]}\noutputs = []\nfor name, part in heads.items():\n    out, w = attention(part, part, part)     # self-attention: Q, K, V from the same words\n    outputs.append(out)\n    i = words.index(\"it\")\n    top = np.argsort(-w[i])[:3]\n    print(f\"{name}: 'it' attends to\", \", \".join(f\"{words[j]} {w[i, j]:.2f}\" for j in top))\n\nconcat = np.hstack(outputs)                  # join the heads back together\nW_o = np.eye(8)                              # output projection (learned in a real model)\nprint(\"Input shape :\", X.shape)\nprint(\"Each head   :\", outputs[0].shape)\nprint(\"Final output:\", (concat @ W_o).shape)\n"};
+const OUT5={"45": "head 1 (meaning): 'it' attends to loan 0.51, it 0.31, due 0.08\nhead 2 (position): 'it' attends to it 0.34, was 0.23, because 0.23\nInput shape : (8, 8)\nEach head   : (8, 4)\nFinal output: (8, 8)"};
+MODULES.push({name:'Transformers and LLMs', topics:[45]});
+
+/* --------------------- 45. SELF-ATTENTION AND MULTI-HEAD ATTENTION --------------------- */
+const SA={words:['ravi','paid','the','loan','because','it','was','due'],w:{"it": {"m": [0.01, 0.04, 0.02, 0.51, 0.02, 0.31, 0.02, 0.08], "p": [0.01, 0.01, 0.03, 0.08, 0.23, 0.34, 0.23, 0.08]}, "paid": {"m": [0.01, 0.79, 0.01, 0.02, 0.01, 0.02, 0.11, 0.05], "p": [0.24, 0.36, 0.24, 0.09, 0.03, 0.01, 0.01, 0.02]}, "loan": {"m": [0.01, 0.03, 0.01, 0.6, 0.01, 0.28, 0.01, 0.06], "p": [0.02, 0.08, 0.22, 0.34, 0.22, 0.08, 0.02, 0.01]}},
+          heads:{m:'Head 1 (meaning)',p:'Head 2 (position)',both:'Both heads (multi-head)'}};
+T.push({
+  title:'Self-Attention and Multi-Head Attention',
+  definition:[
+    {term:'Self-Attention',text:'Self-attention is attention where a sentence looks at itself. Every word is compared with every other word in the same sentence, so each word gets a new vector that mixes in the words most related to it.'},
+    {term:'Query, Key and Value (in self-attention)',text:'Each word creates three vectors from its own embedding: a query (what it is looking for), a key (what it offers) and a value (the information it passes on). In a real model these come from three learned weight matrices.'},
+    {term:'Multi-Head Attention',text:'Multi-head attention runs several self-attention "heads" side by side on smaller slices of the vectors. Each head can learn a different kind of relation, such as meaning or word order, and the head outputs are joined and mixed by one more learned matrix.'}
+  ],
+  explain:'In topic 39, a decoder word looked back at the input sentence. Self-attention removes the RNN completely: every word in a sentence looks at every other word at the same time. For the word "it" in "ravi paid the loan because it was due", self-attention can learn that "it" means "loan". One head is not enough, because words relate in many ways at once, so Transformers use several heads in parallel: one head may follow meaning, another word order, another grammar. Their outputs are joined back to the original size, ready for the next layer.',
+  traits:[
+    {group:'Self-Attention',items:[
+      'Every word attends to every word in the same sentence, including itself.',
+      'All words are processed in parallel, unlike an RNN that reads one word at a time.',
+      'Each row of attention weights adds up to 1 and shows what that word focuses on.',
+      'The cost grows with the square of the sentence length (n × n scores).',
+      'It has no sense of word order by itself — positional encoding (topic 46) adds it.']},
+    {group:'Multi-Head Attention',items:[
+      'The vector is split into h heads; each head works on d ÷ h numbers.',
+      'Heads run in parallel and can learn different relations.',
+      'Head outputs are concatenated and multiplied by an output matrix W_O.',
+      'The output has the same shape as the input, so layers can be stacked.']}
+  ],
+  why:['It lets a model understand how every word relates to every other word, which is the key to understanding long sentences.',
+       'It is the core building block of every Transformer: BERT, GPT, Llama and all modern LLMs.'],
+  example:['The sentence is <b>"ravi paid the loan because it was due"</b> — 8 words, each an 8-number vector.',
+           'Head 1 (meaning) links <b>"it"</b> to <b>loan 0.51</b> — it works out what "it" refers to.',
+           'Head 2 (position) links "it" to its neighbours: <b>it 0.34, was 0.23, because 0.23</b>.',
+           'Both heads give 8×4 outputs; joined together they become <b>8×8</b> again, the same shape as the input.'],
+  controls:[{id:'q',type:'select',label:'Query word',value:'it',options:Object.keys(SA.w).map(k=>[k,k])},
+            {id:'h',type:'select',label:'Head',value:'m',options:Object.keys(SA.heads).map(k=>[k,SA.heads[k]])}],
+  anim(p){
+    const q=p.q||'it', h=p.h||'m', S=SA.words;
+    const top=k=>SA.w[q][k].map((w,i)=>[w,i]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(([w,i])=>S[i]+' '+w);
+    const {nodes,edges}=pipeline([['start','START','start'],['emb','Word vectors 8×8','input'],['qkv','Q, K, V per head','lib'],['score','Scores Q·Kᵀ / √4','step'],
+                                  ['soft','Softmax weights','step'],['mix','Weighted sum of V','step'],['cat','Concat heads + W_O','model'],['out','Output 8×8','output']]);
+    const f=flow({query:q,head:SA.heads[h],weights:null,top_words:null,output_shape:null});
+    f.s('start',null,'Self-attention on: <b>'+S.join(' ')+'</b>')
+     .s('emb','start>emb','8 words × 8 numbers — numbers 1–4 carry meaning, 5–8 carry position',null,{pk:'8×8'})
+     .s('qkv','emb>qkv',h==='both'?'Split into 2 heads of 4 numbers; each head makes its own Q, K, V':'<b>'+SA.heads[h]+'</b> uses 4 of the 8 numbers to make Q, K and V',null,{pk:'Q K V'})
+     .s('score','qkv>score','Query <b>'+q+'</b> is compared with all 8 words: dot product ÷ √4',null,{pk:'scores'});
+    (h==='both'?['m','p']:[h]).forEach(k=>{
+      f.s('soft',f.steps.length===4?'score>soft':null,SA.heads[k]+': '+S.map((s,i)=>s+' '+SA.w[q][k][i]).join(' · '),
+          {weights:Object.fromEntries(S.map((s,i)=>[s,SA.w[q][k][i]])),top_words:top(k)},{pk:'softmax'});
+    });
+    f.s('mix','soft>mix','New vector for <b>'+q+'</b> = Σ weight × value — mostly built from <b>'+top(h==='both'?'m':h)[0].split(' ')[0]+'</b>',null,{pk:'Σ'})
+     .s('cat','mix>cat',h==='both'?'Head 1 (8×4) + Head 2 (8×4) are joined → 8×8, then mixed by W_O':'With one head the output is only 8×4 — multi-head joins all heads back to 8×8',null,{pk:'concat'})
+     .s('out','cat>out',h==='m'&&q==='it'?'Head 1 found that <b>"it" = "loan"</b> ✓ — output shape (8, 8)':'Output shape <b>(8, 8)</b>, same as the input, ready for the next layer ✓',{output_shape:'(8, 8)'},{pk:'(8, 8)'});
+    return {nodes,edges,steps:f.steps};
+  },
+  code:CODE5[45], output:OUT5[45],
+  takeaway:'Self-attention lets every word look at every other word; multi-head attention runs several such views in parallel and joins them back together.'
+});
+
 T.forEach((t,i)=>{ t.num=i+1; t.module=MODULES.findIndex(m=>m.topics.includes(i+1)); t.what=[]; });
 /* ---------- Types of each technique — which one is best ---------- */
 const TYPES={
@@ -2359,6 +2419,15 @@ Object.assign(TYPES,{
   ['spaCy noun_chunks','Uses the dependency tree to find noun phrases.','The customer · a personal loan · his new car','Ready-made noun phrases in production.']],
  best:'Use <b>spaCy</b>: one call gives both the dependency tree and noun chunks. Here the regex chunker gave the same three phrases, but it needs hand-written POS patterns.'}
 });
+TYPES['Self-Attention and Multi-Head Attention']={intro:'Types of attention used inside Transformers.',
+ rows:[
+  ['Self-attention','A sentence attends to itself (Q, K, V from the same words).','"it" → loan 0.51','Encoders such as BERT — understanding text.'],
+  ['Masked (causal) self-attention','Each word may only look at earlier words.','"it" can see ravi … because, not was/due','Decoders such as GPT — generating text left to right.'],
+  ['Cross-attention','Queries from one sequence, keys and values from another.','Translation: Hindi word attends to English words (topic 39)','Encoder–decoder models such as T5 and translation.'],
+  ['Multi-head attention','Several heads in parallel, each on a slice of the vector.','Head 1: meaning · Head 2: position','Every Transformer layer.',1],
+  ['Multi-query / grouped-query (MQA, GQA)','Heads share keys and values to save memory.','Llama 2/3 and Mistral use GQA','Fast inference for large LLMs.'],
+  ['FlashAttention','The same maths, computed in GPU-friendly blocks.','Same result, several times faster','Training and serving long contexts.']],
+ best:'Every modern LLM uses <b>multi-head self-attention</b>: encoders use it as is, and decoders such as GPT use the <b>masked (causal)</b> version, often with <b>GQA</b> and <b>FlashAttention</b> for speed.'};
 T.forEach(t=>{ if(TYPES[t.title]) t.types=TYPES[t.title]; });
 /* ---------- Optional sections: Advantages & Disadvantages, Deeper explanation (only where needed) ---------- */
 const EXTRA={
@@ -2574,6 +2643,10 @@ const EXTRA={
          'With 50,257 possible tokens, a high temperature gives real probability to thousands of odd tokens — that is how "furnace supplies closet" appeared.',
          'Top-k and top-p first cut off the unlikely tokens, then sample from the rest, so variety stays sensible.']}}
 };
+EXTRA['Self-Attention and Multi-Head Attention']={pros:{adv:['Each word sees the whole sentence at once, so long-range links such as "it" → "loan" are easy.','All words are processed in parallel, so training is much faster than an RNN.','Several heads learn different relations at the same time.'],
+  dis:['Memory and time grow with the square of the sentence length.','It has no idea of word order without positional encoding.','Heads can be redundant; some can be removed with little loss.']},
+ deep:{title:'Scaled dot-product attention, step by step',intro:'For one head with Q, K, V of size (n words × d numbers): output = softmax(Q·Kᵀ ÷ √d) · V.',
+  steps:['<b>Q·Kᵀ</b> gives an n × n table: row i, column j = how well word i matches word j.','Dividing by <b>√d</b> keeps the scores small, so softmax does not become all-or-nothing.','<b>Softmax</b> on each row turns scores into weights that add up to 1.','Multiplying by <b>V</b> gives each word a weighted mix of all value vectors.','With h heads, each head uses d ÷ h numbers; the h outputs are joined (concat) and multiplied by <b>W_O</b> to get back to size d.']}};
 T.forEach(t=>{ const x=EXTRA[t.title]; if(x){ if(x.pros) t.pros=x.pros; if(x.deep) t.deep=x.deep; } });
 
 /* ---------- "In simple words" as bullet points: one idea per point ---------- */
@@ -2888,6 +2961,8 @@ const EXPL={
         {term:'Prompt',text:'The starting text given to the model.'},
         {term:'Autoregressive',text:'Each new token is predicted from all the tokens before it.'}]}
 };
+EXPL['Self-Attention and Multi-Head Attention']={exp:['The code builds 8 toy word vectors: 4 numbers for meaning and 4 for position, so each head has something different to look at.','Head 1 uses the meaning numbers and links "it" to "loan"; head 2 uses the position numbers and links "it" to its neighbours.','Each head outputs 8×4; joining the two heads gives 8×8, the same shape as the input.'],
+ terms:[{term:'Head',text:'One separate attention calculation working on a slice of the vector.'},{term:'Q, K, V',text:'Query, key and value vectors made from each word.'},{term:'Softmax',text:'Turns scores into weights between 0 and 1 that add up to 1.'},{term:'Concatenate',text:'Join the head outputs side by side into one longer vector.'},{term:'W_O',text:'The learned output matrix that mixes the joined heads.'}]};
 T.forEach(t=>{ const x=EXPL[t.title]; if(x){ t.exp=x.exp; t.terms=x.terms; } });
 
 /* ---------- Short explanations under points that need them ---------- */
@@ -3032,6 +3107,7 @@ const PNOTES={
  ['Greedy and beam search are deterministic','They always give the same output for the same prompt — good for consistent answers, but they can repeat phrases.'],
  ['Temperature above 1 makes text creative','For banking messages, a low temperature (0.2–0.7) is better, because facts and tone must stay controlled.']]
 };
+PNOTES['Self-Attention and Multi-Head Attention']=[['The vectors here are hand-made toys','In a real Transformer, Q, K and V come from learned weight matrices, and training decides what each head looks at.'],['"it" also attends to itself (0.31)','A word always matches its own key well; that is normal in self-attention.']];
 T.forEach(t=>{ if(PNOTES[t.title]) t.notes=PNOTES[t.title]; });
 /* ---------- More key terms in simple words (added to every topic where useful) ---------- */
 const ADDT={
@@ -3231,6 +3307,7 @@ const MORE={
 'Question Answering':['SQuAD is the standard dataset for extractive QA; models are measured with Exact Match (EM) and F1.','Closed-domain QA answers questions about one set of documents (the loan policy); open-domain QA must first search a large collection (RAG, Module 8).','A good QA system can also say "no answer", instead of returning a wrong span.'],
 'Text Generation':['max_new_tokens limits how long the generated text can be.','repetition_penalty and no_repeat_ngram_size reduce the same words being repeated.','Stop tokens (for example the end-of-sequence token) tell the model when to finish.']
 };
+MORE['Self-Attention and Multi-Head Attention']=['BERT-base has 12 layers × 12 heads = 144 attention heads; GPT-3 has 96 layers × 96 heads.','The head size is usually 64 numbers: 768 ÷ 12 heads in BERT-base.','Attention maps can be visualised with tools such as BertViz.'];
 T.forEach(t=>{ if(MORE[t.title]) t.traits=t.traits.concat([{group:'More to know',items:MORE[t.title]}]); });
 (window.TRACKS=window.TRACKS||{}).genai={name:'GenAI',sub:'NLP → LLMs · Smart Loan Approval',course:'Generative AI',modules:MODULES,topics:T,stepLabel:'Active step',store:'genai_visited'};
 })();
