@@ -48,3 +48,24 @@ body.xs-off .topbar{padding-left:72px!important}
  .xs-menu{display:grid}
  .xs-scrim.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:55}
 }
+/* module headings and active items look like the GenAI / Agentic AI sidebar */
+.xs-mod{font-size:12.5px;letter-spacing:.6px;color:var(--xs-text);font-weight:800;margin:0 4px 8px;padding:10px 12px;border-radius:10px;
+ background:linear-gradient(90deg,rgba(91,140,255,.20),rgba(155,107,255,.08));border:1px solid rgba(91,140,255,.30);box-shadow:inset 3px 0 0 #5b8cff;line-height:1.3}
+.xs-mod span{background:var(--xs-grad);color:#fff;font-size:11px;padding:2px 7px;border-radius:6px;letter-spacing:.4px;box-shadow:0 2px 8px rgba(91,140,255,.35)}
+.xs-item+.xs-mod{margin-top:14px}
+.xs-item{position:relative}
+.xs-item.on::before,.xs-item.cur::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--xs-grad)}
+.xs-item.on .n{box-shadow:0 4px 14px rgba(123,108,255,.45)}
+/* Projects Lab: the lab menu uses the same items as the shared sidebar */
+#side .xs-in{background:none!important;border:0!important;box-shadow:none!important;padding-bottom:4px}
+.lab-nav{padding:6px 14px 14px;font-family:var(--xs-sans)}
+.lab-nav .xs-item .n svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lab-nav .xs-item .tt{flex:1;min-width:0}
+.lab-nav .xs-item.cur{background:linear-gradient(90deg,rgba(91,140,255,.10),transparent);color:var(--xs-text)}
+.lab-nav .xs-item.cur .n{background:var(--xs-grad);border-color:transparent;color:#fff}
+.lab-nav .xs-item .tag{margin-left:auto;flex:none;font-size:10.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--xs-line2);color:var(--xs-muted)}
+.lab-nav .xs-item .tag.live{border-color:#1f6b52;color:#34d399;background:rgba(52,211,153,.10)}
+.lab-nav .xs-item.dis{cursor:not-allowed;opacity:.55}
+html:is([data-theme="breeze"],[data-theme="mint"],[data-theme="cream"],[data-theme="lavender"]) :is(.xs,.lab-nav) .xs-mod span{color:#fff!important}
+html:is([data-theme="aurora"],[data-theme="neon"]) :is(.xs,.lab-nav) .xs-mod span{color:#061018!important}
+html:is([data-theme="breeze"],[data-theme="mint"],[data-theme="cream"],[data-theme="lavender"]) .lab-nav .xs-item .tag.live{color:#047857!important;background:#d1fae5!important;border-color:#6ee7b7!important;font-weight:600}

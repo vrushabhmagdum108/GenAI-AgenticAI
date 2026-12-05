@@ -174,7 +174,8 @@ body.compact .toolbar .btn{padding:6px 9px;font-size:12px}
 body.compact .toolbar .seg button{padding:6px 8px}
 body.compact select.sel{max-width:200px}
 body.compact .toolbar .stepinfo{white-space:nowrap}
-body.compact .side .brand>div:last-child,body.compact .side .navgrp h6,body.compact .side .nav span,body.compact .sidefoot{display:none}
+body.compact .side .brand>div:last-child,body.compact .side .navgrp h6,body.compact .side .nav span,body.compact .sidefoot,body.compact .side .lab-nav .xs-mod,body.compact .side .lab-nav .xs-item>span:not(.n){display:none}
+body.compact .side .lab-nav{padding:6px 8px}body.compact .side .lab-nav .xs-item{justify-content:center;padding:8px 0}body.compact .side .lab-nav .xs-item.on::before{display:none}
 body.compact .side .brand{padding:14px 12px;justify-content:center}
 body.compact .side .navgrp{padding:6px 8px}
 body.compact .side .nav{justify-content:center;padding:9px 0}
@@ -359,7 +360,7 @@ body.compact .phead .row1{margin-bottom:4px}
 @media (max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.ws{grid-template-columns:1fr;grid-template-rows:62vh 220px auto}.insp{grid-column:1;grid-row:3}.g2,.g3,.g4{grid-template-columns:1fr}.lane.l1,.lane.l2{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.grid.g2,.grid.g3,.grid.g4{grid-template-columns:minmax(0,1fr)}.fstep>*{min-width:0;overflow-wrap:anywhere}.view .wrap{overflow-wrap:break-word}.view .wrap *{min-width:0}.fstep .who{white-space:normal}.view pre{max-width:100%;overflow-x:auto}.view .wrap table{display:block;max-width:100%;overflow-x:auto}}
 </style>
-<style>#side>.brand{display:none!important}#side{background:linear-gradient(180deg,rgba(10,16,34,.97),rgba(7,11,24,.97))}</style><link rel="stylesheet" href="../css/shell.css?v=28"><script>window.XS={tab:"projects",course:"Course: <b>Projects Lab</b> · 4 live projects",nav:[{group:'Projects',tag:'P',items:[{label:'Projects Lab (4 live projects)',href:'projects.html',on:true},{label:'Project list (8 solutions)',href:'projects-list.html',on:false}]}],into:'#side'};</script><script>try{if(!localStorage.getItem("genai_atlas_ok")||Date.now()-(+localStorage.getItem("genai_atlas_last")||0)>36e5)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script><link rel="stylesheet" href="../css/gate.css?v=36"><script>try{var t=localStorage.getItem("genai_theme");if(t&&t!=="midnight")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../css/themes.css?v=41"><link rel="stylesheet" href="../css/landing.css?v=37"><script src="../js/landing.js?v=37"></script></head>
+<style>#side>.brand{display:none!important}#side{background:linear-gradient(180deg,rgba(10,16,34,.97),rgba(7,11,24,.97))}</style><link rel="stylesheet" href="../css/shell.css?v=31"><script>window.XS={tab:"projects",course:"Course: <b>Projects Lab</b> · 4 live projects",nav:[{group:'Projects',tag:'P',items:[{label:'Projects Lab (4 live projects)',href:'projects.html',on:true},{label:'Project list (8 solutions)',href:'projects-list.html',on:false}]}],into:'#side'};</script><script>try{if(!localStorage.getItem("genai_atlas_ok")||Date.now()-(+localStorage.getItem("genai_atlas_last")||0)>36e5)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script><link rel="stylesheet" href="../css/gate.css?v=36"><script>try{var t=localStorage.getItem("genai_theme");if(t&&t!=="midnight")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../css/themes.css?v=41"><link rel="stylesheet" href="../css/landing.css?v=37"><script src="../js/landing.js?v=37"></script></head>
 <body><div id="gate"></div>
 <div class="app">
   <aside class="side" id="side"></aside>
@@ -2343,14 +2344,14 @@ const VIEWS=()=>[['overview','Overview','home'],['project','Project Explanation'
 let SIM=null, MCPSIM=null, SCN='happy', consoleCount=-1, mLogN=-1;
 
 /* ---------------- shell ---------------- */
-function navBtn(v){return `<button class="nav" data-v="${v[0]}" title="${esc(v[1])}">${svgIco(v[2])}<span>${esc(v[1])}</span></button>`;}
+function navBtn(v){return `<button class="xs-item lnav" data-v="${v[0]}" title="${esc(v[1])}"><span class="n">${svgIco(v[2])}</span><span class="tt">${esc(v[1])}</span></button>`;}
 function renderShell(){
   const V=VIEWS();
   $('side').innerHTML=`<div class="brand"><div class="logo"><svg viewBox="0 0 32 32" width="22" height="22"><path d="M9 22l7-12 7 12z" fill="none" stroke="#6d8cff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="18" r="2" fill="#34d399"/></svg></div><div><b>Agentic AI Architecture Lab</b><span>Enterprise simulator</span></div></div>
-  <div class="navgrp"><h6>Lab</h6>${navBtn(V[0])}</div>
-  <div class="navgrp"><h6>Projects</h6>${PROJECTS.map(p=>`<button class="nav${p===P?' on':''}" data-p="${p.id}" title="Project ${p.num} — ${esc(p.short)}"><b class="pnum">${p.num}</b><span>Project ${p.num} — ${esc(p.short)}</span><span class="tag live">Live</span></button>`).join('')}
-   ${UPCOMING.map(u=>`<button class="nav dis" title="Upcoming — not implemented yet" disabled>${svgIco('lock')}<span>Project ${u[0]} — ${esc(u[1].split(' ').slice(0,2).join(' '))}…</span><span class="tag">Upcoming</span></button>`).join('')}</div>
-  <div class="navgrp"><h6>Project ${P.num} workspace</h6>${V.slice(1).map(navBtn).join('')}</div>
+  <div class="lab-nav"><div class="xs-mod"><span>L</span>Lab</div>${navBtn(V[0])}
+  <div class="xs-mod"><span>P</span>Live projects</div>${PROJECTS.map(p=>`<button class="xs-item lnav${p===P?' cur':''}" data-p="${p.id}" title="Project ${p.num} — ${esc(p.short)}"><span class="n">${p.num}</span><span class="tt">${esc(p.short)}</span><span class="tag live">Live</span></button>`).join('')}
+   ${UPCOMING.map(u=>`<button class="xs-item lnav dis" title="Upcoming — not implemented yet" disabled><span class="n">${svgIco('lock')}</span><span class="tt">Project ${u[0]} — ${esc(u[1].split(' ').slice(0,2).join(' '))}…</span><span class="tag">Upcoming</span></button>`).join('')}
+  <div class="xs-mod"><span>${P.num}</span>Project ${P.num} workspace</div>${V.slice(1).map(navBtn).join('')}</div>
   <div class="sidefoot">All data is <b style="color:var(--amber)">simulated</b>. No real company, system or regulator is connected.</div>`;
   $('phead').innerHTML=`<div class="row1"><span class="pill">Project ${P.num}</span><h1>${esc(P.name)}</h1><span class="pill dom">${esc(P.domain)}</span>
   <div class="simstat" id="simstat"><i></i><span>Simulation: idle</span></div></div>
@@ -2367,7 +2368,7 @@ document.addEventListener('click',e=>{
 function show(v){
   CUR_VIEW=v;
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
-  document.querySelectorAll('.nav[data-v],.tab[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  document.querySelectorAll('.lnav[data-v],.tab[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   document.body.classList.toggle('compact',v==='sim'||v==='rag');
   try{const h='#'+P.id+'/'+v;if(location.hash!==h)history.replaceState(null,'',h);}catch(e){}
   if(v==='state')renderStateView();
