@@ -74,8 +74,12 @@
   const COL = ["#F59E0B", "#0EA5E9", "#7C3AED", "#EC4899", "#10B981", "#2563EB", "#FB923C"];
   C.marquee = el => { el.classList.add("mq"); const p = TOP.map((t, i) => `<span class="tp"><i style="background:${COL[i % COL.length]}"></i>${t}</span>`).join(""); el.innerHTML = `<div class="mq-t">${p}${p}</div>`; };
   C.foot = el => { el.classList.add("foot"); el.textContent = "GenAI Atlas · Generative AI & Agentic AI"; };
-  document.querySelectorAll("[data-c]").forEach(el => { const f = C[el.dataset.c]; if (f) { const r = f(el); if (typeof r === "string") el.innerHTML = r; } });
-  document.querySelectorAll("[data-i]").forEach(el => el.innerHTML = ic(el.dataset.i, el.dataset.col));
+  function hydrate(root) {
+    root.querySelectorAll("[data-c]").forEach(el => { if (el.dataset.done) return; el.dataset.done = 1; const f = C[el.dataset.c]; if (f) { const r = f(el); if (typeof r === "string") el.innerHTML = r; } });
+    root.querySelectorAll("[data-i]").forEach(el => el.innerHTML = ic(el.dataset.i, el.dataset.col));
+  }
+  window.AtlasHydrate = hydrate;
+  hydrate(document);
 })();
 /* developer workspace: typed terminal */
 (function(){const t=document.getElementById("tt");if(!t)return;const L=['<span class="ok">✓</span> graph compiled · 4 nodes','<span class="ok">✓</span> rag: 4 chunks · score 0.91','<span class="ok">✓</span> critic: cited · no hallucination','<span class="ok">✓</span> done in 1.8s'];let i=0;const go=()=>{t.innerHTML=L.slice(0,i+1).join("<br>");i=(i+1)%L.length;setTimeout(go,i?900:2600)};go();})();
