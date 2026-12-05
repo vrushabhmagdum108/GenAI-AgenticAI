@@ -132,7 +132,7 @@ function go(n){
   else {
   const li=a=>a.map(x=>`<li>${x}</li>`).join('');
   const nli=a=>a.map(x=>{const n=(t.notes||[]).find(k=>x.startsWith(k[0]));return `<li>${x}${n?`<span class="pnote">${n[1]}</span>`:''}</li>`;}).join('');
-  $('#cards').innerHTML=
+  $('#cards').innerHTML=(t.bigpic?`<div class="card bigpic wide"><div class="ch"><span class="ic">${ic('target')}</span>Big picture <small>${t.bigpic.title}</small></div><ul>${t.bigpic.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'')+
     `<div class="card what wide"><div class="ch"><span class="ic">${ic('help')}</span>What is it?</div>`+
       `<div class="defs-wrap"><span class="lab">Definition${t.definition.length>1?'s':''}</span>${t.definition.map(d=>`<div class="defn"><b class="term">${d.term}</b><p>${d.text}</p></div>`).join('')}</div>`+
       `<div class="simple"><span>In simple words</span>${Array.isArray(t.explain)?`<ul class="spts">${li(t.explain)}</ul>`:`<p>${t.explain}</p>`}</div></div>`+
