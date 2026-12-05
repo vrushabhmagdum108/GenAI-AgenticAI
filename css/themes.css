@@ -1467,3 +1467,6 @@ html .pyrun .rn-note code{color:#fde68a!important;background:rgba(255,255,255,.0
 .th-wh output{font:600 12px ui-monospace,Consolas,monospace;opacity:.8}
 .th-warm input[type=range]{width:100%;accent-color:#f59e0b;cursor:pointer;height:6px}
 .th-wl{display:flex;justify-content:space-between;font-size:11px;opacity:.65;margin-top:4px}
+/* state panel numbers / true-false: plain readable text in every theme (no badge background) */
+html[data-theme] .sv .num{background:none!important;-webkit-text-fill-color:currentColor!important;padding:0!important}
+html:is([data-theme="breeze"],[data-theme="mint"],[data-theme="cream"],[data-theme="lavender"]) .sv .num{color:#b45309!important}
