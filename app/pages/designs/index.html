@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Design gallery · GenAI Atlas</title><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="atlas.css?v=1">
+<style>
+body{background:#F6F5F2}.wrap{position:relative;z-index:1;width:min(1320px,100%);margin:0 auto;padding:34px 28px 60px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}.top h1{font-size:34px;letter-spacing:-.8px;margin:0}
+.top p{color:var(--sub);margin:4px 0 0}.cur-sel{margin-left:auto;font-size:13.5px;color:var(--sub)}.cur-sel b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.dc{padding:16px;display:flex;flex-direction:column;gap:12px}
+.dc.sel{outline:3px solid #10B981;outline-offset:2px}
+.dh{display:flex;align-items:center;gap:10px}.num{width:30px;height:30px;border-radius:9px;background:var(--btn);color:#fff;font:800 13px var(--mono);display:grid;place-items:center}
+.dh h2{font-size:18px;margin:0}.dh .badge{margin-left:auto;font-size:11.5px;font-weight:700;color:#047857;background:#D1FAE5;padding:3px 9px;border-radius:20px}
+.desc{font-size:13.5px;color:var(--sub);margin:0;line-height:1.5}
+.pv{display:flex;gap:12px;align-items:flex-start}
+.frame{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#fff;flex:none}
+.frame iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none}
+.frame.d{flex:1}.frame span{position:absolute;bottom:6px;left:6px;z-index:2;font:600 10.5px var(--sans);background:rgba(26,31,54,.75);color:#fff;padding:2px 7px;border-radius:6px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:#1A1F36;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;transition:.3s;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.pv{flex-direction:column}.frame.m{display:none}.wrap{padding:22px 14px 40px}}
+</style></head><body>
+<div class="wrap">
+ <div class="top"><div class="brand" data-c="brand"></div><div><h1>Design gallery</h1><p>Six landing + sign-in designs. Compare them, open a full preview, then select the one you like.</p></div><div class="cur-sel">Selected: <b id="selName">none yet</b></div></div>
+ <div class="grid" id="grid"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="atlas.js?v=1"></script>
+<script>
+const D=[["warm-cream","Warm Cream","Clean & premium. Cream background, mesh glows, next-token demo and live agent workflow.",true],
+["mint-fresh","Mint Fresh","Modern & minimal. Mint and teal, floating feature cards and a layered agent architecture."],
+["lavender","Soft Glass Lavender","Glassmorphism & depth. Translucent panels, gradient borders and a glowing AI cube."],
+["developer-workspace","Developer Workspace","Developer focused. Live LangGraph code editor, terminal, tool tiles and agent workflow."],
+["learning-journey","Learning Journey","Roadmap focus. A summit-to-climb hero and connected milestones from NLP to real projects."],
+["bento-grid","Feature Tiles","Rich & engaging. Bento tiles for RAG, multi-agent, tool calling, LangGraph and more."]];
+const KEY="genai_landing_design",grid=document.getElementById("grid");
+grid.innerHTML=D.map(([s,n,d,def],i)=>`<article class="gl dc" data-s="${s}"><div class="dh"><span class="num">0${i+1}</span><h2>${n}</h2>${def?'<span class="badge">Default</span>':''}</div><p class="desc">${d}</p>
+<div class="pv"><div class="frame d" data-w="1440" data-h="900"><iframe src="${s}.html" title="${n} desktop preview" loading="lazy" tabindex="-1"></iframe><span>Desktop</span></div>
+<div class="frame m" data-w="390" data-h="844"><iframe src="${s}.html" title="${n} mobile preview" loading="lazy" tabindex="-1"></iframe><span>Mobile</span></div></div>
+<div class="acts"><a class="btn" href="${s}.html" target="_blank" rel="noopener">Open full preview ↗</a><button class="btn pri" data-pick="${s}">Select this design</button></div></article>`).join("");
+function fit(){document.querySelectorAll(".frame").forEach(f=>{const w=+f.dataset.w,h=+f.dataset.h,fr=f.querySelector("iframe");let W=f.classList.contains("m")?120:f.clientWidth;const sc=W/w;f.style.width=f.classList.contains("m")?W+"px":"";f.style.height=h*sc+"px";fr.style.width=w+"px";fr.style.height=h+"px";fr.style.transform=`scale(${sc})`;});}
+fit();addEventListener("resize",fit);
+function mark(){const v=localStorage.getItem(KEY);document.querySelectorAll(".dc").forEach(c=>c.classList.toggle("sel",c.dataset.s===v));const d=D.find(x=>x[0]===v);document.getElementById("selName").textContent=d?d[1]:"none yet";}
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(!b)return;localStorage.setItem(KEY,b.dataset.pick);mark();const t=document.getElementById("toast");t.textContent="Selected: "+D.find(x=>x[0]===b.dataset.pick)[1]+" — tell Claude to make it the live sign-in page.";t.classList.add("on");setTimeout(()=>t.classList.remove("on"),3800);});
+mark();
+</script></body></html>
