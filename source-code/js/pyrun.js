@@ -27,7 +27,7 @@ self.onmessage=async e=>{
     const code = item.code, sh = item.kind === "sh", hasInput = /\binput\s*\(/.test(code);
     el.innerHTML = `<div class="code-card pyrun"><div class="ch"><span style="display:flex;gap:10px;align-items:center"><span class="dots"><i></i><i></i><i></i></span><span class="fname">${sh ? "Terminal (PowerShell)" : "Code Example · Python"}</span></span>
       <span class="rn-bar">${sh ? "" : '<button class="rn-btn pr-reset" title="Restore the original code">Reset</button><button class="rn-btn rn-run pr-run" title="Run (Ctrl+Enter)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span>Run</span></button>'}<button class="copy pr-copy">Copy</button></span></div>
-      ${sh ? `<pre class="code"><code>${esc(code)}</code></pre><div class="rn-note">These are terminal commands. Run them in PowerShell on your computer, not in the browser.</div>`
+      ${sh ? `<pre class="code"><code>${window.highlightPython ? window.highlightPython(code) : esc(code)}</code></pre><div class="rn-note">These are terminal commands. Run them in PowerShell on your computer, not in the browser.</div>`
            : `<div class="rn-ed"><pre class="rn-hl" aria-hidden="true"></pre><textarea class="rn-ta" spellcheck="false" aria-label="Python code editor"></textarea></div>
       ${hasInput ? '<div class="pr-in"><label>Input values for <code>input()</code> — one per line</label><textarea rows="2" placeholder="Type what the user would enter, one value per line"></textarea></div>' : ""}
       <div class="rn-note" hidden></div>
