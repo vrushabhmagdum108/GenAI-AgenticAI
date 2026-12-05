@@ -1,0 +1,349 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+/* GenAI Atlas sign-in page — generated from pages/designs (atlas.css + extra.css + slider.css), scoped to #gate.nl */
+html body #gate.nl{--mint:#10B981;--teal:#0D9488;--sky:#0EA5E9;--blue:#2563EB;--violet:#7C3AED;--pink:#EC4899;--peach:#FB923C;--amber:#F59E0B;
+ --ink:#1A1F36;--sub:#5B6478;--line:#E8E2D8;--bg:#FBF8F3;--card:rgba(255,255,255,.82);
+ --g1:rgba(139,92,246,.16);--g2:rgba(14,165,233,.13);--g3:rgba(251,146,60,.18);--g4:rgba(16,185,129,.13);
+ --hl:linear-gradient(90deg,#0D9488,#0EA5E9 50%,#7C3AED);--btn:linear-gradient(135deg,#0D9488,#2563EB 55%,#7C3AED);
+ --sans:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;--r:20px;
+ --sh:0 18px 50px rgba(26,31,54,.08),0 2px 6px rgba(26,31,54,.04)}
+html body #gate.nl *,html body #gate.nl *::before{box-sizing:border-box}
+html body #gate.nl{margin:0}
+html body #gate.nl{font-family:var(--sans);color:var(--ink);background:var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html body #gate.nl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+ radial-gradient(760px 480px at 96% -6%,var(--g1),transparent 65%),radial-gradient(640px 420px at 45% -14%,var(--g2),transparent 65%),
+ radial-gradient(760px 540px at -4% 104%,var(--g3),transparent 65%),radial-gradient(640px 460px at 104% 104%,var(--g4),transparent 65%),
+ radial-gradient(rgba(26,31,54,.07) 1px,transparent 1px) 0 0/24px 24px;animation:aBg 18s ease-in-out infinite alternate}
+@keyframes aBg{to{background-position:30px -20px,-40px 20px,20px 10px,-20px -10px,0 0}}
+html body #gate.nl .page{position:relative;z-index:1;width:min(1280px,100%);margin:0 auto;padding:34px 32px 26px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:start}
+html body #gate.nl .nl-left{min-width:0;display:flex;flex-direction:column;gap:18px}
+html body #gate.nl .nl-right{display:flex;flex-direction:column;gap:16px;position:sticky;top:24px}
+html body #gate.nl .full{grid-column:1/-1}
+html body #gate.nl .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.2px}
+html body #gate.nl .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#0D9488,#7C3AED);display:grid;place-items:center;box-shadow:0 8px 20px rgba(124,58,237,.28);flex:none}
+html body #gate.nl .logo svg{width:24px;height:24px}
+html body #gate.nl .tag{font-weight:500;color:var(--sub);font-size:13px;margin-left:2px}
+html body #gate.nl h1.h{font-size:clamp(40px,4.6vw,64px);line-height:1.03;letter-spacing:-1.8px;font-weight:900;margin:6px 0 0}
+html body #gate.nl h1.h em{font-style:normal;background:var(--hl);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:aShine 7s linear infinite}
+@keyframes aShine{to{background-position:200% 0}}
+html body #gate.nl .lead{font-size:17px;line-height:1.6;color:var(--sub);margin:0;max-width:640px}
+html body #gate.nl .gl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .25s,box-shadow .25s}
+html body #gate.nl .gl.hov:hover{transform:translateY(-3px);box-shadow:0 24px 60px rgba(26,31,54,.12)}
+html body #gate.nl .nt{padding:14px 16px}
+html body #gate.nl .nt-top{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:14.5px;flex-wrap:wrap}
+html body #gate.nl .pill{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.9px;text-transform:uppercase;color:#fff;background:var(--violet);padding:6px 9px;border-radius:7px}
+html body #gate.nl .nt-w{color:#047857;font-weight:700;background:rgba(16,185,129,.12);padding:1px 5px;border-radius:5px}
+html body #gate.nl .cur{display:inline-block;width:2px;height:17px;background:var(--ink);vertical-align:-3px;margin-left:2px;animation:aBlink 1s steps(1) infinite}
+@keyframes aBlink{50%{opacity:0}}
+html body #gate.nl .nt-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+html body #gate.nl .cand{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:#fff;font-family:var(--mono);font-size:13px}
+html body #gate.nl .cand.on{border-color:rgba(16,185,129,.6);box-shadow:0 0 0 3px rgba(16,185,129,.12)}
+html body #gate.nl .cand .row{display:flex;justify-content:space-between;font-weight:600}
+html body #gate.nl .cand .row span:last-child{color:var(--sub)}
+html body #gate.nl .bar{height:6px;border-radius:6px;background:#EEF0F5;margin-top:7px;overflow:hidden}
+html body #gate.nl .bar i{display:block;height:100%;width:0;border-radius:6px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+html body #gate.nl .aw{overflow:hidden}
+html body #gate.nl .aw-h{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px;font-weight:600}
+html body #gate.nl .dots{display:flex;gap:6px}
+html body #gate.nl .dots i{width:10px;height:10px;border-radius:50%;background:#FF5F57}
+html body #gate.nl .dots i:nth-child(2){background:#FEBC2E}
+html body #gate.nl .dots i:nth-child(3){background:#28C840}
+html body #gate.nl .run{margin-left:auto;display:flex;align-items:center;gap:6px;color:#047857;font-size:12px}
+html body #gate.nl .run::before{content:"";width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.2);animation:aPulse 1.4s infinite}
+@keyframes aPulse{50%{box-shadow:0 0 0 6px rgba(16,185,129,0)}}
+html body #gate.nl .aw-b{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:8px;padding:10px 14px 14px;align-items:center}
+html body #gate.nl .aw svg{width:100%;height:auto;display:block}
+html body #gate.nl .ed{fill:none;stroke:#C9D2E3;stroke-width:1.6;stroke-dasharray:5 5}
+html body #gate.nl .ed.on{stroke:#7C3AED;animation:aDash .7s linear infinite}
+@keyframes aDash{to{stroke-dashoffset:-20}}
+html body #gate.nl .nd circle{fill:#fff;stroke-width:2;transition:filter .3s}
+html body #gate.nl .nd text{font:600 10.5px var(--sans);fill:var(--ink);text-anchor:middle}
+html body #gate.nl .nd.on circle{filter:drop-shadow(0 0 7px currentColor)}
+html body #gate.nl .log{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:12px;line-height:1.65;color:#3A4156;min-height:150px}
+html body #gate.nl .log li{opacity:0;transform:translateY(4px);transition:.35s}
+html body #gate.nl .log li.in{opacity:1;transform:none}
+html body #gate.nl .log b{font-weight:700;margin-right:6px}
+html body #gate.nl .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html body #gate.nl .st{display:flex;align-items:center;gap:11px;padding:12px 14px}
+html body #gate.nl .st i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal}
+html body #gate.nl .st i svg{width:18px;height:18px}
+html body #gate.nl .st b{display:block;font-size:19px;font-weight:800;line-height:1.1}
+html body #gate.nl .st span{font-size:12.5px;color:var(--sub)}
+html body #gate.nl .si{padding:26px 24px 20px;text-align:center;position:relative}
+html body #gate.nl .si::before{content:"";position:absolute;inset:-1px;border-radius:calc(var(--r) + 1px);padding:1.5px;background:linear-gradient(135deg,rgba(16,185,129,.55),rgba(14,165,233,.45),rgba(124,58,237,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+html body #gate.nl .si .logo{width:52px;height:52px;margin:0 auto;border-radius:15px}
+html body #gate.nl .si .logo svg{width:30px;height:30px}
+html body #gate.nl .si h2{font-size:23px;font-weight:800;letter-spacing:-.3px;margin:14px 0 6px}
+html body #gate.nl .si p{margin:0 auto 16px;color:var(--sub);font-size:13.5px;line-height:1.55;max-width:320px}
+html body #gate.nl .fr{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;text-align:left}
+html body #gate.nl .fr li{display:flex;align-items:center;gap:11px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13px;color:var(--sub);line-height:1.35}
+html body #gate.nl .fr b{color:var(--ink)}
+html body #gate.nl .fr em{flex:none;font:700 12px/1 var(--mono);font-style:normal;min-width:38px;height:30px;border-radius:9px;display:grid;place-items:center}
+html body #gate.nl .fr .a{background:#EDE9FE;color:#5B21B6}
+html body #gate.nl .fr .b{background:#D1FAE5;color:#047857}
+html body #gate.nl .fr .c{background:#FFEDD5;color:#C2410C}
+html body #gate.nl .gbtn{width:100%;height:50px;border-radius:14px;border:1.5px solid #DADFEA;background:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font:600 15.5px var(--sans);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(26,31,54,.06);transition:.2s}
+html body #gate.nl .gbtn:hover{border-color:#2563EB;box-shadow:0 8px 24px rgba(37,99,235,.15);transform:translateY(-1px)}
+html body #gate.nl .gbtn:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:2px}
+html body #gate.nl .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+html body #gate.nl .trust span{display:inline-flex;align-items:center;gap:5px}
+html body #gate.nl .trust svg{width:13px;height:13px}
+html body #gate.nl .demo-note{margin-top:10px;font-size:11.5px;color:#9A6B12;background:#FEF3C7;border-radius:8px;padding:6px 8px}
+html body #gate.nl .pj{padding:14px 16px}
+html body #gate.nl .pj-h{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--sub);text-transform:uppercase}
+html body #gate.nl .pdots{display:flex;gap:5px}
+html body #gate.nl .pdots i{width:7px;height:7px;border-radius:50%;background:#D5DAE5;transition:.3s}
+html body #gate.nl .pdots i.on{background:var(--violet);width:16px;border-radius:4px}
+html body #gate.nl .pj-s{position:relative;height:66px;margin-top:10px}
+html body #gate.nl .pjc{position:absolute;inset:0;display:flex;align-items:center;gap:12px;opacity:0;transform:translateX(14px);transition:.5s}
+html body #gate.nl .pjc.on{opacity:1;transform:none}
+html body #gate.nl .pjc .ic{flex:none;width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#7C3AED,#2563EB);display:grid;place-items:center}
+html body #gate.nl .pjc .ic svg{width:24px;height:24px}
+html body #gate.nl .pjc b{display:block;font-size:14.5px}
+html body #gate.nl .pjc span{display:block;font-size:12.5px;color:var(--sub)}
+html body #gate.nl .pjc small{display:block;font-size:12px;color:#047857;font-weight:600;margin-top:2px}
+html body #gate.nl .mq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);padding:4px 0}
+html body #gate.nl .mq-t{display:flex;gap:10px;width:max-content;animation:aMq 38s linear infinite}
+html body #gate.nl .mq:hover .mq-t{animation-play-state:paused}
+@keyframes aMq{to{transform:translateX(-50%)}}
+html body #gate.nl .tp{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.85);font-size:13px;font-weight:500;white-space:nowrap}
+html body #gate.nl .tp i{width:7px;height:7px;border-radius:50%}
+html body #gate.nl .foot{text-align:center;color:#8A90A2;font-size:12px;padding:8px 0 18px}
+html body #gate.nl .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;font:600 14.5px var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;transition:.2s}
+html body #gate.nl .btn.pri{background:var(--btn);color:#fff;border:0;box-shadow:0 8px 20px rgba(37,99,235,.25)}
+html body #gate.nl .btn:hover{transform:translateY(-1px)}
+html body #gate.nl .feat{display:grid;gap:10px;max-width:360px}
+html body #gate.nl .feat .gl{display:flex;align-items:center;gap:12px;padding:12px 14px}
+html body #gate.nl .feat i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+html body #gate.nl .feat i svg{width:20px;height:20px}
+html body #gate.nl .feat b{display:block;font-size:15px}
+html body #gate.nl .feat span{font-size:13px;color:var(--sub)}
+html body #gate.nl .rv{opacity:0;transform:translateY(14px);animation:aIn .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes aIn{to{opacity:1;transform:none}}
+html body #gate.nl .d1{animation-delay:.08s}
+html body #gate.nl .d2{animation-delay:.16s}
+html body #gate.nl .d3{animation-delay:.24s}
+html body #gate.nl .d4{animation-delay:.32s}
+html body #gate.nl .d5{animation-delay:.4s}
+@media(prefers-reduced-motion:reduce){html body #gate.nl *,html body #gate.nl *::before,html body #gate.nl *::before{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html body #gate.nl .rv{opacity:1;transform:none}}
+@media(max-width:1100px){html body #gate.nl .page{grid-template-columns:minmax(0,1fr) 360px;gap:32px}}
+@media(max-width:900px){html body #gate.nl .page{grid-template-columns:1fr;gap:16px;padding:22px 18px}}
+@media(max-width:900px){html body #gate.nl .nl-left,html body #gate.nl .nl-right{display:contents}}
+@media(max-width:900px){html body #gate.nl .brand{order:1}}
+@media(max-width:900px){html body #gate.nl .hero{order:2}}
+@media(max-width:900px){html body #gate.nl .nl-right>.g-card{order:3}}
+@media(max-width:900px){html body #gate.nl .m4{order:4}}
+@media(max-width:900px){html body #gate.nl .m5{order:5}}
+@media(max-width:900px){html body #gate.nl .m6{order:6}}
+@media(max-width:900px){html body #gate.nl .m7{order:7}}
+@media(max-width:900px){html body #gate.nl .nl-right>.pj{order:8}}
+@media(max-width:900px){html body #gate.nl .m9{order:9}}
+@media(max-width:900px){html body #gate.nl .mq,html body #gate.nl .foot{order:10}}
+@media(max-width:900px){html body #gate.nl .nl-right{position:static}}
+@media(max-width:900px){html body #gate.nl .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){html body #gate.nl .nt-c{gap:6px}}
+@media(max-width:560px){html body #gate.nl .cand{padding:8px}}
+@media(max-width:560px){html body #gate.nl .aw-b{grid-template-columns:1fr}}
+@media(max-width:560px){html body #gate.nl .aw-b svg{max-width:340px;margin:0 auto}}
+@media(max-width:560px){html body #gate.nl h1.h{letter-spacing:-1.2px}}
+@media(max-width:560px){html body #gate.nl .lead{font-size:15.5px}}
+html body #gate.nl.mint{--bg:#F1FBF7;--line:#D5ECE2;--g1:rgba(16,185,129,.18);--g2:rgba(14,165,233,.14);--g3:rgba(124,58,237,.10);--g4:rgba(52,211,153,.18);--hl:linear-gradient(90deg,#059669,#0D9488 50%,#0EA5E9)}
+html body #gate.nl.lav{--bg:#F7F5FF;--line:#E4DDFB;--card:rgba(255,255,255,.66);--g1:rgba(167,139,250,.30);--g2:rgba(244,114,182,.16);--g3:rgba(56,189,248,.16);--g4:rgba(196,181,253,.26);--hl:linear-gradient(90deg,#7C3AED,#C026D3 50%,#0EA5E9)}
+html body #gate.nl.lav .gl{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.55));border-color:rgba(255,255,255,.9);box-shadow:0 20px 50px rgba(91,63,190,.12),inset 0 1px 0 #fff}
+html body #gate.nl.dev{--bg:#F6F8FC;--line:#E2E8F2;--g1:rgba(37,99,235,.12);--g2:rgba(14,165,233,.10);--g3:rgba(124,58,237,.10);--g4:rgba(16,185,129,.10);--hl:linear-gradient(90deg,#2563EB,#7C3AED 60%,#C026D3)}
+html body #gate.nl.jr{--bg:#FBF8F6;--g1:rgba(124,58,237,.16);--g2:rgba(14,165,233,.12);--g3:rgba(251,146,60,.18);--g4:rgba(16,185,129,.12);--hl:linear-gradient(90deg,#0D9488,#2563EB 45%,#7C3AED)}
+html body #gate.nl.bento{--bg:#F8F7FC;--g1:rgba(124,58,237,.16);--g2:rgba(14,165,233,.12);--g3:rgba(16,185,129,.14);--g4:rgba(251,146,60,.14);--hl:linear-gradient(90deg,#0D9488,#2563EB 45%,#7C3AED)}
+html body #gate.nl .mrow{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:center}
+html body #gate.nl .stack{position:relative;height:300px;perspective:900px}
+html body #gate.nl .lyr{position:absolute;left:50%;width:250px;height:110px;margin-left:-125px;border-radius:22px;transform:rotateX(58deg) rotateZ(-38deg);display:grid;place-items:center;font:800 16px var(--sans);color:#fff;letter-spacing:.3px;box-shadow:0 30px 40px rgba(5,80,60,.18);animation:aFloat 5s ease-in-out infinite}
+html body #gate.nl .lyr span{transform:rotateZ(0)}
+html body #gate.nl .lyr.l1{top:20px;background:linear-gradient(135deg,#34D399,#059669);font-size:22px;z-index:4}
+html body #gate.nl .lyr.l2{top:84px;background:linear-gradient(135deg,rgba(16,185,129,.75),rgba(13,148,136,.75));animation-delay:.3s;z-index:3}
+html body #gate.nl .lyr.l3{top:138px;background:linear-gradient(135deg,rgba(45,212,191,.6),rgba(14,165,233,.55));animation-delay:.6s;z-index:2}
+html body #gate.nl .lyr.l4{top:188px;background:linear-gradient(135deg,rgba(167,243,208,.75),rgba(110,231,183,.6));color:#065F46;animation-delay:.9s;z-index:1}
+@keyframes aFloat{50%{translate:0 -8px}}
+html body #gate.nl .sbar{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 8px;text-align:center}
+html body #gate.nl .sbar div+div{border-left:1px solid var(--line)}
+html body #gate.nl .sbar b{display:block;font-size:24px;font-weight:800}
+html body #gate.nl .sbar span{font-size:13px;color:var(--sub)}
+html body #gate.nl .lrow{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:center}
+html body #gate.nl .cube-wrap{position:relative;height:300px;display:grid;place-items:center}
+html body #gate.nl .cube{width:170px;height:170px;border-radius:38px;transform:rotate(-12deg);background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(196,181,253,.55) 45%,rgba(167,139,250,.75));border:1.5px solid rgba(255,255,255,.95);box-shadow:0 40px 80px rgba(124,58,237,.35),inset 0 2px 0 #fff,inset -12px -16px 30px rgba(124,58,237,.25);display:grid;place-items:center;animation:aFloat 6s ease-in-out infinite;backdrop-filter:blur(8px)}
+html body #gate.nl .cube b{font:900 72px var(--sans);background:linear-gradient(135deg,#7C3AED,#EC4899);-webkit-background-clip:text;background-clip:text;color:transparent;transform:rotate(12deg)}
+html body #gate.nl .mini{position:absolute;border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(196,181,253,.6));border:1px solid #fff;box-shadow:0 14px 30px rgba(124,58,237,.22);animation:aFloat 5s ease-in-out infinite}
+html body #gate.nl .mini.a{width:54px;height:54px;top:24px;left:22%;transform:rotate(18deg)}
+html body #gate.nl .mini.b{width:38px;height:38px;bottom:34px;left:14%;animation-delay:.8s;transform:rotate(-14deg)}
+html body #gate.nl .mini.c{width:46px;height:46px;top:52px;right:12%;animation-delay:1.4s;transform:rotate(-22deg)}
+html body #gate.nl .mini.d{width:30px;height:30px;bottom:46px;right:20%;animation-delay:.4s}
+html body #gate.nl .drow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:center}
+html body #gate.nl .editor{background:#0F1424;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(15,20,36,.3);border:1px solid #232B45}
+html body #gate.nl .ed-h{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#161C30;border-bottom:1px solid #232B45}
+html body #gate.nl .ed-tab{font:500 12px var(--mono);color:#C9D1E9;background:#0F1424;padding:5px 10px;border-radius:7px}
+html body #gate.nl .ed-b{padding:12px 0;font:13px/1.75 var(--mono);color:#D4D4D4;overflow-x:auto}
+html body #gate.nl .ed-b div{white-space:pre;padding:0 16px}
+html body #gate.nl .ed-b .ln{display:inline-block;width:24px;color:#4B5576;user-select:none}
+html body #gate.nl .k{color:#C586C0}
+html body #gate.nl .f{color:#DCDCAA}
+html body #gate.nl .s{color:#CE9178}
+html body #gate.nl .v{color:#9CDCFE}
+html body #gate.nl .t{color:#4EC9B0}
+html body #gate.nl .c{color:#6A9955}
+html body #gate.nl .term{border-top:1px solid #232B45;padding:10px 16px;font:12.5px/1.7 var(--mono);color:#9FB0C9;background:#0B1020}
+html body #gate.nl .term .ok{color:#34D399}
+html body #gate.nl .term .p{color:#60A5FA}
+html body #gate.nl .tiles4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html body #gate.nl .tl{padding:14px}
+html body #gate.nl .tl i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;margin-bottom:10px}
+html body #gate.nl .tl i svg{width:19px;height:19px}
+html body #gate.nl .tl b{display:block;font-size:14.5px}
+html body #gate.nl .tl span{font-size:12.5px;color:var(--sub)}
+html body #gate.nl .jrow{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;align-items:end}
+html body #gate.nl .mtn{width:100%;height:auto;display:block}
+html body #gate.nl .flagw{animation:aWave 2.4s ease-in-out infinite;transform-origin:left center;transform-box:fill-box}
+@keyframes aWave{50%{transform:skewY(-6deg) scaleX(.92)}}
+html body #gate.nl .route{stroke-dasharray:6 7;animation:aDash 1.2s linear infinite}
+html body #gate.nl .road{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:18px 10px 12px}
+html body #gate.nl .road::before{content:"";position:absolute;left:10%;right:10%;top:44px;height:4px;border-radius:4px;background:linear-gradient(90deg,#10B981,#0EA5E9,#7C3AED,#EC4899,#FB923C);opacity:.35}
+html body #gate.nl .road::after{content:"";position:absolute;left:10%;top:44px;height:4px;border-radius:4px;width:0;background:linear-gradient(90deg,#10B981,#0EA5E9,#7C3AED,#EC4899,#FB923C);animation:aProg 3.5s 0.6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes aProg{to{width:80%}}
+html body #gate.nl .ms{position:relative;z-index:1;text-align:center;cursor:default}
+html body #gate.nl .ms i{width:52px;height:52px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;background:#fff;border:2px solid currentColor;box-shadow:0 10px 24px rgba(26,31,54,.08);transition:.25s}
+html body #gate.nl .ms i svg{width:24px;height:24px}
+html body #gate.nl .ms:hover i{transform:translateY(-4px) scale(1.06);box-shadow:0 16px 30px rgba(26,31,54,.14)}
+html body #gate.nl .ms b{display:block;font-size:13.5px;color:var(--ink)}
+html body #gate.nl .ms span{display:block;font-size:12px;color:var(--sub);line-height:1.4;margin-top:2px}
+html body #gate.nl .bg6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+html body #gate.nl .bt{padding:16px;display:flex;gap:12px;align-items:flex-start;min-height:104px}
+html body #gate.nl .bt i{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+html body #gate.nl .bt i svg{width:24px;height:24px}
+html body #gate.nl .bt b{display:block;font-size:15px;margin-top:2px}
+html body #gate.nl .bt span{font-size:13px;color:var(--sub);line-height:1.45}
+html body #gate.nl .bt.big{grid-row:span 2;flex-direction:column}
+html body #gate.nl .minirag{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:6px;font:600 11px var(--mono)}
+html body #gate.nl .minirag em{font-style:normal;padding:4px 7px;border-radius:7px;background:#F1F5FF;color:#1D4ED8}
+html body #gate.nl .minirag u{text-decoration:none;color:#9AA3B8}
+@media(max-width:900px){html body #gate.nl .mrow,html body #gate.nl .lrow,html body #gate.nl .drow,html body #gate.nl .jrow{grid-template-columns:1fr}}
+@media(max-width:900px){html body #gate.nl .stack{height:260px}}
+@media(max-width:900px){html body #gate.nl .cube-wrap{height:220px}}
+@media(max-width:900px){html body #gate.nl .tiles4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){html body #gate.nl .bg6{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){html body #gate.nl .bt.big{grid-row:auto}}
+@media(max-width:900px){html body #gate.nl .jrow svg{max-width:320px;margin:0 auto}}
+@media(max-width:560px){html body #gate.nl .road{grid-template-columns:repeat(3,1fr);row-gap:16px}}
+@media(max-width:560px){html body #gate.nl .road::before,html body #gate.nl .road::after{display:none}}
+@media(max-width:560px){html body #gate.nl .sbar{grid-template-columns:repeat(2,1fr);row-gap:10px}}
+@media(max-width:560px){html body #gate.nl .sbar div:nth-child(3){border-left:0}}
+@media(max-width:560px){html body #gate.nl .bg6{grid-template-columns:1fr}}
+@media(max-width:900px){html body #gate.nl .drow,html body #gate.nl .jrow{display:contents}}
+@media(max-width:900px){html body #gate.nl .editor{order:4}}
+@media(max-width:900px){html body #gate.nl .mtn{order:4;max-width:300px;margin:0 auto}}
+@media(max-width:900px){html body #gate.nl .nl-right>.stats{order:8}}
+@media(max-width:560px){html body #gate.nl .cand{font-size:11.5px;padding:7px 8px}}
+@media(max-width:560px){html body #gate.nl .cand .row{gap:4px}}
+@media(max-width:560px){html body #gate.nl .nt-top{font-size:13.5px}}
+html body #gate.nl{transition:background-color .8s}
+html body #gate.nl::before{transition:opacity .8s}
+html body #gate.nl .nl-left{position:relative}
+html body #gate.nl .slides{position:relative;min-height:640px}
+html body #gate.nl .slide{position:absolute;inset:0;display:flex;flex-direction:column;gap:18px;opacity:0;transform:translateX(40px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+html body #gate.nl .slide.on{opacity:1;transform:none;pointer-events:auto}
+html body #gate.nl .slide.leave{opacity:0;transform:translateX(-40px)}
+html body #gate.nl .snav{display:flex;align-items:center;gap:12px;margin-top:4px}
+html body #gate.nl .sdots{display:flex;gap:8px}
+html body #gate.nl .sdots button{position:relative;width:34px;height:8px;border-radius:6px;border:0;background:rgba(26,31,54,.12);cursor:pointer;overflow:hidden;padding:0}
+html body #gate.nl .sdots button i{position:absolute;inset:0;width:0;background:var(--btn)}
+html body #gate.nl .sdots button.on i{animation:aFill var(--dur,6s) linear forwards}
+html body #gate.nl .sdots button.done i{width:100%}
+html body #gate.nl.paused .sdots button.on i{animation-play-state:paused}
+@keyframes aFill{to{width:100%}}
+html body #gate.nl .sarr{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:.2s}
+html body #gate.nl .sarr:hover{border-color:#2563EB;color:#2563EB}
+html body #gate.nl .sarr svg{width:16px;height:16px}
+html body #gate.nl .slabel{font-size:12.5px;font-weight:600;color:var(--sub);margin-left:4px}
+html body #gate.nl .sl-hint{font-size:12px;color:#8A90A2;margin-left:auto}
+@media(max-width:900px){html body #gate.nl .nl-left,html body #gate.nl .nl-right{display:contents}}
+@media(max-width:900px){html body #gate.nl .brand{order:1}}
+@media(max-width:900px){html body #gate.nl .nl-right>.g-card{order:2}}
+@media(max-width:900px){html body #gate.nl .slides{order:3}}
+@media(max-width:900px){html body #gate.nl .snav{order:4}}
+@media(max-width:900px){html body #gate.nl .nl-right>.pj{order:5}}
+@media(max-width:900px){html body #gate.nl .slides{min-height:0!important;display:grid;width:100%;min-width:0}}
+@media(max-width:900px){html body #gate.nl .slide{position:relative;grid-area:1/1;inset:auto;width:100%;min-width:0}}
+@media(max-width:900px){html body #gate.nl .sl-hint{display:none}}
+@media(prefers-reduced-motion:reduce){html body #gate.nl .slide{transition:opacity .2s}}
+html body #gate.nl .slides{overflow-x:clip;overflow-y:visible}
+@media(max-width:900px){html body #gate.nl .slides{overflow:hidden;padding:4px}}
+html body #gate.nl .snav{flex-wrap:wrap}
+@media(max-width:560px){html body #gate.nl .slabel{flex-basis:100%;margin:2px 0 0}}
+@media(max-width:560px){html body #gate.nl .sdots button{width:26px}}
+html body #gate.nl .slide>*{flex-shrink:0;min-width:0}
+/* ---- sign-in page shell (replaces the old dark landing) ---- */
+html body #gate.nl{position:fixed;inset:0;z-index:9999;overflow-y:auto;overflow-x:hidden;display:block;padding:0;color:var(--ink);background:var(--bg);font-family:var(--sans);transition:background-color .8s}
+html body #gate.nl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .8s}
+html body #gate.nl .nl-net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+html body #gate.nl .nl-glow{position:fixed;left:var(--x,50%);top:var(--y,40%);width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.10),rgba(14,165,233,.06) 40%,transparent 70%);pointer-events:none;z-index:0;opacity:0;transition:opacity .4s}
+html body #gate.nl .page{position:relative;z-index:1}
+html body #gate.nl .nl-left{min-width:0;display:flex;flex-direction:column;gap:14px;position:relative}
+html body #gate.nl .nl-right{display:flex;flex-direction:column;gap:16px;position:sticky;top:24px}
+/* sign-in card (states come from auth.js) */
+html body #gate.nl .g-card{position:relative;width:100%;text-align:center;padding:26px 24px 20px;background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);transform:none}
+html body #gate.nl .g-card::before{content:"";position:absolute;inset:-1px;border-radius:calc(var(--r) + 1px);padding:1.5px;background:linear-gradient(135deg,rgba(16,185,129,.6),rgba(14,165,233,.5),rgba(124,58,237,.6),rgba(236,72,153,.5));background-size:300% 300%;animation:aBorder 8s ease infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:1}
+@keyframes aBorder{50%{background-position:100% 100%}}
+html body #gate.nl .g-card::after{display:none}
+html body #gate.nl .g-card .g-logo{width:54px;height:54px;margin:0 auto;border-radius:15px;background:linear-gradient(135deg,#0D9488,#7C3AED);display:grid;place-items:center;box-shadow:0 10px 24px rgba(124,58,237,.3)}
+html body #gate.nl .g-card h1{font-size:23px;font-weight:800;letter-spacing:-.3px;margin:14px 0 6px;color:var(--ink)}
+html body #gate.nl .g-card>p{margin:0 auto 16px;color:var(--sub);font-size:13.5px;line-height:1.55;max-width:330px}
+html body #gate.nl .g-inc{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;text-align:left}
+html body #gate.nl .g-inc li{display:flex;align-items:center;gap:11px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13px;color:var(--sub);line-height:1.35}
+html body #gate.nl .g-inc b{color:var(--ink);font-weight:600}
+html body #gate.nl .g-inc i{flex:none;font:700 12px/1 var(--mono);font-style:normal;min-width:38px;height:30px;border-radius:9px;display:grid;place-items:center;background:none}
+html body #gate.nl .g-inc i.a{background:#EDE9FE;color:#5B21B6}html body #gate.nl .g-inc i.b{background:#D1FAE5;color:#047857}html body #gate.nl .g-inc i.c{background:#FFEDD5;color:#C2410C}
+html body #gate.nl .g-btn{width:100%;height:50px;border-radius:14px;border:1.5px solid #DADFEA;background:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font:600 15.5px var(--sans);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(26,31,54,.06);transition:.2s;overflow:hidden;position:relative}
+html body #gate.nl .g-btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(124,58,237,.10),transparent);animation:aSheen 3.2s ease-in-out infinite}
+@keyframes aSheen{60%,100%{left:130%}}
+html body #gate.nl .g-btn:hover{border-color:#2563EB;box-shadow:0 8px 24px rgba(37,99,235,.16);transform:translateY(-1px)}
+html body #gate.nl .g-btn:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:2px}
+html body #gate.nl .g-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+html body #gate.nl .g-trust span{display:inline-flex;align-items:center;gap:5px;color:var(--sub)}
+html body #gate.nl .g-err{margin:12px 0 0;font-size:13px;color:#B42318;background:#FEE4E2;border-radius:10px;padding:8px 10px}
+html body #gate.nl .g-user{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 12px}
+html body #gate.nl .g-user img{width:34px;height:34px;border-radius:50%}html body #gate.nl .g-user b{display:block;font-size:14px;color:var(--ink)}html body #gate.nl .g-user span{font-size:12.5px;color:var(--sub);word-break:break-all}
+html body #gate.nl .g-link{background:none;border:0;color:#2563EB;font:600 13.5px var(--sans);cursor:pointer;padding:6px;text-decoration:underline;text-underline-offset:3px}
+html body #gate.nl .g-ic{width:54px;height:54px;margin:0 auto;border-radius:15px;display:grid;place-items:center}
+html body #gate.nl .g-ic.wait{background:#FEF3C7;color:#B45309}html body #gate.nl .g-ic.no{background:#FEE4E2;color:#B42318}
+html body #gate.nl .g-spin{width:44px;height:44px;margin:4px auto 0;border-radius:50%;border:3px solid #E5E7EB;border-top-color:#7C3AED;animation:aSpin .9s linear infinite}
+@keyframes aSpin{to{transform:rotate(360deg)}}
+@media(max-width:900px){html body #gate.nl .page{display:flex;flex-direction:column}html body #gate.nl .nl-left,html body #gate.nl .nl-right{display:contents}html body #gate.nl .brand{order:1}html body #gate.nl .nl-right>.g-card{order:2}html body #gate.nl .slides{order:3}html body #gate.nl .snav{order:4}html body #gate.nl .nl-right>.pj{order:5}html body #gate.nl .full{order:6}}
+@media(prefers-reduced-motion:reduce){html body #gate.nl .g-card::before,html body #gate.nl .g-btn::after{animation:none}html body #gate.nl .nl-net{display:none}}
+
+html body #gate.nl.nl-out{opacity:0;transform:scale(1.03);filter:blur(6px);transition:opacity .55s,transform .55s,filter .55s}
+/* ---- isolate the sign-in page from the site's own styles (same class names) ---- */
+html body #gate.nl .hero{display:block;margin:0;gap:0}
+html body #gate.nl .hero h1.h{-webkit-text-fill-color:currentColor;color:var(--ink);background:none;font-weight:900;font-size:clamp(40px,4.6vw,64px);line-height:1.03;letter-spacing:-1.8px}
+html body #gate.nl .hero h1.h em{-webkit-text-fill-color:transparent;color:transparent;background:var(--hl);background-size:200% 100%;-webkit-background-clip:text;background-clip:text}
+html body #gate.nl .brand{padding:0;gap:10px}
+html body #gate.nl .logo{background:linear-gradient(135deg,#0D9488,#7C3AED);box-shadow:0 8px 20px rgba(124,58,237,.28)}
+html body #gate.nl .bar{background:#EEF0F5;border-radius:6px}
+html body #gate.nl .bar i{transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+html body #gate.nl .dots{margin-right:0}
+html body #gate.nl .dots i{background:#FF5F57}html body #gate.nl .dots i:nth-child(2){background:#FEBC2E}html body #gate.nl .dots i:nth-child(3){background:#28C840}
+html body #gate.nl .ic{font-size:inherit;font-weight:inherit}
+html body #gate.nl .pjc .ic{width:46px;height:46px;border-radius:13px}
+html body #gate.nl .term .ok{color:#34D399}
+@media(max-width:560px){html body #gate.nl .hero h1.h{letter-spacing:-1.2px}}
+@media(max-width:900px){
+ html body #gate.nl .slides{display:block;position:relative;overflow:hidden;min-height:0!important}
+ html body #gate.nl .slide{position:absolute;top:0;left:0;right:0;width:auto}
+ html body #gate.nl .slide.on{position:relative}
+}
+html body #gate.nl .full{min-width:0;width:100%;max-width:100%}html body #gate.nl .page>*{min-width:0}
+html body #gate.nl .slides{transition:height .6s cubic-bezier(.2,.8,.2,1)}
+html body #gate.nl .slide{bottom:auto}
+html body #gate.nl .bt>div,html body #gate.nl .ms,html body #gate.nl .tl,html body #gate.nl .feat .gl>div{min-width:0}
+html body #gate.nl .bt span,html body #gate.nl .ms span,html body #gate.nl .ms b,html body #gate.nl .tl span{overflow-wrap:anywhere}
+html body #gate.nl .ms span{font-size:11.5px}
+html body #gate.nl .bt,html body #gate.nl .road,html body #gate.nl .nt{overflow:hidden}
+html body #gate.nl .gl{white-space:normal;overflow:visible;text-overflow:clip}
+html body #gate.nl .gl em{color:inherit}
+html body #gate.nl .aw,html body #gate.nl .bt,html body #gate.nl .road,html body #gate.nl .nt{overflow:hidden}
+html body #gate.nl .minirag em{color:#1D4ED8}
