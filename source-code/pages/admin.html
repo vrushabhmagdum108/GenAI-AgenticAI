@@ -63,7 +63,7 @@ h1{font-size:32px;line-height:1.1;margin:6px 0 8px;letter-spacing:-.3px}
   <div id="app"><div class="empty">Loading…</div></div>
 </main>
 <script type="module">
-import { db } from "../js/auth.js?v=43";
+import { db } from "../js/auth.js?v=44";
 import { collection, onSnapshot, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const TOTAL = 164;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

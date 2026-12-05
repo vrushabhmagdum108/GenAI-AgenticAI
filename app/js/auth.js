@@ -368,7 +368,7 @@ onAuthStateChanged(auth, async user => {
   if (unsubProg) { unsubProg(); unsubProg = null; } clearTimeout(pushT);
   settled = true;
   if (user && lastActive() && Date.now() - lastActive() >= IDLE_MS) { idleSignedOut = true; localStorage.removeItem(OKEY); idleUser = null; await signOut(auth); return; }
-  if (!user) { window.saveThemeCloud = null; window.__themeUid = ''; progRef = null; idleUser = null; localStorage.removeItem(OKEY); show("login", idleSignedOut ? { err: "You were signed out after 60 minutes of inactivity. Please sign in again." } : {}); idleSignedOut = false; return; }
+  if (!user) { window.saveThemeCloud = null; window.__themeUid = ''; progRef = null; idleUser = null; localStorage.removeItem(OKEY); show("login", {}); idleSignedOut = false; return; }
   idleUser = user; lastWrite = 0; touch();
   if (localStorage.getItem(OKEY) === user.uid) { open(); }
   const isAdmin = (user.email || "").toLowerCase() === ADMIN && user.emailVerified;
