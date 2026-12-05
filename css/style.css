@@ -399,3 +399,23 @@ body.cap #log,body.cap #state{height:260px}
 /* ---- short explanation under a point ---- */
 .pnote{display:block;margin:6px 0 2px;padding:7px 11px 7px 28px;position:relative;border-radius:8px;background:rgba(155,107,255,.08);border-left:2px solid rgba(155,107,255,.55);color:#cdd3ee;font-size:13px;line-height:1.55}
 .pnote::before{content:"↳";position:absolute;left:10px;top:6px;color:#b9a3ff;font-weight:700}
+/* ---------- run code in the browser ---------- */
+.rn-bar{display:flex;align-items:center;gap:8px}
+.rn-btn{height:30px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--soft);font:600 12.5px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.rn-btn:hover:not(:disabled){color:#fff;border-color:#5b8cff}
+.rn-btn:disabled{opacity:.45;cursor:not-allowed}
+.rn-run{background:linear-gradient(135deg,#22c55e,#10b981);border-color:transparent;color:#04220f}
+.rn-run:hover:not(:disabled){filter:brightness(1.08);color:#04220f}
+.rn-run.stop{background:linear-gradient(135deg,#fb7185,#f43f5e);color:#2a0710}
+.rn-ta{display:block;width:100%;margin:0;padding:18px 20px;border:0;outline:0;resize:none;background:#060b19;color:#e6ecff;font:13px/1.75 var(--mono);tab-size:4;white-space:pre;overflow-x:auto;box-shadow:inset 3px 0 0 #5b8cff}
+.rn-note{margin:0;padding:12px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);background:rgba(251,191,36,.05)}
+.rn-note b{color:#fbbf24}.rn-note code{font-family:var(--mono);color:#fde68a;font-size:12px}
+.rn-out{border-top:1px solid var(--line);background:#050a17}
+.rn-oh{display:flex;align-items:center;gap:8px;padding:9px 16px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rn-oh b{color:#34d399;font-weight:600}.rn-st{margin-left:auto;font-family:var(--mono);font-size:11.5px}
+.rn-dot{width:8px;height:8px;border-radius:50%;background:#34d399}.rn-dot.on{background:#fbbf24;animation:rnBlink 1s infinite}
+@keyframes rnBlink{50%{opacity:.3}}
+.rn-x{height:24px;padding:0 8px}
+.rn-pre{margin:0;padding:14px 18px;font:12.5px/1.7 var(--mono);color:#d3dbf5;white-space:pre-wrap;max-height:420px;overflow:auto}
+.rn-pre.err{color:#fda4af}
+@media(max-width:600px){.rn-bar{gap:5px}.rn-btn{padding:0 9px}}
