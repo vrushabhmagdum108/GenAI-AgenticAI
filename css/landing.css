@@ -444,3 +444,11 @@ html body #gate.nl .nl-side{display:none}
  @keyframes aBeat{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
 }
 @media(prefers-reduced-motion:reduce){html body #gate.nl .nl-side{display:none}}
+/* headline gradient: paint per line, no glitches */
+html body #gate.nl h1.h em{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* typing code */
+html body #gate.nl .ed-b div{min-height:1.75em}
+html body #gate.nl .ed-b .caret{display:inline-block;width:8px;height:1.1em;margin-left:1px;vertical-align:-2px;background:#5EEAD4;box-shadow:0 0 8px #5EEAD4;animation:aBlink 1s steps(1) infinite}
+html body #gate.nl .ed-b div.typing{background:rgba(94,234,212,.06)}
+html body #gate.nl .term-out{display:block;min-height:5.2em}
+html body #gate.nl .term-out{min-height:8.6em}
