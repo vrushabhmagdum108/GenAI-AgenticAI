@@ -1,5 +1,11 @@
 /* guard.js — blocks casual saving: right-click menu, Ctrl/Cmd+S, Ctrl/Cmd+U, Ctrl/Cmd+P. Typing fields keep their normal menu. */
 (function () {
+  /* A saved copy ("Save page as…") opened from disk or another site shows only a notice, not the page. */
+  const h = location.hostname, ok = /(^|\.)vrushabhmagdum108\.github\.io$/.test(h) || h === "localhost" || h === "127.0.0.1";
+  if (!ok) {
+    const kill = () => { document.documentElement.innerHTML = '<head><meta charset="utf-8"><title>GenAI Atlas</title></head><body style="margin:0;min-height:100vh;display:grid;place-items:center;font:16px system-ui,sans-serif;background:#f5f3ff;color:#1e1b4b;text-align:center"><div><h2>This saved copy does not work.</h2><p>Please open GenAI Atlas online:<br><a href="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/">vrushabhmagdum108.github.io/GenAI-AgenticAI</a></p></div></body>'; };
+    kill(); document.addEventListener("DOMContentLoaded", kill); window.addEventListener("load", kill); return;
+  }
   let tm;
   const toast = () => {
     let t = document.getElementById("guardToast");
