@@ -66,6 +66,25 @@
   C.marquee = el => { el.classList.add("mq"); const p = TOP.map((t, i) => `<span class="tp"><i style="background:${COL[i % COL.length]}"></i>${t}</span>`).join(""); el.innerHTML = `<div class="mq-t">${p}${p}</div>`; };
   C.foot = el => { el.classList.add("foot"); el.textContent = "GenAI Atlas · Generative AI & Agentic AI"; };
 
+  /* live multi-agent orbit: fills the right column with a running agent system */
+  C.orbit = el => {
+    el.classList.add("gl", "orb");
+    const A = [["Planner", "#7C3AED", 0], ["RAG", "#0D9488", 72], ["Tools", "#D97706", 144], ["Memory", "#2563EB", 216], ["Critic", "#DB2777", 288]];
+    const R = 62;
+    el.innerHTML = `<div class="orb-h"><span class="orb-live"></span>Live multi-agent system<span class="orb-n"><b>5</b> agents</span></div>
+      <div class="orb-b"><div class="orb-stage"><svg viewBox="-78 -78 156 156" aria-hidden="true">
+        <circle r="${R}" class="orb-ring"/><circle r="38" class="orb-ring r2"/>
+        <g class="orb-rot">${A.map(([n, c, d]) => { const x = Math.cos(d * Math.PI / 180) * R, y = Math.sin(d * Math.PI / 180) * R;
+          return `<line class="orb-beam" x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" style="stroke:${c}"/><circle class="orb-pk" r="2.6" style="fill:${c}"><animateMotion dur="${1.6 + d / 300}s" repeatCount="indefinite" path="M0 0 L${x.toFixed(1)} ${y.toFixed(1)}"/></circle>
+          <g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="orb-up"><circle r="15" class="orb-node" style="stroke:${c}"/><text y="3.5" style="fill:${c}">${n.slice(0, 1)}</text></g></g>`; }).join("")}</g>
+        <circle r="20" class="orb-core"/><text class="orb-ct" y="4">LLM</text></svg></div>
+      <ol class="orb-feed"></ol></div>`;
+    const LINES = [["Planner", "#7C3AED", "split task into 3 steps"], ["RAG", "#0D9488", "retrieved 4 chunks · 0.91"], ["Tools", "#D97706", "tool_call(policy) ✓"], ["Memory", "#2563EB", "saved user context"], ["Critic", "#DB2777", "checked citations ✓"], ["LLM", "#4F46E5", "answer ready · 1.8s"]];
+    const feed = el.querySelector(".orb-feed"); let k = 0;
+    const push = () => { const [a, c, t] = LINES[k++ % LINES.length]; const li = document.createElement("li"); li.innerHTML = `<b style="color:${c}">${a}</b> ${t}`; feed.prepend(li);
+      requestAnimationFrame(() => li.classList.add("in")); while (feed.children.length > 4) feed.lastChild.remove(); };
+    push(); push(); IV(push, 1500);
+  };
   C.term = el => { const L = ['<span class="ok">✓</span> graph compiled · 4 nodes', '<span class="ok">✓</span> rag: 4 chunks · score 0.91', '<span class="ok">✓</span> critic: cited · no hallucination', '<span class="ok">✓</span> done in 1.8s']; let i = 0; const go = () => { el.innerHTML = L.slice(0, i + 1).join("<br>"); i = (i + 1) % L.length; T(go, i ? 900 : 2600); }; go(); };
   function hydrate(root) {
     root.querySelectorAll("[data-c]").forEach(el => { if (el.dataset.done) return; el.dataset.done = 1; const f = C[el.dataset.c]; if (f) { const r = f(el); if (typeof r === "string") el.innerHTML = r; } });
@@ -166,9 +185,9 @@
       if (matchMedia("(max-width:900px)").matches) { box.style.height = ""; page.style.zoom = ""; return; }
       box.style.height = Math.max(...slides.map(s => s.scrollHeight)) + "px";
       page.style.zoom = "";
-      let z = 1; for (let k = 0; k < 3; k++) { const H = root.scrollHeight; if (H <= innerHeight + 1) break; z = Math.max(.78, z * innerHeight / H - .004); page.style.zoom = z.toFixed(3); }
+      let z = 1; for (let k = 0; k < 3; k++) { const H = root.scrollHeight; if (H <= innerHeight + 1) break; z = Math.max(.74, z * innerHeight / H - .004); page.style.zoom = z.toFixed(3); }
     };
-    const ro = window.ResizeObserver ? new ResizeObserver(() => fitH()) : null; if (ro) slides.forEach(sl => ro.observe(sl));
+    const ro = window.ResizeObserver ? new ResizeObserver(() => fitH()) : null; if (ro) { slides.forEach(sl => ro.observe(sl)); ro.observe(root.querySelector(".nl-right")); }
     function go(i) {
       i = (i + slides.length) % slides.length; if (i === cur) return;
       if (cur >= 0) { const o = slides[cur]; o.classList.remove("on"); o.classList.add("leave"); T(() => o.classList.remove("leave"), 750); }
@@ -201,7 +220,7 @@
             <div class="sdots"></div><button type="button" class="sarr sn" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
             <span class="slabel" aria-live="polite"></span><span class="sl-hint">Hover to pause · ← → keys</span></div>
         </div>
-        <div class="nl-right"><div class="g-card" role="dialog" aria-live="polite"></div><div data-c="projects"></div></div>
+        <div class="nl-right"><div class="g-card" role="dialog" aria-live="polite"></div><div data-c="projects"></div><div data-c="orbit"></div></div>
         <div class="full" data-c="marquee"></div><div class="full" data-c="foot"></div>
       </div>`;
       hydrate(gate);
