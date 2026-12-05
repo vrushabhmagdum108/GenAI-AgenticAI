@@ -239,6 +239,7 @@
       <div class="page">
         <div class="nl-left">
           <div class="brand" data-c="brand"></div>
+          <div class="nl-name">Puspdant</div><!-- TEMP: remove later -->
           <div class="slides" aria-roledescription="carousel" aria-label="What you will learn in GenAI Atlas"></div>
           <div class="snav"><button type="button" class="sarr sp" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
             <div class="sdots"></div><button type="button" class="sarr sn" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
