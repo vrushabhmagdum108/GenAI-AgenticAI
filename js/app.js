@@ -41,7 +41,12 @@ function setTrack(k){
   $('#course').innerHTML='Course: <b>'+esc(t.course)+'</b> · '+TOPICS.length+' topics';
   $('#stepLbl').textContent=t.stepLabel;
   buildNav();
+  const sb=$('#sidebar'); if(sb) sb.scrollTop=store.get('ai_sbscroll_'+k,0);
 }
+(function(){ const sb=document.getElementById('sidebar'); if(!sb) return; let t=null;
+  sb.addEventListener('scroll',()=>{ clearTimeout(t); t=setTimeout(()=>store.set('ai_sbscroll_'+track,Math.round(sb.scrollTop)),120); },{passive:true});
+  window.addEventListener('pagehide',()=>store.set('ai_sbscroll_'+track,Math.round(sb.scrollTop)));
+})();
 // course tabs open with a real page load, the same as the Projects and Syllabus tabs
 document.querySelectorAll('#tracks button').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; store.set('ai_last_track',k); location.hash=k+'/t'+store.get('ai_last_'+k,1); location.reload(); });
 
@@ -85,7 +90,7 @@ function updateNav(cur){
   $('#progBar').style.width=(dn/TOPICS.length*100)+'%';
   const a=document.querySelector('.nav-item.active'), sb=$('#sidebar');
   if(a){const md=a.closest('.mod');if(md&&md.classList.contains('collapsed')){md.classList.remove('collapsed');md.querySelector('.mod-h').setAttribute('aria-expanded','true');}}
-  if(a){ const r=a.getBoundingClientRect(), q=sb.getBoundingClientRect(); if(r.top<q.top+60||r.bottom>q.bottom-20) sb.scrollTop+=r.top-q.top-sb.clientHeight/2; }
+  // the sidebar keeps the user's own scroll position (no automatic jumping to the selected topic)
 }
 function closeMenu(){ $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show'); }
 const DESK=()=>matchMedia('(min-width:901px)').matches;
