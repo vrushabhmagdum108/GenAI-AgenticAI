@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Auto Slider · GenAI Atlas design preview</title><link rel="icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="atlas.css?v=2"><link rel="stylesheet" href="extra.css?v=2"><link rel="stylesheet" href="slider.css?v=4"></head>
+<body class="sl">
+<main class="page">
+ <div class="left">
+  <div class="brand" data-c="brand"></div>
+  <div class="slides" id="slides" aria-roledescription="carousel" aria-label="GenAI Atlas highlights"></div>
+  <div class="snav" id="snav">
+   <button class="sarr" id="sPrev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
+   <div class="sdots" id="sDots" role="tablist"></div>
+   <button class="sarr" id="sNext" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+   <span class="slabel" id="sLabel"></span><span class="sl-hint">Hover to pause · ← → keys</span>
+  </div>
+ </div>
+ <aside class="right"><div data-c="signin"></div><div data-c="projects"></div></aside>
+ <div class="full" data-c="marquee"></div><div class="full" data-c="foot"></div>
+</main>
+<script src="atlas.js?v=2"></script>
+<script>
+(async function () {
+  const S = [["warm-cream", "", "Tokens to agents"], ["mint-fresh", "mint", "Learn · Build · Deploy"], ["lavender", "lav", "In practice"],
+             ["developer-workspace", "dev", "Developer workspace"], ["learning-journey", "jr", "Learning journey"], ["bento-grid", "bento", "Feature tiles"]];
+  const DUR = 6500, box = document.getElementById("slides"), dots = document.getElementById("sDots"), label = document.getElementById("sLabel");
+  // take the left column of each design page and use it as a slide
+  const htmls = await Promise.all(S.map(([f]) => fetch(f + ".html").then(r => r.text())));
+  htmls.forEach((h, i) => {
+    const d = new DOMParser().parseFromString(h, "text/html"), left = d.querySelector(".left");
+    left.querySelector(".brand")?.remove();
+    left.querySelectorAll(".rv").forEach(e => e.classList.remove("rv", "d1", "d2", "d3", "d4", "d5"));
+    const s = document.createElement("section"); s.className = "slide"; s.setAttribute("role", "group"); s.setAttribute("aria-label", `Slide ${i + 1} of ${S.length}: ${S[i][2]}`);
+    s.innerHTML = left.innerHTML; box.appendChild(s);
+    const b = document.createElement("button"); b.setAttribute("aria-label", "Show slide " + (i + 1)); b.innerHTML = "<i></i>"; b.onclick = () => go(i, true); dots.appendChild(b);
+  });
+  AtlasHydrate(box);
+  const slides = [...box.children], btns = [...dots.children];
+  let cur = -1, timer = null, paused = false, left = DUR, started = 0;
+  function fitH() { if (matchMedia("(max-width:900px)").matches) { box.style.minHeight = ""; return; } box.style.minHeight = Math.max(...slides.map(s => s.scrollHeight)) + "px"; }
+  function go(i, user) {
+    i = (i + S.length) % S.length; if (i === cur) return;
+    if (cur >= 0) { slides[cur].classList.remove("on"); slides[cur].classList.add("out"); const o = slides[cur]; setTimeout(() => o.classList.remove("out"), 700); }
+    cur = i; slides[i].classList.add("on");
+    document.body.className = "sl " + S[i][1];
+    btns.forEach((b, j) => { b.classList.toggle("on", j === i); b.classList.toggle("done", j < i); b.setAttribute("aria-selected", j === i); const n = b.querySelector("i"); n.style.animation = "none"; n.offsetWidth; n.style.animation = ""; });
+    label.textContent = `${i + 1} / ${S.length} · ${S[i][2]}`;
+    schedule(DUR);
+  }
+  function schedule(ms) { clearTimeout(timer); left = ms; started = Date.now(); document.documentElement.style.setProperty("--dur", DUR + "ms"); if (!paused) timer = setTimeout(() => go(cur + 1), ms); }
+  const L = document.querySelector(".left");
+  L.addEventListener("mouseenter", () => { paused = true; document.body.classList.add("paused"); clearTimeout(timer); left -= Date.now() - started; });
+  L.addEventListener("mouseleave", () => { paused = false; document.body.classList.remove("paused"); started = Date.now(); timer = setTimeout(() => go(cur + 1), Math.max(400, left)); });
+  document.getElementById("sPrev").onclick = () => go(cur - 1, true); document.getElementById("sNext").onclick = () => go(cur + 1, true);
+  addEventListener("keydown", e => { if (e.key === "ArrowRight") go(cur + 1, true); if (e.key === "ArrowLeft") go(cur - 1, true); });
+  let x0 = null; box.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+  box.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), true); x0 = null; });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else schedule(DUR); });
+  go(0); fitH(); addEventListener("resize", fitH); setTimeout(fitH, 800);
+})();
+</script></body></html>

@@ -1,0 +1,30 @@
+/* design 07: auto-sliding showcase */
+body.sl{transition:background-color .8s}
+body.sl::before{transition:opacity .8s}
+.sl .left{position:relative}
+.slides{position:relative;min-height:640px}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;gap:18px;opacity:0;transform:translateX(40px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.slide.out{opacity:0;transform:translateX(-40px)}
+.snav{display:flex;align-items:center;gap:12px;margin-top:4px}
+.sdots{display:flex;gap:8px}
+.sdots button{position:relative;width:34px;height:8px;border-radius:6px;border:0;background:rgba(26,31,54,.12);cursor:pointer;overflow:hidden;padding:0}
+.sdots button i{position:absolute;inset:0;width:0;background:var(--btn)}
+.sdots button.on i{animation:aFill var(--dur,6s) linear forwards}
+.sdots button.done i{width:100%}
+.paused .sdots button.on i{animation-play-state:paused}
+@keyframes aFill{to{width:100%}}
+.sarr{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:.2s}
+.sarr:hover{border-color:#2563EB;color:#2563EB}.sarr svg{width:16px;height:16px}
+.slabel{font-size:12.5px;font-weight:600;color:var(--sub);margin-left:4px}
+.sl-hint{font-size:12px;color:#8A90A2;margin-left:auto}
+@media(max-width:900px){
+ .sl .left,.sl .right{display:contents}
+ .sl .brand{order:1}.sl .right>.si{order:2}.slides{order:3}.snav{order:4}.sl .right>.pj{order:5}
+ .slides{min-height:0!important;display:grid;width:100%;min-width:0}.slide{position:relative;grid-area:1/1;inset:auto;width:100%;min-width:0}
+ .sl-hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){.slide{transition:opacity .2s}}
+.slides{overflow-x:clip;overflow-y:visible}@media(max-width:900px){.slides{overflow:hidden;padding:4px}}
+.snav{flex-wrap:wrap}@media(max-width:560px){.slabel{flex-basis:100%;margin:2px 0 0}.sdots button{width:26px}}
+.slide>*{flex-shrink:0;min-width:0}
