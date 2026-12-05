@@ -571,3 +571,42 @@ body.pagemode .uchip{display:none!important}
 .gs-genai{background:#7c3aed}.gs-agentic{background:#0ea5e9}.gs-python{background:#ea580c}
 .gs-none{padding:10px;color:var(--muted);font-size:13px}
 @media(max-width:600px){.listen-btn span{display:none}.listen-btn{padding:8px 10px}}
+/* bookmark + notes */
+.bm-btn{align-self:center;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--text);font:600 13px var(--sans);cursor:pointer;flex:none;margin-left:8px}
+.bm-btn.on{color:#f59e0b;border-color:#f59e0b}
+.card.mynotes{--ac:#f59e0b;--acc:linear-gradient(90deg,#f59e0b,#f97316);margin:18px 0}
+.mynotes .ch small{margin-left:8px;font-weight:600;font-size:12px;color:var(--muted)}
+.mynotes textarea{width:100%;box-sizing:border-box;min-height:110px;resize:vertical;padding:12px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:14px/1.6 var(--sans);outline:0}
+.mynotes textarea:focus{border-color:var(--blue)}
+.mn-st{font-size:12px;color:var(--muted);margin-top:6px;min-height:16px}
+body.notes #myNotes{display:block}
+/* sidebar buttons */
+.xbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 6px 12px}
+.xbtns button{padding:8px 6px;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 6%,transparent);color:var(--text);font:600 12.5px var(--sans);cursor:pointer}
+.xbtns button:hover{border-color:var(--blue)}
+/* dashboard / glossary panel */
+.xpanel{position:fixed;inset:0;z-index:58;background:color-mix(in srgb,var(--bg) 96%,transparent);overflow:auto;backdrop-filter:blur(4px)}
+.xp-in{max-width:1000px;margin:0 auto;padding:34px 24px 60px;position:relative}
+.xp-x{position:absolute;top:24px;right:24px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--text);font-size:16px;cursor:pointer}
+.xpanel h2{font-size:28px;margin:0 0 18px;color:var(--text)}.xpanel h2 small{font-size:14px;color:var(--muted);font-weight:600;margin-left:8px}
+.xpanel h3{margin:28px 0 10px;font-size:15px;color:var(--text);text-transform:uppercase;letter-spacing:.8px}
+.db-top{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.db-top div,.db-c{border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:16px}
+.db-top b{display:block;font-size:26px;color:var(--text)}.db-top span{font-size:13px;color:var(--muted)}
+.db-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.db-h{display:flex;justify-content:space-between;color:var(--text)}.db-h span{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.db-bar{height:8px;border-radius:6px;background:var(--line);margin:10px 0 12px;overflow:hidden}.db-bar i{display:block;height:100%;background:var(--grad)}
+.db-go{font-size:13px;font-weight:600;color:var(--blue);text-decoration:none}
+.db-list{display:flex;flex-direction:column;gap:6px}
+.db-li,.gl-i{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:14px}
+.db-li:hover,.gl-i:hover{border-color:var(--blue)}
+.db-li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.db-li i,.gl-i i{font-style:normal;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;color:#fff;flex:none;margin-top:2px}
+.db-empty{color:var(--muted);font-size:14px}
+.gl-q{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--text);font:15px var(--sans);outline:0}
+.gl-az{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.gl-az button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--text);font-weight:700;cursor:pointer}
+.gl-l{font-size:20px;font-weight:800;color:var(--blue);margin:18px 0 8px}
+.gl-list{display:flex;flex-direction:column;gap:6px}
+.gl-i b{flex:0 0 200px;color:var(--text)}.gl-i span{flex:1;color:var(--soft);font-size:13.5px;line-height:1.55}
+@media(max-width:700px){.db-top{grid-template-columns:1fr 1fr}.db-grid{grid-template-columns:1fr}.gl-i{flex-wrap:wrap}.gl-i b{flex-basis:100%}.bm-btn span{display:none}}
