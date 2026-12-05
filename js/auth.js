@@ -61,7 +61,9 @@ let opening = false;
 function open() {
   const animate = window.gsap && gate && !gate.hidden && gate.querySelector(".g-card") && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.remove("gated");
-  const done = () => { opening = false; if (gate) { gate.hidden = true; gate.innerHTML = ""; window.gsap && gsap.set(gate, { clearProps: "all" }); } stopBg(); if (heroTl) { heroTl.kill(); heroTl = null; } };
+  const done = () => { opening = false; if (window.NL) NL.stop(); if (gate) { gate.hidden = true; gate.innerHTML = ""; gate.className = ""; window.gsap && gsap.set(gate, { clearProps: "all" }); } stopBg(); if (heroTl) { heroTl.kill(); heroTl = null; } };
+  if (gate && gate.classList.contains("nl") && !gate.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (opening) return; opening = true; gate.classList.add("nl-out"); setTimeout(done, 560); return; }
   if (!animate) { if (!opening) done(); return; }
   if (opening) return; opening = true;
   const page = [...document.body.children].filter(e => e !== gate && !/^(SCRIPT|STYLE|LINK)$/.test(e.tagName));
@@ -79,6 +81,7 @@ const ROW2 = [["LangGraph", "c2"], ["StateGraph", "c2"], ["Tool calling", "c3"],
 /* ---------- landing layout: aurora + agent network canvas + live agent console (GSAP) + sign-in card ---------- */
 function buildShell() {
   if (gate.querySelector(".g-card")) return;
+  if (window.NL) { stopBg(); NL.build(gate); return; }   // new animated sign-in page (js/landing.js)
   const N = [["user", "User", 28, 95, "c1"], ["plan", "Planner", 98, 95, "c2"], ["rag", "RAG", 168, 38, "c3"], ["tool", "Tool", 168, 152, "c3"], ["llm", "LLM", 238, 95, "c2"], ["critic", "Critic", 300, 95, "c1"]];
   const E = [["user", "plan"], ["plan", "rag"], ["plan", "tool"], ["rag", "llm"], ["tool", "llm"], ["llm", "critic"]];
   const P = Object.fromEntries(N.map(n => [n[0], n]));
