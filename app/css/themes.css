@@ -383,3 +383,18 @@ html[data-theme="neon"] .sec-title i.sec-title i,html[data-theme="neon"] div.sec
 /* the sign-in (landing) page always keeps its own look */
 html[data-theme] #gate{--bg:#060a17;--bg2:#0a1022;--panel:#0d1428;--panel2:#121b36;--panel3:#18234a;--line:#1c2747;--line2:#2b3a68;--text:#eef2ff;--soft:#c3cbe8;--muted:#8a95bd;--dim:#5a6590;--blue:#5b8cff;--purple:#9b6bff;--cyan:#22d3ee;--green:#34d399;--amber:#fbbf24;--grad:linear-gradient(135deg,#5b8cff 0%,#9b6bff 100%)}
 html[data-theme] #gate h1,html[data-theme] #gate h2,html[data-theme] #gate h3{color:#eef2ff}
+/* breeze: logo + warmer, richer background */
+html[data-theme="breeze"] :is(.logo,.xs-logo,.brand .logo){background:var(--grad)!important;border:0!important;box-shadow:0 8px 22px rgba(37,99,235,.35)!important}
+html[data-theme="breeze"] :is(.logo,.xs-logo,.brand .logo) svg{color:#fff;stroke:#fff}
+html[data-theme="breeze"]{--bg:#e9f1fc;--bg2:#e2ecfb;--panel2:#f2f7ff;--panel3:#e6effd}
+html[data-theme="breeze"] body{background:linear-gradient(160deg,#e6f0fd 0%,#eef0ff 45%,#fdf1ec 100%) fixed!important}
+html[data-theme="breeze"] body::before{background:
+ radial-gradient(760px 460px at 95% -8%,rgba(124,58,237,.20),transparent 65%),
+ radial-gradient(700px 440px at 35% -12%,rgba(14,165,233,.22),transparent 65%),
+ radial-gradient(760px 520px at 0% 105%,rgba(251,146,60,.20),transparent 65%),
+ radial-gradient(600px 420px at 100% 100%,rgba(236,72,153,.12),transparent 65%),
+ radial-gradient(rgba(3,105,161,.10) 1px,transparent 1px) 0 0/22px 22px!important}
+html[data-theme="breeze"] aside,html[data-theme="breeze"] .xs-side,html[data-theme="breeze"] #side{background:linear-gradient(180deg,#e3eefc,#ece9fd 55%,#fbeee9)!important}
+html[data-theme="breeze"] .topbar{background:rgba(233,241,252,.82)!important}
+html[data-theme="breeze"] .seg button.on:not([data-s]){background:var(--grad)!important;color:#fff!important;border-color:transparent!important}
+html[data-theme="breeze"] .phead{background:linear-gradient(180deg,rgba(227,238,252,.9),rgba(236,233,253,.75))!important}
