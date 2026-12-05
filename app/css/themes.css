@@ -1460,3 +1460,10 @@ html .pyrun .fname{color:#9aa7c7!important}
 html .pyrun .rn-note{color:#cbd5e1!important;background:#0f1629!important}
 html .pyrun .rn-note b{color:#fbbf24!important}
 html .pyrun .rn-note code{color:#fde68a!important;background:rgba(255,255,255,.08)!important}
+
+/* warmth slider in the theme menu */
+.th-warm{margin:8px 4px 2px;padding:10px 8px 4px;border-top:1px solid var(--chip-line,#2b3a68)}
+.th-wh{display:flex;justify-content:space-between;align-items:center;font:600 12.5px inherit;margin-bottom:6px}
+.th-wh output{font:600 12px ui-monospace,Consolas,monospace;opacity:.8}
+.th-warm input[type=range]{width:100%;accent-color:#f59e0b;cursor:pointer;height:6px}
+.th-wl{display:flex;justify-content:space-between;font-size:11px;opacity:.65;margin-top:4px}

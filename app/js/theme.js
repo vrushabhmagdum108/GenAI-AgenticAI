@@ -23,6 +23,28 @@
     document.querySelectorAll(".th-opt").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   }
   apply(get(), true);
+
+  /* Warmth: a soft amber "night light" filter over the whole site (0 = off). Saved in this browser.
+     When a page is shown inside the app (Projects / Syllabus), the app's own overlay already covers it. */
+  const WKEY = "genai_warm";
+  const embedded = (() => { try { return window.top !== window && !!window.parent.atlasNav; } catch (e) { return false; } })();
+  const getW = () => { try { return Math.max(0, Math.min(100, +localStorage.getItem(WKEY) || 0)); } catch (e) { return 0; } };
+  function applyWarm(v) {
+    v = Math.max(0, Math.min(100, +v || 0));
+    if (!embedded) {
+      let o = document.getElementById("warmLayer");
+      if (!o) { o = document.createElement("div"); o.id = "warmLayer"; o.setAttribute("aria-hidden", "true");
+        o.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:2147483646;background:#ff9a3c;mix-blend-mode:multiply;transition:opacity .2s";
+        (document.body || document.documentElement).appendChild(o); }
+      o.style.opacity = (v / 100 * 0.42).toFixed(3);
+      o.style.display = v ? "block" : "none";
+    }
+    document.querySelectorAll(".th-warm input").forEach(i => { if (+i.value !== v) i.value = v; });
+    document.querySelectorAll(".th-warm output").forEach(o => o.textContent = v + "%");
+  }
+  const startWarm = () => applyWarm(getW());
+  if (document.body) startWarm(); else document.addEventListener("DOMContentLoaded", startWarm);
+  window.addEventListener("storage", e => { if (e.key === WKEY) applyWarm(e.newValue); });
   window.setTheme = apply;
   window.addEventListener("storage", e => { if (e.key === KEY) apply(e.newValue || "midnight", true); });
 
@@ -41,6 +63,12 @@
     document.addEventListener("click", e => { if (!wrap.contains(e.target)) close(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
     pop.querySelectorAll(".th-opt").forEach(b => b.classList.toggle("on", b.dataset.t === get()));
+    const w = document.createElement("div"); w.className = "th-warm";
+    w.innerHTML = `<div class="th-wh"><span>Warmth</span><output>${getW()}%</output></div><input type="range" min="0" max="100" step="5" value="${getW()}" aria-label="Screen warmth"><div class="th-wl"><span>Off</span><span>Warm</span></div>`;
+    const r = w.querySelector("input");
+    r.addEventListener("input", () => { try { localStorage.setItem(WKEY, r.value); } catch (e) {} applyWarm(r.value); });
+    w.addEventListener("click", e => e.stopPropagation());
+    pop.appendChild(w);
     return wrap;
   };
 })();
