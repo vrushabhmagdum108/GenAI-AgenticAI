@@ -14,15 +14,64 @@ function tint(h){const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b
 const fmtVal=(c,v)=>c.fmt==='inr'?'₹'+Number(v).toLocaleString('en-IN'):v+(c.unit||'');
 
 /* ---------- Python highlighter ---------- */
+/* VS Code (Dark+) style Python highlighter */
+const HL_CTRL=new Set('if elif else for while return import from as try except finally raise with break continue yield pass await in assert del global nonlocal'.split(' '));
+const HL_KW=new Set('def class lambda and or not is None True False async'.split(' '));
+const HL_TYPE=new Set('int float str bool list dict set tuple bytes object type range Exception ValueError KeyError TypeError IndexError RuntimeError StopIteration'.split(' '));
+const HL_BI=new Set('print len enumerate zip sum min max sorted reversed abs round open isinstance map filter any all iter next getattr setattr hasattr super input format repr hash id vars dir callable chr ord divmod pow'.split(' '));
 function highlight(code){
-  const re=/(#[^\n]*)|((?:f|r)?"""[\s\S]*?"""|(?:f|r)?"(?:[^"\\\n]|\\.)*"|(?:f|r)?'(?:[^'\\\n]|\\.)*')|(@\w+)|\b(def|class|return|if|elif|else|for|in|while|import|from|as|with|try|except|raise|not|and|or|is|None|True|False|lambda|break|continue|yield|pass|async|await)\b|\b(\d[\d_]*(?:\.\d+)?)\b|\b([A-Za-z_]\w*)(?=\()/g;
-  let out='',last=0,m;
+  const re=/(#[^\n]*)|((?:[rRbBfFuU]{1,2})?(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?))|(@[\w.]+)|(\b\d[\d_]*(?:\.\d*)?(?:[eE][+-]?\d+)?j?\b|\.\d+\b)|([A-Za-z_]\w*)|(\*\*|\/\/|->|:=|[+\-*/%=<>!&|^~]=?)|(\n)/g;
+  let out='',last=0,m,prev='',lineMode='';
+  const span=(c,t)=>`<span class="${c}">${esc(t)}</span>`;
   while((m=re.exec(code))){
     out+=esc(code.slice(last,m.index)); last=re.lastIndex;
-    const cls=m[1]?'tc':m[2]?'ts':m[3]?'td':m[4]?'tk':m[5]?'tn':'tf';
-    out+=`<span class="${cls}">${esc(m[0])}</span>`;
+    const t=m[0];
+    if(m[1]) out+=span('tc',t);
+    else if(m[2]) out+=fstr(t);
+    else if(m[3]) out+=span('tf',t);
+    else if(m[4]) out+=span('tn',t);
+    else if(m[5]){
+      const after=code.slice(last).match(/^[ \t]*(\S)/), call=after&&after[1]==='(';
+      const dot=code[m.index-1]==='.';
+      let c;
+      if(!dot&&HL_CTRL.has(t)) c='tk';
+      else if(!dot&&HL_KW.has(t)) c='tb';
+      else if(t==='self'||t==='cls') c='tb';
+      else if(prev==='def') c='tf';
+      else if(prev==='class') c='tt';
+      else if(lineMode&&!dot) c='tt';
+      else if(!dot&&HL_TYPE.has(t)) c='tt';
+      else if(call) c=/^[A-Z]/.test(t)?'tt':'tf';
+      else if(!dot&&HL_BI.has(t)) c='tf';
+      else if(/^[A-Z][A-Z0-9_]+$/.test(t)) c='tq';
+      else if(/^[A-Z]/.test(t)&&!dot) c='tt';
+      else c='tv';
+      if(t==='import'||t==='from') lineMode=t;
+      out+=span(c,t); prev=t; continue;
+    }
+    else if(m[6]) out+=span('to',t);
+    else { lineMode=''; out+='\n'; }
+    prev='';
   }
   return out+esc(code.slice(last));
+}
+function fstr(t){
+  const pm=t.match(/^[A-Za-z]*/)[0];
+  if(!/f/i.test(pm)) return `<span class="ts">${esc(t)}</span>`;
+  let o=`<span class="tb">${esc(pm)}</span>`,s=t.slice(pm.length),i=0,buf='';
+  const flush=()=>{if(buf){o+=`<span class="ts">${esc(buf)}</span>`;buf='';}};
+  while(i<s.length){
+    if((s[i]==='{'&&s[i+1]==='{')||(s[i]==='}'&&s[i+1]==='}')){buf+=s.slice(i,i+2);i+=2;continue;}
+    if(s[i]==='{'){
+      let d=1,j=i+1;while(j<s.length){if(s[j]==='{')d++;else if(s[j]==='}'){d--;if(!d)break;}j++;}
+      flush();let inner=s.slice(i+1,j),spec='';
+      const k=inner.search(/(?<![=!<>:\[]):(?![=\]])/);if(k>=0){spec=inner.slice(k);inner=inner.slice(0,k);}
+      o+='<span class="tb">{</span>'+highlight(inner)+(spec?`<span class="tn">${esc(spec)}</span>`:'')+(j<s.length?'<span class="tb">}</span>':'');
+      i=j+1;continue;
+    }
+    buf+=s[i++];
+  }
+  flush();return o;
 }
 
 const Player={
