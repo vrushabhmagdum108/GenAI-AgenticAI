@@ -477,3 +477,9 @@ body.anim-full-open .uchip{display:none}
 .mod.collapsed .mod-h{margin-bottom:0}
 .mod.collapsed + .mod{margin-top:6px;padding-top:0;border-top:0}
 .mod.collapsed{margin-bottom:6px}
+
+/* back to top (sidebar) */
+.sb-top{position:sticky;bottom:12px;margin:14px auto 0;display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--text);font:600 12.5px inherit;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:5}
+.sb-top.show{opacity:1;pointer-events:auto;transform:none}
+.sb-top:hover{border-color:var(--blue)}
+.sb-top svg{flex:none}
