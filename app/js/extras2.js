@@ -50,21 +50,28 @@
   panel.addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (!a) return; e.preventDefault(); close(); location.hash = a.dataset.go; });
 
   function dashboard() {
-    const o = rd(), done = o.done || {}, bm = o.bm || {}, notes = o.notes || {};
-    const rows = Object.keys(LBL).map(k => { const T = window.TRACKS[k]; if (!T) return ""; const tot = T.topics.length, d = T.topics.filter((_, i) => done[PRE[k] + (i + 1)]).length;
+    const o = rd(), done = o.done || {}, bm = o.bm || {}, notes = o.notes || {}, days = new Set(o.days || []);
+    const COL = { genai: "#7c3aed", agentic: "#0ea5e9", python: "#ea580c" };
+    let tot = 0, dn = 0;
+    const rows = Object.keys(LBL).map(k => { const T = window.TRACKS[k]; if (!T) return ""; const all = T.topics.length, d = T.topics.filter((_, i) => done[PRE[k] + (i + 1)]).length; tot += all; dn += d;
       let last = 1; try { last = JSON.parse(localStorage.getItem("ai_last_" + k)) || 1; } catch (e) {}
-      const lt = T.topics[last - 1];
-      return `<div class="db-c"><div class="db-h"><b>${LBL[k]}</b><span>${d} / ${tot}</span></div><div class="db-bar"><i style="width:${(d / tot * 100).toFixed(1)}%"></i></div>
-        <a href="#" class="db-go" data-go="${k}/t${last}">Continue: ${esc(lt ? (lt.badge ? lt.badge + " " : "") + lt.title : "start")} →</a></div>`; }).join("");
-    const total = Object.keys(LBL).reduce((a, k) => a + (window.TRACKS[k] ? window.TRACKS[k].topics.length : 0), 0), dn = Object.keys(done).length;
+      const lt = T.topics[last - 1], pc = Math.round(d / all * 100);
+      return `<div class="db-c" style="--c:${COL[k]}"><div class="db-h"><div><i class="db-tag">${LBL[k]}</i><span>${d} of ${all} lessons</span></div>
+        <div class="db-ring" style="--p:${pc}"><b>${pc}%</b></div></div><div class="db-bar"><i style="width:${(d / all * 100).toFixed(1)}%"></i></div>
+        <a href="#" class="db-go" data-go="${k}/t${last}"><small>Continue</small><span>${esc(lt ? (lt.badge ? lt.badge + " " : "") + lt.title : "Start")}</span><em>→</em></a></div>`; }).join("");
     const list = (ids, extra) => ids.map(id => { const m = id.match(/^(lg|py|t)(\d+)$/); if (!m) return ""; const k = { t: "genai", lg: "agentic", py: "python" }[m[1]], t = topic(k, +m[2]); if (!t) return "";
-      return `<a href="#" class="db-li" data-go="${k}/t${m[2]}"><i class="gs-${k}">${LBL[k]}</i><span>${esc((t.badge ? t.badge + " " : "") + t.title)}${extra ? `<small>${esc(extra(id).slice(0, 90))}</small>` : ""}</span></a>`; }).join("");
-    const bmIds = Object.keys(bm).sort((a, b) => bm[b] - bm[a]), nIds = Object.keys(notes);
-    open(`<h2>Your dashboard</h2>
-      <div class="db-top"><div><b>${dn}</b><span>of ${total} lessons done</span></div><div><b>${streak(o.days)}🔥</b><span>day streak</span></div><div><b>${(o.days || []).length}</b><span>days learning</span></div><div><b>${bmIds.length}</b><span>bookmarks</span></div></div>
-      <div class="db-grid">${rows}</div>
-      <h3>Bookmarked lessons</h3>${bmIds.length ? `<div class="db-list">${list(bmIds)}</div>` : '<p class="db-empty">Use the ☆ Save button on any lesson to bookmark it.</p>'}
-      <h3>Lessons with your notes</h3>${nIds.length ? `<div class="db-list">${list(nIds, id => notes[id])}</div>` : '<p class="db-empty">Write in "My notes" at the bottom of any lesson.</p>'}`);
+      return `<a href="#" class="db-li" data-go="${k}/t${m[2]}"><i class="gs-${k}">${LBL[k]}</i><span>${esc((t.badge ? t.badge + " " : "") + t.title)}${extra ? `<small>${esc(extra(id).slice(0, 110))}</small>` : ""}</span><em>Open →</em></a>`; }).join("");
+    const bmIds = Object.keys(bm).sort((a, b) => bm[b] - bm[a]), nIds = Object.keys(notes), st = streak(o.days), opc = tot ? Math.round(dn / tot * 100) : 0;
+    const wk = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      wk.push(`<div class="db-day${days.has(key) ? " on" : ""}"><i></i><span>${d.toLocaleDateString("en", { weekday: "short" })}</span></div>`); }
+    const tile = (ic, c, v, l) => `<div class="db-t" style="--c:${c}"><span class="db-ic">${ic}</span><div><b>${v}</b><span>${l}</span></div></div>`;
+    open(`<div class="db-head"><div><h2>Your dashboard</h2><p class="db-sub">${dn ? "Great going — keep the streak alive!" : "Start any lesson and tick it when you finish."}</p></div>
+        <div class="db-ring big" style="--p:${opc};--c:#7c3aed"><b>${opc}%</b><small>overall</small></div></div>
+      <div class="db-top">${tile("✓", "#16a34a", dn, `of ${tot} lessons done`)}${tile("🔥", "#f97316", st, st === 1 ? "day streak" : "days streak")}${tile("📅", "#0ea5e9", days.size, days.size === 1 ? "day learning" : "days learning")}${tile("★", "#eab308", bmIds.length, bmIds.length === 1 ? "bookmark" : "bookmarks")}</div>
+      <div class="db-week"><b>This week</b><div>${wk.join("")}</div></div>
+      <h3>Your courses</h3><div class="db-grid">${rows}</div>
+      <h3>Bookmarked lessons</h3>${bmIds.length ? `<div class="db-list">${list(bmIds)}</div>` : '<div class="db-empty"><span>☆</span>Click <b>Save</b> next to Listen on any lesson to bookmark it here.</div>'}
+      <h3>Lessons with your notes</h3>${nIds.length ? `<div class="db-list">${list(nIds, id => notes[id])}</div>` : '<div class="db-empty"><span>✎</span>Write in <b>My notes</b> at the bottom of any lesson — it will show up here.</div>'}`);
   }
 
   let GL = null;

@@ -610,3 +610,35 @@ body.notes #myNotes{display:block}
 .gl-list{display:flex;flex-direction:column;gap:6px}
 .gl-i b{flex:0 0 200px;color:var(--text)}.gl-i span{flex:1;color:var(--soft);font-size:13.5px;line-height:1.55}
 @media(max-width:700px){.db-top{grid-template-columns:1fr 1fr}.db-grid{grid-template-columns:1fr}.gl-i{flex-wrap:wrap}.gl-i b{flex-basis:100%}.bm-btn span{display:none}}
+
+/* dashboard v2 */
+.db-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px;padding-right:56px}
+.db-head h2{margin:0 0 4px!important}.db-sub{margin:0;color:var(--muted);font-size:14px}
+.db-ring{--p:0;width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;align-content:center;background:conic-gradient(var(--c,var(--blue)) calc(var(--p)*1%),color-mix(in srgb,var(--c,var(--blue)) 16%,transparent) 0);position:relative}
+.db-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--panel)}
+.db-ring b,.db-ring small{position:relative;line-height:1.1}.db-ring b{font-size:14px;color:var(--text)}
+.db-ring.big{width:92px;height:92px}.db-ring.big::before{inset:9px}.db-ring.big b{font-size:22px}.db-ring.big small{font-size:11px;color:var(--muted)}
+.db-t{display:flex;align-items:center;gap:14px;border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:16px;box-shadow:inset 3px 0 0 var(--c)}
+.db-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);flex:none}
+.db-t b{display:block;font-size:24px;color:var(--text);line-height:1.1}.db-t span{font-size:13px;color:var(--muted)}
+.db-week{display:flex;align-items:center;gap:18px;margin-top:12px;border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:12px 16px}
+.db-week>b{font-size:13px;color:var(--text);white-space:nowrap}.db-week>div{display:flex;gap:10px;flex-wrap:wrap}
+.db-day{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+.db-day i{width:22px;height:22px;border-radius:7px;background:var(--line);display:block}.db-day.on i{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.db-c{--c:var(--blue);box-shadow:inset 0 3px 0 var(--c)}
+.db-h{align-items:center}.db-h>div:first-child{display:flex;flex-direction:column;gap:6px}
+.db-h>div:first-child span{font-size:12.5px;color:var(--muted);font-family:var(--sans)}
+.db-tag{font-style:normal;align-self:flex-start;font-size:12px;font-weight:800;color:#fff;background:var(--c);padding:3px 10px;border-radius:7px}
+.db-bar i{background:var(--c)!important}
+.db-go{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);background:color-mix(in srgb,var(--c) 7%,transparent);color:var(--text)!important}
+.db-go small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--c)}.db-go span{flex:1;min-width:0;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.db-go em{font-style:normal;color:var(--c);font-weight:800}
+.db-go:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
+.db-li em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:700;color:var(--blue);flex:none}.db-li span{flex:1;min-width:0}
+.db-empty{display:flex;align-items:center;gap:12px;padding:16px;border:1.5px dashed var(--line2);border-radius:12px;color:var(--muted);font-size:14px}
+.db-empty span{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:color-mix(in srgb,var(--blue) 10%,transparent);color:var(--blue);flex:none}
+.db-empty b{color:var(--text)}
+@media(max-width:700px){.db-head{padding-right:44px}.db-ring.big{width:72px;height:72px}.db-week{flex-direction:column;align-items:flex-start}}
+.db-top .db-t>div{border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
+.db-c,.db-t{min-width:0}
+.xpanel:not([hidden])~.uchip,body:has(.xpanel:not([hidden])) .uchip{display:none!important}
+@media(max-width:700px){.xp-in{padding:24px 14px 50px}.xp-x{top:16px;right:14px}.db-head{align-items:flex-start}.db-head h2{font-size:24px}.db-t{padding:12px;gap:10px}.db-ic{width:34px;height:34px;font-size:16px}.db-t b{font-size:20px}}
