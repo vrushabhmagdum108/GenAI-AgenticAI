@@ -46,8 +46,8 @@ document.querySelectorAll('#tracks button').forEach(b=>b.onclick=()=>{ if(b.data
 /* ---------- sidebar ---------- */
 function buildNav(){
   const nav=$('#nav'); nav.innerHTML='';
-  const CK='ai_collapsed_'+track, col=new Set(store.get(CK,[]));
-  const saveCol=()=>store.set(CK,[...col]);
+  const col=new Set();               // every module starts expanded on each visit
+  const saveCol=()=>{};
   const bar=document.createElement('div'); bar.className='mod-ctl';
   bar.innerHTML='<button type="button" data-a="c">Collapse all</button><button type="button" data-a="e">Expand all</button>';
   bar.onclick=e=>{const a=e.target.closest('button');if(!a)return;nav.querySelectorAll('.mod').forEach((d,i)=>{d.classList.toggle('collapsed',a.dataset.a==='c');d.querySelector('.mod-h').setAttribute('aria-expanded',a.dataset.a!=='c');if(a.dataset.a==='c')col.add(i);else col.delete(i);});saveCol();};
