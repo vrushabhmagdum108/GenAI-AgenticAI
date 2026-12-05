@@ -47,8 +47,7 @@ function setTrack(k){
   sb.addEventListener('scroll',()=>{ clearTimeout(t); t=setTimeout(()=>store.set('ai_sbscroll_'+track,Math.round(sb.scrollTop)),120); },{passive:true});
   window.addEventListener('pagehide',()=>store.set('ai_sbscroll_'+track,Math.round(sb.scrollTop)));
 })();
-// course tabs open with a real page load, the same as the Projects and Syllabus tabs
-document.querySelectorAll('#tracks button').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; store.set('ai_last_track',k); location.hash=k+'/t'+store.get('ai_last_'+k,1); location.reload(); });
+document.querySelectorAll('#tracks button').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(k===track) return; store.set('ai_sbscroll_'+track,Math.round($('#sidebar').scrollTop)); setTrack(k); go(store.get('ai_last_'+k,1)); window.scrollTo({top:0}); });
 
 /* ---------- sidebar ---------- */
 function buildNav(){
