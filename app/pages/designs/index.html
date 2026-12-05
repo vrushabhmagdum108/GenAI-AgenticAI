@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Design gallery · GenAI Atlas</title><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="atlas.css?v=1">
+<title>Design gallery · GenAI Atlas</title><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="atlas.css?v=2">
 <style>
 body{background:#F6F5F2}.wrap{position:relative;z-index:1;width:min(1320px,100%);margin:0 auto;padding:34px 28px 60px}
 .top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}.top h1{font-size:34px;letter-spacing:-.8px;margin:0}
@@ -25,14 +25,15 @@ body{background:#F6F5F2}.wrap{position:relative;z-index:1;width:min(1320px,100%)
  <div class="grid" id="grid"></div>
 </div>
 <div class="toast" id="toast"></div>
-<script src="atlas.js?v=1"></script>
+<script src="atlas.js?v=2"></script>
 <script>
 const D=[["warm-cream","Warm Cream","Clean & premium. Cream background, mesh glows, next-token demo and live agent workflow.",true],
 ["mint-fresh","Mint Fresh","Modern & minimal. Mint and teal, floating feature cards and a layered agent architecture."],
 ["lavender","Soft Glass Lavender","Glassmorphism & depth. Translucent panels, gradient borders and a glowing AI cube."],
 ["developer-workspace","Developer Workspace","Developer focused. Live LangGraph code editor, terminal, tool tiles and agent workflow."],
 ["learning-journey","Learning Journey","Roadmap focus. A summit-to-climb hero and connected milestones from NLP to real projects."],
-["bento-grid","Feature Tiles","Rich & engaging. Bento tiles for RAG, multi-agent, tool calling, LangGraph and more."]];
+["bento-grid","Feature Tiles","Rich & engaging. Bento tiles for RAG, multi-agent, tool calling, LangGraph and more."],
+["auto-slider","Auto Slider (all six)","Sign-in stays fixed while the left side slides automatically through all six designs. Pause on hover, arrows, dots and swipe."]];
 const KEY="genai_landing_design",grid=document.getElementById("grid");
 grid.innerHTML=D.map(([s,n,d,def],i)=>`<article class="gl dc" data-s="${s}"><div class="dh"><span class="num">0${i+1}</span><h2>${n}</h2>${def?'<span class="badge">Default</span>':''}</div><p class="desc">${d}</p>
 <div class="pv"><div class="frame d" data-w="1440" data-h="900"><iframe src="${s}.html" title="${n} desktop preview" loading="lazy" tabindex="-1"></iframe><span>Desktop</span></div>
