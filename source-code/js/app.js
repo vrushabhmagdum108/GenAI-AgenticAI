@@ -46,9 +46,17 @@ document.querySelectorAll('#tracks button').forEach(b=>b.onclick=()=>{ if(b.data
 /* ---------- sidebar ---------- */
 function buildNav(){
   const nav=$('#nav'); nav.innerHTML='';
+  const CK='ai_collapsed_'+track, col=new Set(store.get(CK,[]));
+  const saveCol=()=>store.set(CK,[...col]);
+  const bar=document.createElement('div'); bar.className='mod-ctl';
+  bar.innerHTML='<button type="button" data-a="c">Collapse all</button><button type="button" data-a="e">Expand all</button>';
+  bar.onclick=e=>{const a=e.target.closest('button');if(!a)return;nav.querySelectorAll('.mod').forEach((d,i)=>{d.classList.toggle('collapsed',a.dataset.a==='c');d.querySelector('.mod-h').setAttribute('aria-expanded',a.dataset.a!=='c');if(a.dataset.a==='c')col.add(i);else col.delete(i);});saveCol();};
+  nav.appendChild(bar);
   MODULES.forEach((m,mi)=>{
-    const d=document.createElement('div'); d.className='mod'+(m.advanced?' adv':'');
-    d.innerHTML=`<div class="mod-h"><span>M${mi+1}</span>${esc(m.name)}${m.advanced?'<i class="adv-tag">ADVANCED</i>':''}</div>`;
+    const d=document.createElement('div'); d.className='mod'+(m.advanced?' adv':'')+(col.has(mi)?' collapsed':'');
+    d.innerHTML=`<div class="mod-h" role="button" tabindex="0" aria-expanded="${!col.has(mi)}" title="Show or hide topics"><span>M${mi+1}</span>${esc(m.name)}${m.advanced?'<i class="adv-tag">ADVANCED</i>':''}<svg class="mod-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>`;
+    const hd=d.querySelector('.mod-h'), tog=()=>{const c=d.classList.toggle('collapsed');hd.setAttribute('aria-expanded',!c);if(c)col.add(mi);else col.delete(mi);saveCol();};
+    hd.onclick=tog; hd.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}};
     m.topics.forEach(n=>{
       const t=TOPICS[n-1], b=document.createElement('button');
       b.className='nav-item'; b.dataset.n=n;
@@ -66,6 +74,7 @@ function updateNav(cur){
   $('#progTxt').textContent=`${dn} / ${TOPICS.length}`;
   $('#progBar').style.width=(dn/TOPICS.length*100)+'%';
   const a=document.querySelector('.nav-item.active'), sb=$('#sidebar');
+  if(a){const md=a.closest('.mod');if(md&&md.classList.contains('collapsed')){md.classList.remove('collapsed');md.querySelector('.mod-h').setAttribute('aria-expanded','true');}}
   if(a){ const r=a.getBoundingClientRect(), q=sb.getBoundingClientRect(); if(r.top<q.top+60||r.bottom>q.bottom-20) sb.scrollTop+=r.top-q.top-sb.clientHeight/2; }
 }
 function closeMenu(){ $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show'); }
