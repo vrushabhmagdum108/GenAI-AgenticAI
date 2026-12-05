@@ -1449,3 +1449,14 @@ html[data-theme="lavender"] .psx-g b,html[data-theme="lavender"] .goal b{color:#
 html[data-theme="lavender"] .statusbar{background:var(--panel2)!important}html[data-theme="lavender"] .statusbar span{color:var(--muted)!important}
 html[data-theme="lavender"] .uchip .ua{background:var(--grad)!important}
 html[data-theme="cream"] .psx-h b,html[data-theme="lavender"] .psx-h b{color:#166534!important}
+/* course tabs look like buttons in every theme */
+:is(.tracks button,.tracks a,.xs-tracks a){border:1px solid color-mix(in srgb,currentColor 30%,transparent)!important;background-color:color-mix(in srgb,currentColor 6%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+:is(.tracks button,.tracks a,.xs-tracks a):hover{border-color:color-mix(in srgb,currentColor 55%,transparent)!important;background-color:color-mix(in srgb,currentColor 12%,transparent)}
+:is(.tracks button.on,.xs-tracks a.on){border-color:transparent!important}
+.tracks,.xs-tracks{gap:6px!important}
+/* Python notes: code boxes stay dark, so their text must stay light in every theme */
+html .pyrun pre.code,html .pyrun pre.code code{color:#d4d4d4!important;background:#060b19!important}
+html .pyrun .fname{color:#9aa7c7!important}
+html .pyrun .rn-note{color:#cbd5e1!important;background:#0f1629!important}
+html .pyrun .rn-note b{color:#fbbf24!important}
+html .pyrun .rn-note code{color:#fde68a!important;background:rgba(255,255,255,.08)!important}
