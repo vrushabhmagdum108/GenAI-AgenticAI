@@ -139,9 +139,10 @@
   }
   function animSlide(sl) {
     if (!GS || !sl) return;
-    const h = sl.querySelector("h1.h"); splitWords(h);
+    const h = sl.querySelector("h1.h");
     const tl = GS.timeline({ defaults: { ease: "power3.out" } });
-    if (h) tl.fromTo(h.querySelectorAll(".w"), { yPercent: 70, opacity: 0, rotateX: -55, filter: "blur(6px)" }, { yPercent: 0, opacity: 1, rotateX: 0, filter: "blur(0px)", duration: .8, stagger: .045, clearProps: "filter" }, 0);
+    if (h) tl.fromTo(h, { y: 34, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: .9, clearProps: "filter,transform" }, 0)
+             .fromTo(h.querySelectorAll("em"), { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.4, ease: "power2.out" }, .1);
     const blocks = [...sl.children].filter(c => !h || !c.contains(h));
     tl.fromTo(sl.querySelectorAll(".lead"), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .6 }, .25);
     tl.fromTo(blocks, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .1, clearProps: "transform" }, .3);
@@ -182,10 +183,12 @@
     const page = root.querySelector(".page");
     // desktop: whole page fits the screen (no vertical scrollbar); phones scroll normally
     const fitH = () => { if (!alive || cur < 0) return; box.style.minHeight = "";
-      if (matchMedia("(max-width:900px)").matches) { box.style.height = ""; page.style.zoom = ""; return; }
+      page.style.transform = ""; page.style.marginBottom = "";
+      if (matchMedia("(max-width:900px)").matches) { box.style.height = ""; return; }
       box.style.height = Math.max(...slides.map(s => s.scrollHeight)) + "px";
-      page.style.zoom = "";
-      let z = 1; for (let k = 0; k < 3; k++) { const H = root.scrollHeight; if (H <= innerHeight + 1) break; z = Math.max(.74, z * innerHeight / H - .004); page.style.zoom = z.toFixed(3); }
+      const H = page.offsetHeight + 8; if (H <= innerHeight) return;
+      const z = Math.max(.74, innerHeight / H);
+      page.style.transform = `scale(${z.toFixed(3)})`; page.style.marginBottom = `${-(H * (1 - z)).toFixed(0)}px`;
     };
     const ro = window.ResizeObserver ? new ResizeObserver(() => fitH()) : null; if (ro) { slides.forEach(sl => ro.observe(sl)); ro.observe(root.querySelector(".nl-right")); }
     function go(i) {
