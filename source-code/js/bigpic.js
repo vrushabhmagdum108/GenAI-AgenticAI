@@ -3,7 +3,7 @@
 (function () {
   const G = {
     1: { title: "Why NLP, and how it leads to GenAI", pts: [
-      "<b>NLP (Natural Language Processing)</b> is the part of AI that helps computers read, understand and write human language — emails, chats, documents, reviews.",
+      "<b>NLP (Natural Language Processing)</b> is the part of AI that works with text. It lets a computer read text, understand what it means and write text back — for example emails, chats, documents and reviews.",
       "<b>Why NLP is needed:</b> computers only understand numbers, but most of the information people create is text — emails, chats, complaints, reviews, contracts, loan forms. NLP turns this messy human language into a form a computer can work with.",
       "<b>What it makes possible:</b> a bank gets thousands of messages a day, far too many for people to read one by one. NLP lets a computer sort them automatically (complaint or query), find key details (names, amounts, account numbers), detect the customer's mood, search documents by meaning, translate languages and answer common questions 24×7 through a chatbot.",
       "<b>How it connects to GenAI:</b> ChatGPT, Claude and Gemini are NLP systems at a huge scale. Every step they take starts with the same basics you learn here: clean the text, split it into tokens, turn it into numbers.",
