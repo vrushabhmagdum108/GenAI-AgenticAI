@@ -127,9 +127,6 @@
     L.addEventListener("mouseenter", () => { paused = true; root.classList.add("paused"); clearTimeout(tm); left -= Date.now() - started; });
     L.addEventListener("mouseleave", () => { paused = false; root.classList.remove("paused"); started = Date.now(); tm = T(() => go(cur + 1), Math.max(500, left)); });
     root.querySelector(".sp").onclick = () => go(cur - 1); root.querySelector(".sn").onclick = () => go(cur + 1);
-    root.addEventListener("keydown", e => { if (e.target.closest("button,input,a")) return; if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); });
-    let x0 = null; box.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
-    box.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });
     go(0); fitH(); T(fitH, 900); addEventListener("resize", fitH);
   }
   window.NL = {
