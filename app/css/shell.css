@@ -74,3 +74,11 @@ html:is([data-theme="breeze"],[data-theme="mint"],[data-theme="cream"],[data-the
 .xs-tracks{grid-template-columns:repeat(6,1fr)}
 .xs-tracks a:nth-child(-n+3){grid-column:span 2}
 .xs-tracks a:nth-child(n+4){grid-column:span 3}
+.xs-mod[role=button]{cursor:pointer;user-select:none}
+.xs-mod .xs-chev{margin-left:auto;flex:none;opacity:.7;transition:transform .2s}
+.xs-mod.collapsed .xs-chev{transform:rotate(-90deg)}
+.xs-hide{display:none!important}
+.xs-ctl{display:flex;gap:6px;justify-content:flex-end;margin:2px 4px 10px}
+.xs-ctl button{font:600 11.5px var(--xs-sans);color:var(--xs-muted);background:transparent;border:1px solid var(--xs-line2);border-radius:8px;padding:4px 10px;cursor:pointer}
+.xs-ctl button:hover{color:var(--xs-text)}
+.xs .xs-ctl+.xs-ctl{display:none}

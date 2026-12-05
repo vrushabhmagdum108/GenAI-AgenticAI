@@ -24,3 +24,26 @@ mount();
 if(X.into){new MutationObserver(mount).observe(document.querySelector(X.into)||document.body,{childList:true});}
 window.XS_HTML=html;
 })();
+/* collapsible groups in every shared sidebar (Projects, Project list, Syllabus): click a group heading to fold it,
+   and use "Collapse all / Expand all" at the top. Everything starts expanded. */
+(function(){
+  const groupOf = h => { const out = []; let n = h.nextElementSibling; while (n && !n.classList.contains("xs-mod") && !n.classList.contains("xs-ctl") && !n.querySelector(".xs-mod")) { out.push(n); n = n.nextElementSibling; } return out; };
+  const setG = (h, c) => { h.classList.toggle("collapsed", c); h.setAttribute("aria-expanded", !c); groupOf(h).forEach(e => e.classList.toggle("xs-hide", c)); };
+  function enhance() {
+    document.querySelectorAll(".xs, .lab-nav, .xs-sub").forEach(box => {
+      const heads = [...box.querySelectorAll(":scope > .xs-mod")];
+      heads.forEach(h => { if (h.dataset.cl) return; h.dataset.cl = "1"; h.setAttribute("role", "button"); h.tabIndex = 0; h.setAttribute("aria-expanded", "true");
+        h.insertAdjacentHTML("beforeend", '<svg class="xs-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');
+        h.onclick = () => setG(h, !h.classList.contains("collapsed"));
+        h.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.onclick(); } }; });
+      if (heads.length && !document.querySelector(".xs-ctl")) {
+        const bar = document.createElement("div"); bar.className = "xs-ctl";
+        bar.innerHTML = '<button type="button" data-a="c">Collapse all</button><button type="button" data-a="e">Expand all</button>';
+        bar.onclick = e => { const b = e.target.closest("button"); if (!b) return; document.querySelectorAll(".xs .xs-mod, .lab-nav .xs-mod, .xs-sub .xs-mod").forEach(h => h.dataset.cl && setG(h, b.dataset.a === "c")); };
+        heads[0].before(bar);
+      }
+    });
+  }
+  enhance();
+  new MutationObserver(() => enhance()).observe(document.body, { childList: true, subtree: true });
+})();
