@@ -26,10 +26,22 @@
   .card h2{margin:0;font-size:19px}
   .dom{color:var(--muted);font-size:13px}
   .one{margin:12px 0 8px;font-weight:600}
-  ol{margin:0;padding-left:22px}
-  ol li{margin:4px 0}
-  ol li b{color:var(--blue)}
   .flow{margin-top:12px;background:#0a1022;border:1px dashed #2b3a68;border-radius:10px;padding:9px 12px;font-size:13.5px}
+  .sec{margin-top:16px}
+  .lbl{font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .ps{background:rgba(251,113,133,.06);border:1px solid rgba(251,113,133,.22);border-radius:12px;padding:14px 16px}
+  .ps .lbl{color:#fb7185}.ps h3{margin:0 0 8px;font-size:16.5px;color:#fff}
+  .sec ul{margin:0;padding-left:20px}.sec li{margin:4px 0}
+  .goal{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(251,113,133,.25)}.goal b{color:var(--green)}
+  .ags{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ag{background:#0a1022;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .agh{font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px;color:#fff}
+  .agn{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(125,162,255,.14);color:var(--blue);white-space:nowrap}
+  .agn.h{background:rgba(52,211,153,.14);color:var(--green);margin-right:8px}
+  .ag ul{padding-left:18px;font-size:14px}
+  .hu{margin-top:10px;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.22);border-radius:10px;padding:10px 13px}
+  .fl li::marker{color:var(--amber)}
+  @media(max-width:700px){.ags{grid-template-columns:1fr}}
   .foot{color:var(--muted);font-size:13px;margin-top:26px}
   @media print{body{background:#fff}.card,table{border-color:#ccc}}
 </style>
@@ -57,122 +69,66 @@ Each one also shows 2 failures: an <b>API error with automatic retry</b>, and th
 
 <!-- 01 -->
 <div class="card"><div class="head"><div class="num">01</div><div><h2>AML Investigation &amp; SAR Copilot</h2><div class="dom">Banking · Financial crime compliance</div></div><span class="tag built">Built</span></div>
-<div class="one">Helps a bank investigate a suspicious-transaction alert and prepares the report for a human to approve.</div>
-<ol>
-<li><b>Problem:</b> Banks get thousands of alerts. Investigators spend hours collecting data and writing reports.</li>
-<li><b>Agent 1 – Data Collector:</b> reads the alert and gets the customer's KYC, transactions and sanctions check (tool calls).</li>
-<li><b>Agent 2 – Risk Analyst:</b> Python rules find patterns (e.g. 11 cash deposits just below ₹10 lakh) and give a risk score; RAG brings the bank's AML policy.</li>
-<li><b>Agent 3 – SAR Writer:</b> writes the Suspicious Activity Report; every sentence points to evidence.</li>
-<li><b>Agent 4 – Reviewer:</b> checks for missing or made-up points and sends it back if needed.</li>
-<li><b>Human:</b> the investigator approves. AI never decides guilt and never files the report.</li>
-<li><b>Failures shown:</b> KYC API down → retry; reviewer finds an unsupported claim → rewrite.</li>
-<li><b>Why impressive:</b> real compliance problem, and the score comes from code, not the LLM.</li>
-</ol>
-<div class="flow">Alert → Collect data → Analyse risk (rules + RAG) → Write SAR → Review → Human approves</div></div>
+<div class="sec ps"><div class="lbl">Problem statement</div><h3>Checking suspicious money movements takes too long</h3><ul><li>Criminals try to hide dirty money inside normal bank accounts. This is called <b>money laundering</b>.</li><li>The bank's system raises an <b>alert</b> when money moves in a strange way, for example many cash deposits just below the reporting limit.</li><li>A human investigator must check every alert and write a report called a <b>SAR</b> (Suspicious Activity Report). Banks get thousands of alerts, and each one takes hours.</li></ul><div class="goal"><b>Goal:</b> Do the slow work automatically, so the investigator only reads, checks and approves.</div></div>
+<div class="sec"><div class="lbl">How the agents solve it</div><div class="ags"><div class="ag"><div class="agh"><span class="agn">Agent 1</span>Data Collector</div><ul><li>Reads the alert.</li><li>Fetches the customer's details (KYC), last 90 days of transactions and the sanctions-list check.</li><li>Puts everything in one place.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 2</span>Risk Analyst</div><ul><li>Python rules look for known patterns, e.g. 11 cash deposits just below ₹10 lakh.</li><li>Gives a risk score from 0 to 100 (calculated by code, not guessed by AI).</li><li>RAG finds the matching lines of the bank's AML policy.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 3</span>SAR Writer</div><ul><li>Writes the SAR in clear language.</li><li>Every sentence points to its proof (transaction ID or policy line).</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 4</span>Reviewer</div><ul><li>Checks nothing is missing and nothing is made up.</li><li>If a sentence has no proof, sends the report back to the Writer.</li></ul></div></div>
+<div class="hu"><span class="agn h">Human</span>The investigator reads the report and approves it. The AI never decides that someone is guilty and never files the report itself.</div></div>
+<div class="sec"><div class="lbl">What can go wrong (and how it is handled)</div><ul class="fl"><li>KYC system is down → the agent waits and retries automatically.</li><li>Reviewer finds a claim without proof → the Writer rewrites it.</li></ul></div>
+<div class="flow">Alert → Collect data → Score risk (rules + RAG) → Write SAR → Review → Human approves</div></div>
 
 <!-- 02 -->
 <div class="card"><div class="head"><div class="num">02</div><div><h2>Cyber Threat Intelligence &amp; Vulnerability Prioritization</h2><div class="dom">Cybersecurity · Vulnerability management</div></div><span class="tag built">Built</span></div>
-<div class="one">Tells the security team which vulnerabilities to fix first, and plans the fixes.</div>
-<ol>
-<li><b>Problem:</b> Scanners find thousands of bugs. Teams cannot fix all of them, and sorting only by severity (CVSS) gives the wrong order.</li>
-<li><b>Agent 1 – Threat Collector:</b> gets scan findings, severity (CVSS), "already used by hackers?" (KEV), exploit chance (EPSS) and system details.</li>
-<li><b>Agent 2 – Risk Prioritizer:</b> 5 simple Python rules give each bug a score 0–100 and a priority P1–P4; RAG brings the patch-deadline policy.</li>
-<li><b>Agent 3 – Remediation Planner:</b> writes the fix plan: version, time window, rollback and owner.</li>
-<li><b>Agent 4 – Plan Reviewer:</b> checks versions, rollback and deadlines.</li>
-<li><b>Human:</b> the security lead approves, and patch tickets are created.</li>
-<li><b>Failures shown:</b> threat-intel feed timeout → retry; wrong version + missing rollback → rewrite.</li>
-<li><b>Key insight:</b> a bug with severity 9.8 can be low priority, while a 7.5 can be urgent if hackers are using it.</li>
-</ol>
-<div class="flow">Scan → Collect threat intel → Score + policy → Plan fixes → Review → Security lead approves → Tickets</div></div>
+<div class="sec ps"><div class="lbl">Problem statement</div><h3>Too many security holes, and no clear order to fix them</h3><ul><li>Every software has <b>vulnerabilities</b> (security holes) that hackers can use.</li><li>Scanning tools find thousands of them in a company. The team cannot fix all of them at once.</li><li>Sorting only by the "severity score" (CVSS) gives the wrong order, because some lower-score holes are already being used by hackers right now.</li></ul><div class="goal"><b>Goal:</b> Decide which holes to fix first, and write a safe fix plan for each.</div></div>
+<div class="sec"><div class="lbl">How the agents solve it</div><div class="ags"><div class="ag"><div class="agh"><span class="agn">Agent 1</span>Threat Collector</div><ul><li>Gets the scan results.</li><li>For each hole, checks: severity (CVSS), "are hackers already using it?" (KEV list), chance of attack (EPSS).</li><li>Finds which system it is on and how important that system is.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 2</span>Risk Prioritizer</div><ul><li>5 simple Python rules give each hole a score from 0 to 100.</li><li>Turns the score into a priority P1 to P4 with a deadline (P1 = fix in 48 hours).</li><li>RAG brings the company's patching policy.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 3</span>Fix Planner</div><ul><li>Writes the fix plan: which version to install, when, who does it.</li><li>Adds a rollback step (how to undo if the fix breaks something).</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 4</span>Plan Reviewer</div><ul><li>Checks the version, rollback and deadline are correct.</li><li>Sends the plan back if anything is wrong.</li></ul></div></div>
+<div class="hu"><span class="agn h">Human</span>The security lead approves. Only then are patch tickets created.</div></div>
+<div class="sec"><div class="lbl">What can go wrong (and how it is handled)</div><ul class="fl"><li>Threat feed is slow (timeout) → automatic retry.</li><li>Wrong version and missing rollback → the plan is rewritten.</li></ul></div>
+<div class="flow">Scan → Collect threat info → Score + policy → Plan fixes → Review → Security lead approves → Tickets</div></div>
 
 <!-- 03 -->
 <div class="card"><div class="head"><div class="num">03</div><div><h2>M&amp;A Due Diligence Assistant</h2><div class="dom">Finance · Legal · Mergers &amp; Acquisitions</div></div><span class="tag built">Built</span></div>
-<div class="one">Checks a company's financials and contracts before another company buys it, and writes a memo with sources.</div>
-<ol>
-<li><b>Problem:</b> Before buying a company, people read hundreds of documents. It takes weeks, and risks get missed.</li>
-<li><b>Agent 1 – Data Room Collector:</b> gets 3 years of financials and the key contracts from the online data room.</li>
-<li><b>Agent 2 – Risk Analyst:</b> Python checks ratios (debt 4.2× EBITDA, top customer 34%); RAG finds risky clauses (e.g. customer can cancel after the takeover).</li>
-<li><b>Agent 3 – Memo Writer:</b> writes the due-diligence memo; every point cites the document and page.</li>
-<li><b>Agent 4 – Memo Reviewer:</b> checks every number against the financials and every citation.</li>
-<li><b>Human:</b> the deal lead approves the memo. People decide whether to buy.</li>
-<li><b>Failures shown:</b> data room rate limit → retry; wrong margin number in the memo → rewrite.</li>
-<li><b>Why impressive:</b> high-value finance use case, and numbers are calculated by code so they are always correct.</li>
-</ol>
+<div class="sec ps"><div class="lbl">Problem statement</div><h3>Checking a company before buying it takes weeks</h3><ul><li>When one company buys another, it first checks the company carefully. This is called <b>due diligence</b>.</li><li>People read hundreds of documents: financial results, customer contracts, loans.</li><li>It takes weeks, and hidden risks (big debt, contracts that can be cancelled) can be missed.</li></ul><div class="goal"><b>Goal:</b> Read the documents quickly, find the risks and write a memo with sources.</div></div>
+<div class="sec"><div class="lbl">How the agents solve it</div><div class="ags"><div class="ag"><div class="agh"><span class="agn">Agent 1</span>Data Room Collector</div><ul><li>Opens the online "data room" (shared folder of the company's documents).</li><li>Gets 3 years of financial results and the key contracts.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 2</span>Risk Analyst</div><ul><li>Python calculates ratios, e.g. debt is 4.2 times yearly profit, top customer gives 34% of sales.</li><li>RAG finds risky lines in contracts, e.g. "customer can cancel if the company is sold".</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 3</span>Memo Writer</div><ul><li>Writes the due-diligence memo.</li><li>Every point shows the document name and page number.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 4</span>Memo Reviewer</div><ul><li>Checks every number against the financial data.</li><li>Checks every source is real; sends back mistakes.</li></ul></div></div>
+<div class="hu"><span class="agn h">Human</span>The deal lead approves the memo. People, not AI, decide whether to buy.</div></div>
+<div class="sec"><div class="lbl">What can go wrong (and how it is handled)</div><ul class="fl"><li>Data room limits too many requests → automatic retry.</li><li>Wrong profit-margin number in the memo → rewritten.</li></ul></div>
 <div class="flow">Start review → Collect documents → Ratios + risky clauses → Write memo → Review → Deal lead approves</div></div>
 
 <!-- 04 -->
 <div class="card"><div class="head"><div class="num">04</div><div><h2>IT Helpdesk Resolution Agent</h2><div class="dom">IT Operations · Service desk</div></div><span class="tag built">Built</span></div>
-<div class="one">Finds the real cause of an IT ticket, plans a safe fix, and closes the ticket after approval.</div>
-<ol>
-<li><b>Problem:</b> Helpdesks get many repeated tickets (VPN, lockouts, access). Users wait in long queues.</li>
-<li><b>Agent 1 – Ticket Triage:</b> reads the ticket and gets the user account, laptop details and sign-in logs; sets the priority.</li>
-<li><b>Agent 2 – Diagnosis:</b> Python checks the logs (10 failed logins from the phone's mail app); RAG finds the matching knowledge-base fix.</li>
-<li><b>Agent 3 – Fix Planner:</b> writes step-by-step fix actions, using only allowed actions.</li>
-<li><b>Agent 4 – Safety Reviewer:</b> blocks unsafe actions (e.g. password reset, unapproved software version).</li>
-<li><b>Human:</b> the IT support lead approves; then the fix runs and the ticket closes.</li>
-<li><b>Failures shown:</b> directory API timeout → retry; unsafe action blocked → rewrite.</li>
-<li><b>Why impressive:</b> AI takes real actions, but safely, with an allow-list and human approval.</li>
-</ol>
+<div class="sec ps"><div class="lbl">Problem statement</div><h3>Employees wait too long for simple IT fixes</h3><ul><li>Employees raise <b>tickets</b> when something breaks, e.g. "VPN not working" or "my account is locked".</li><li>Many tickets are the same problems again and again, but each waits in a queue for a person.</li><li>Wrong fixes can also be risky, e.g. resetting a password without checking.</li></ul><div class="goal"><b>Goal:</b> Find the real cause, plan a safe fix and close the ticket after approval.</div></div>
+<div class="sec"><div class="lbl">How the agents solve it</div><div class="ags"><div class="ag"><div class="agh"><span class="agn">Agent 1</span>Ticket Triage</div><ul><li>Reads the ticket.</li><li>Gets the user's account, laptop details and sign-in logs.</li><li>Sets the priority (how urgent).</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 2</span>Diagnosis</div><ul><li>Python reads the logs, e.g. 10 failed logins from the old mail app on the phone.</li><li>RAG finds the matching fix in the IT knowledge base.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 3</span>Fix Planner</div><ul><li>Writes step-by-step fix actions.</li><li>Uses only actions from an approved list (allow-list).</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 4</span>Safety Reviewer</div><ul><li>Blocks risky actions, e.g. password reset or unapproved software version.</li><li>Sends the plan back if it is not safe.</li></ul></div></div>
+<div class="hu"><span class="agn h">Human</span>The IT support lead approves. Then the fix runs and the ticket is closed.</div></div>
+<div class="sec"><div class="lbl">What can go wrong (and how it is handled)</div><ul class="fl"><li>User directory system timeout → automatic retry.</li><li>Unsafe action found → plan rewritten.</li></ul></div>
 <div class="flow">Ticket → Triage → Diagnose (logs + KB) → Plan fix → Safety check → IT lead approves → Fix + close</div></div>
 
 <!-- 05 -->
 <div class="card"><div class="head"><div class="num">05</div><div><h2>Airline Flight Disruption Recovery (IROPS Copilot)</h2><div class="dom">Aviation · Airline operations</div></div><span class="tag next">To build</span></div>
-<div class="one">When a flight is cancelled, it builds a full recovery plan for passengers, crew, hotels and compensation.</div>
-<ol>
-<li><b>Problem:</b> One cancelled flight affects hundreds of passengers, a full crew and the next flights. Staff must fix it fast, by hand.</li>
-<li><b>Agent 1 – Disruption Analyst:</b> finds every affected passenger, connection and crew member (tool calls to booking and crew systems).</li>
-<li><b>Agent 2 – Passenger Rebooking:</b> rebooks passengers by priority (tight connections, families, frequent flyers) and books hotels.</li>
-<li><b>Agent 3 – Crew &amp; Compliance:</b> finds a legal replacement crew (duty-hour limits) and calculates compensation by aviation rules (RAG).</li>
-<li><b>Agent 4 – Plan Reviewer:</b> checks nobody is missed, crew is legal and compensation is correct.</li>
-<li><b>Human:</b> the operations controller approves; messages go to passengers.</li>
-<li><b>Failures to show:</b> booking system timeout → retry; illegal crew duty hours found → re-plan.</li>
-<li><b>Why impressive:</b> very unusual, and a real reason for multiple agents: 4 problems solved together under time pressure.</li>
-</ol>
+<div class="sec ps"><div class="lbl">Problem statement</div><h3>One cancelled flight creates chaos for hundreds of people</h3><ul><li>When a flight is cancelled (weather, technical fault), every passenger, the crew and the next flights are affected.</li><li>Staff must rebook passengers, find a new legal crew, book hotels and pay compensation, all by hand and fast.</li><li>This is called <b>IROPS</b> (irregular operations).</li></ul><div class="goal"><b>Goal:</b> Build a full recovery plan in minutes instead of hours.</div></div>
+<div class="sec"><div class="lbl">How the agents solve it</div><div class="ags"><div class="ag"><div class="agh"><span class="agn">Agent 1</span>Disruption Analyst</div><ul><li>Finds every affected passenger, connecting flight and crew member.</li><li>Uses tool calls to the booking and crew systems.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 2</span>Passenger Rebooking</div><ul><li>Rebooks passengers by priority: tight connections, families, frequent flyers first.</li><li>Books hotels when needed.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 3</span>Crew &amp; Compliance</div><ul><li>Finds a replacement crew that is legal (within duty-hour limits).</li><li>Calculates compensation using aviation rules (RAG).</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 4</span>Plan Reviewer</div><ul><li>Checks no passenger is missed.</li><li>Checks crew hours are legal and compensation is correct.</li></ul></div></div>
+<div class="hu"><span class="agn h">Human</span>The operations controller approves. Then messages go to passengers.</div></div>
+<div class="sec"><div class="lbl">What can go wrong (and how it is handled)</div><ul class="fl"><li>Booking system timeout → automatic retry.</li><li>Crew duty hours are illegal → crew is re-planned.</li></ul></div>
 <div class="flow">Cancellation → Find impact → Rebook passengers → Crew + compensation (RAG) → Review → Ops controller approves</div></div>
 
 <!-- 06 -->
 <div class="card"><div class="head"><div class="num">06</div><div><h2>Credit Card Dispute &amp; Chargeback Resolution</h2><div class="dom">Retail Banking · Cards</div></div><span class="tag next">To build</span></div>
-<div class="one">Decides customer card disputes ("not delivered", "charged twice") with evidence and the right rules.</div>
-<ol>
-<li><b>Problem:</b> Banks receive many card disputes with strict deadlines. Officers check each one by hand.</li>
-<li><b>Agent 1 – Dispute Intake:</b> reads the complaint and gets the transaction, merchant and delivery details (tool calls).</li>
-<li><b>Agent 2 – Policy &amp; Fraud Analyst:</b> Python checks (duplicate charge? delivered? fraud signs?); RAG brings the card-network and bank dispute rules.</li>
-<li><b>Agent 3 – Decision Writer:</b> drafts the refund or reject decision and the customer letter, with evidence.</li>
-<li><b>Agent 4 – Reviewer:</b> checks the decision follows the rules and deadlines.</li>
-<li><b>Human:</b> the dispute officer approves before any refund.</li>
-<li><b>Failures to show:</b> merchant API timeout → retry; decision missing evidence → rewrite.</li>
-<li><b>Why good:</b> everyone has disputed a charge, so it is very easy to explain.</li>
-</ol>
+<div class="sec ps"><div class="lbl">Problem statement</div><h3>Card complaints are many, slow and have strict deadlines</h3><ul><li>Customers complain about card charges: "item not delivered", "charged twice", "I did not do this".</li><li>The bank must check each complaint and decide: refund or reject. Getting money back from the shop is called a <b>chargeback</b>.</li><li>Card networks (Visa, Mastercard) have strict rules and deadlines. Officers check each case by hand.</li></ul><div class="goal"><b>Goal:</b> Collect the evidence, apply the right rules and draft the decision.</div></div>
+<div class="sec"><div class="lbl">How the agents solve it</div><div class="ags"><div class="ag"><div class="agh"><span class="agn">Agent 1</span>Dispute Intake</div><ul><li>Reads the complaint.</li><li>Gets the transaction, the shop details and the delivery status.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 2</span>Policy &amp; Fraud Analyst</div><ul><li>Python checks: charged twice? delivered? signs of fraud?</li><li>RAG brings the card-network and bank dispute rules.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 3</span>Decision Writer</div><ul><li>Drafts refund or reject with the reasons.</li><li>Writes a simple letter to the customer.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 4</span>Reviewer</div><ul><li>Checks the decision follows the rules and the deadline.</li><li>Sends it back if evidence is missing.</li></ul></div></div>
+<div class="hu"><span class="agn h">Human</span>The dispute officer approves before any refund is paid.</div></div>
+<div class="sec"><div class="lbl">What can go wrong (and how it is handled)</div><ul class="fl"><li>Shop system timeout → automatic retry.</li><li>Decision without evidence → rewritten.</li></ul></div>
 <div class="flow">Dispute → Collect evidence → Rules + fraud checks (RAG) → Draft decision → Review → Officer approves</div></div>
 
 <!-- 07 -->
 <div class="card"><div class="head"><div class="num">07</div><div><h2>Procurement Purchase Request Agent</h2><div class="dom">Corporate Operations · Procurement</div></div><span class="tag next">To build</span></div>
-<div class="one">Turns an employee's purchase request into a correct, policy-compliant purchase order.</div>
-<ol>
-<li><b>Problem:</b> Employees raise purchase requests with missing details; buyers spend days checking budget, vendors and rules.</li>
-<li><b>Agent 1 – Request Intake:</b> reads the request and gets budget, item catalogue and approved-vendor list (tool calls).</li>
-<li><b>Agent 2 – Policy &amp; Budget Checker:</b> Python checks budget and price limits; RAG brings the purchasing policy (e.g. 3 quotes above a limit).</li>
-<li><b>Agent 3 – PO Drafter:</b> chooses the best approved vendor and drafts the purchase order.</li>
-<li><b>Agent 4 – Reviewer:</b> checks budget, vendor and policy rules.</li>
-<li><b>Human:</b> the manager approves; the order goes to the ERP system.</li>
-<li><b>Failures to show:</b> ERP API timeout → retry; non-approved vendor chosen → rewrite.</li>
-<li><b>Why good:</b> every company has this problem; simple and similar to real "procurement front door" agents.</li>
-</ol>
-<div class="flow">Request → Collect budget/vendors → Policy + budget check (RAG) → Draft PO → Review → Manager approves</div></div>
+<div class="sec ps"><div class="lbl">Problem statement</div><h3>Buying things inside a company is slow and error-prone</h3><ul><li>When an employee needs something (laptops, software), they raise a <b>purchase request</b>.</li><li>Requests often have missing details. Buyers spend days checking budget, approved suppliers and company rules.</li><li>The final approved order is called a <b>purchase order (PO)</b>.</li></ul><div class="goal"><b>Goal:</b> Turn a request into a correct purchase order that follows the rules.</div></div>
+<div class="sec"><div class="lbl">How the agents solve it</div><div class="ags"><div class="ag"><div class="agh"><span class="agn">Agent 1</span>Request Intake</div><ul><li>Reads the request.</li><li>Gets the team budget, item catalogue and approved-supplier list.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 2</span>Policy &amp; Budget Checker</div><ul><li>Python checks budget left and price limits.</li><li>RAG brings the buying policy, e.g. "3 quotes needed above ₹5 lakh".</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 3</span>PO Drafter</div><ul><li>Chooses the best approved supplier.</li><li>Drafts the purchase order.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 4</span>Reviewer</div><ul><li>Checks budget, supplier and policy rules.</li><li>Sends it back if a non-approved supplier is used.</li></ul></div></div>
+<div class="hu"><span class="agn h">Human</span>The manager approves. Then the order goes to the company's ERP system.</div></div>
+<div class="sec"><div class="lbl">What can go wrong (and how it is handled)</div><ul class="fl"><li>ERP system timeout → automatic retry.</li><li>Non-approved supplier chosen → rewritten.</li></ul></div>
+<div class="flow">Request → Collect budget/suppliers → Policy + budget check (RAG) → Draft PO → Review → Manager approves</div></div>
 
 <!-- 08 -->
 <div class="card"><div class="head"><div class="num">08</div><div><h2>Trade Finance Document Checking (Letter of Credit)</h2><div class="dom">Corporate Banking · Trade finance</div></div><span class="tag next">To build</span></div>
-<div class="one">Checks an exporter's documents against the Letter of Credit before the bank pays.</div>
-<ol>
-<li><b>Problem:</b> Banks check invoices, shipping and insurance documents by hand; one mismatch can mean wrong payment.</li>
-<li><b>Agent 1 – Document Reader:</b> extracts key fields (amounts, dates, ports, names) from each document.</li>
-<li><b>Agent 2 – Discrepancy Checker:</b> Python compares fields across documents; RAG brings the LC terms and international trade rules (UCP 600).</li>
-<li><b>Agent 3 – Decision Drafter:</b> drafts accept / reject with the list of discrepancies.</li>
-<li><b>Agent 4 – Reviewer:</b> checks every discrepancy is real and correctly cited.</li>
-<li><b>Human:</b> the trade finance officer approves before payment.</li>
-<li><b>Failures to show:</b> document OCR fails → retry; wrong discrepancy cited → rewrite.</li>
-<li><b>Why impressive:</b> specialised, high-value banking job that few candidates know.</li>
-</ol>
+<div class="sec ps"><div class="lbl">Problem statement</div><h3>One small document mistake can mean a wrong payment</h3><ul><li>When a company sells goods to another country, the buyer's bank promises to pay using a <b>Letter of Credit (LC)</b>.</li><li>The bank pays only if the seller's documents (invoice, shipping document, insurance) exactly match the LC.</li><li>Staff compare these documents by hand. One mismatch in amount, date or port can mean a wrong payment.</li></ul><div class="goal"><b>Goal:</b> Read the documents, find every mismatch and draft the decision.</div></div>
+<div class="sec"><div class="lbl">How the agents solve it</div><div class="ags"><div class="ag"><div class="agh"><span class="agn">Agent 1</span>Document Reader</div><ul><li>Reads each document (OCR for scanned files).</li><li>Extracts key fields: amounts, dates, ports, names.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 2</span>Discrepancy Checker</div><ul><li>Python compares the fields across all documents.</li><li>RAG brings the LC terms and international rules (UCP 600).</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 3</span>Decision Drafter</div><ul><li>Drafts accept or reject.</li><li>Lists every mismatch with the rule it breaks.</li></ul></div><div class="ag"><div class="agh"><span class="agn">Agent 4</span>Reviewer</div><ul><li>Checks every mismatch is real and the rule is cited correctly.</li></ul></div></div>
+<div class="hu"><span class="agn h">Human</span>The trade finance officer approves before the bank pays.</div></div>
+<div class="sec"><div class="lbl">What can go wrong (and how it is handled)</div><ul class="fl"><li>Document reading (OCR) fails → automatic retry.</li><li>Wrong mismatch cited → rewritten.</li></ul></div>
 <div class="flow">Documents → Extract fields → Compare + rules (RAG) → Draft decision → Review → Officer approves</div></div>
 
 <div class="foot">01–04 are built in the "Enterprise Agentic AI Architecture Lab" file. 05–08 are planned and will use the same pattern. All data in the lab is simulated.</div>
