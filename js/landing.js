@@ -85,7 +85,7 @@
       requestAnimationFrame(() => li.classList.add("in")); while (feed.children.length > 4) feed.lastChild.remove(); };
     push(); push(); IV(push, 1500);
   };
-  C.term = el => { const L = ['<span class="ok">✓</span> graph compiled · 4 nodes', '<span class="ok">✓</span> rag: 4 chunks · score 0.91', '<span class="ok">✓</span> critic: cited · no hallucination', '<span class="ok">✓</span> done in 1.8s']; let i = 0; const go = () => { el.innerHTML = L.slice(0, i + 1).join("<br>"); i = (i + 1) % L.length; T(go, i ? 900 : 2600); }; go(); };
+  C.term = el => { el.classList.add("term-out"); };
   function hydrate(root) {
     root.querySelectorAll("[data-c]").forEach(el => { if (el.dataset.done) return; el.dataset.done = 1; const f = C[el.dataset.c]; if (f) { const r = f(el); if (typeof r === "string") el.innerHTML = r; } });
     root.querySelectorAll("[data-i]").forEach(el => el.innerHTML = ic(el.dataset.i, el.dataset.col));
@@ -141,13 +141,12 @@
     if (!GS || !sl) return;
     const h = sl.querySelector("h1.h");
     const tl = GS.timeline({ defaults: { ease: "power3.out" } });
-    if (h) tl.fromTo(h, { y: 34, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: .9, clearProps: "filter,transform" }, 0)
-             .fromTo(h.querySelectorAll("em"), { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.4, ease: "power2.out" }, .1);
+    if (h) tl.fromTo(h, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .85, clearProps: "transform" }, 0);
     const blocks = [...sl.children].filter(c => !h || !c.contains(h));
     tl.fromTo(sl.querySelectorAll(".lead"), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .6 }, .25);
     tl.fromTo(blocks, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .1, clearProps: "transform" }, .3);
     tl.fromTo(sl.querySelectorAll(".st,.feat .gl,.tl,.bt,.ms,.cand,.sbar>div"), { y: 18, scale: .94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .55, stagger: .05, ease: "back.out(1.6)", clearProps: "transform" }, .45);
-    tl.fromTo(sl.querySelectorAll(".lyr,.cube,.mini,.editor,.mtn"), { y: 30, opacity: 0, scale: .92 }, { y: 0, opacity: 1, scale: 1, duration: .9, stagger: .08, ease: "expo.out", clearProps: "transform,opacity" }, .35);
+    tl.fromTo(sl.querySelectorAll(".lyr,.cube,.mini,.mtn"), { y: 30, opacity: 0, scale: .92 }, { y: 0, opacity: 1, scale: 1, duration: .9, stagger: .08, ease: "expo.out", clearProps: "transform,opacity" }, .35);
     sl.querySelectorAll(".st b,.sbar b").forEach(countUp);
   }
   function intro(root) {
@@ -164,11 +163,31 @@
     const px = GS.quickTo(slides, "x", { duration: 1.2, ease: "power3" }), py = GS.quickTo(slides, "y", { duration: 1.2, ease: "power3" });
     const nx = GS.quickTo(net, "x", { duration: 1.6, ease: "power3" }), ny = GS.quickTo(net, "y", { duration: 1.6, ease: "power3" });
     root.addEventListener("pointermove", e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-      ry(x * 7); rx(-y * 7); px(x * -10); py(y * -6); nx(x * 24); ny(y * 18); });
-    root.addEventListener("pointerleave", () => { rx(0); ry(0); px(0); py(0); });
+      ry(x * 7); rx(-y * 7); nx(x * 24); ny(y * 18); });
+    root.addEventListener("pointerleave", () => { rx(0); ry(0); });
     root.addEventListener("pointermove", e => { const b = e.target.closest && e.target.closest(".g-btn"); root.querySelectorAll(".g-btn").forEach(btn => {
       if (btn !== b) { GS.to(btn, { x: 0, y: 0, duration: .5, ease: "elastic.out(1,.45)", overwrite: "auto" }); return; }
       const r = btn.getBoundingClientRect(); GS.to(btn, { x: (e.clientX - r.left - r.width / 2) * .12, y: (e.clientY - r.top - r.height / 2) * .3, duration: .3, ease: "power3.out", overwrite: "auto" }); }); });
+  }
+  /* developer slide: code types itself line by line, then the terminal prints the run */
+  let typeRun = 0;
+  function typeCode(sl) {
+    const ed = sl.querySelector(".ed-b"), out = sl.querySelector(".term-out"); if (!ed || !out) return;
+    const run = ++typeRun, lines = [...ed.children];
+    lines.forEach(d => { if (!d.dataset.html) d.dataset.html = d.innerHTML; const ln = d.querySelector(".ln"); d.innerHTML = ln ? ln.outerHTML : ""; d.classList.remove("typing"); });
+    out.innerHTML = "";
+    const OUT = ['<span class="ok">✓</span> graph compiled · 4 nodes', '<span class="ok">✓</span> planner → rag → llm → critic', '<span class="ok">✓</span> rag: 4 chunks · score 0.91', '<span class="ok">✓</span> critic: cited · no hallucination', '<span class="ok">✓</span> done in 1.8s'];
+    let li = 0;
+    const nextLine = () => {
+      if (run !== typeRun || !alive) return;
+      if (li >= lines.length) { let k = 0; const pr = () => { if (run !== typeRun) return; if (k < OUT.length) { out.insertAdjacentHTML("beforeend", (k ? "<br>" : "") + OUT[k++]); T(pr, 380); } }; T(pr, 350); return; }
+      const d = lines[li++], tmp = document.createElement("div"); tmp.innerHTML = d.dataset.html; const ln = tmp.querySelector(".ln"); if (ln) ln.remove();
+      const text = tmp.textContent, lnHTML = ln ? ln.outerHTML : ""; let i = 0; d.classList.add("typing");
+      const step = () => { if (run !== typeRun) return; i += 2; d.innerHTML = lnHTML + text.slice(0, i).replace(/&/g, "&amp;").replace(/</g, "&lt;") + '<i class="caret"></i>';
+        if (i < text.length) T(step, 26); else { d.innerHTML = d.dataset.html; d.classList.remove("typing"); T(nextLine, 90); } };
+      if (!text.trim()) { d.innerHTML = d.dataset.html; T(nextLine, 60); } else step();
+    };
+    T(nextLine, 350);
   }
   /* auto-sliding showcase */
   function slider(root) {
@@ -194,13 +213,13 @@
     function go(i) {
       i = (i + slides.length) % slides.length; if (i === cur) return;
       if (cur >= 0) { const o = slides[cur]; o.classList.remove("on"); o.classList.add("leave"); T(() => o.classList.remove("leave"), 750); }
-      cur = i; slides[i].classList.add("on"); animSlide(slides[i]);
+      cur = i; slides[i].classList.add("on"); animSlide(slides[i]); typeCode(slides[i]);
       root.className = "nl " + SLIDES[i][0];
       btns.forEach((b, j) => { b.classList.toggle("on", j === i); b.classList.toggle("done", j < i); b.setAttribute("aria-current", j === i ? "true" : "false"); const n = b.firstChild; n.style.animation = "none"; void n.offsetWidth; n.style.animation = ""; });
       label.textContent = `${i + 1} / ${slides.length} · ${SLIDES[i][1]}`;
-      fitH(); sched(DUR);
+      fitH(); sched(SLIDES[i][0] === "dev" ? 12000 : DUR);
     }
-    function sched(ms) { clearTimeout(tm); left = ms; started = Date.now(); root.style.setProperty("--dur", DUR + "ms"); if (!paused) tm = T(() => go(cur + 1), ms); }
+    function sched(ms) { clearTimeout(tm); left = ms; started = Date.now(); root.style.setProperty("--dur", ms + "ms"); if (!paused) tm = T(() => go(cur + 1), ms); }
     const L = root.querySelector(".nl-left");
     L.addEventListener("mouseenter", () => { paused = true; root.classList.add("paused"); clearTimeout(tm); left -= Date.now() - started; });
     L.addEventListener("mouseleave", () => { paused = false; root.classList.remove("paused"); started = Date.now(); tm = T(() => go(cur + 1), Math.max(500, left)); });
