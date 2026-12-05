@@ -452,3 +452,18 @@ html body #gate.nl .ed-b .caret{display:inline-block;width:8px;height:1.1em;marg
 html body #gate.nl .ed-b div.typing{background:rgba(94,234,212,.06)}
 html body #gate.nl .term-out{display:block;min-height:5.2em}
 html body #gate.nl .term-out{min-height:8.6em}
+/* side gutters: only spots + animated connections */
+@media(min-width:1500px){
+ html body #gate.nl .nl-side .fl,html body #gate.nl .nl-side .stream{display:none}
+ html body #gate.nl .nl-side svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+ html body #gate.nl .nl-side line{stroke:var(--c);stroke-opacity:.28;stroke-width:1.2;vector-effect:non-scaling-stroke}
+ html body #gate.nl .nl-side line.ln0,html body #gate.nl .nl-side line.ln2{stroke-opacity:.75;stroke-dasharray:6 90;animation:aSig 3.2s linear infinite;filter:drop-shadow(0 0 4px var(--c))}
+ html body #gate.nl .nl-side line.ln1{stroke-dasharray:3 6;animation:aDash 1.6s linear infinite}
+ @keyframes aSig{to{stroke-dashoffset:-96}}
+ html body #gate.nl .nl-side .dot{width:8px;height:8px;margin:-4px 0 0 -4px;box-shadow:0 0 10px var(--c)}
+}
+@media(min-width:1500px){
+ html body #gate.nl .nl-side line.base{stroke-opacity:.38;stroke-dasharray:none;animation:none;filter:none}
+ html body #gate.nl .nl-side line.sig{stroke-opacity:1;stroke-width:2;stroke-dasharray:14 220;animation:aSig2 2.8s linear infinite;filter:drop-shadow(0 0 5px var(--c))}
+ @keyframes aSig2{from{stroke-dashoffset:234}to{stroke-dashoffset:0}}
+}

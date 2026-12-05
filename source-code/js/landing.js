@@ -250,10 +250,11 @@
       const COLS = ["#5EEAD4", "#A78BFA", "#F472B6", "#60A5FA", "#FBBF24", "#34D399"];
       ["l", "r"].forEach((side, si) => {
         const d = document.createElement("div"); d.className = "nl-side " + side; d.setAttribute("aria-hidden", "true");
-        let h = `<i class="stream" style="left:28%"></i><i class="stream" style="left:72%;animation-delay:-3s"></i>`;
-        for (let k = 0; k < 11; k++) { const t = TOK[(k * 2 + si * 5) % TOK.length], c = COLS[(k + si) % COLS.length];
-          h += `<span class="fl" style="left:${8 + (k * 37 % 70)}%;animation-duration:${16 + (k * 7 % 12)}s;animation-delay:${-k * 2.3}s;--c:${c}">${t}</span>`; }
-        for (let k = 0; k < 6; k++) h += `<b class="dot" style="left:${15 + k * 13}%;top:${10 + (k * 29 % 80)}%;animation-delay:${-k * .9}s;--c:${COLS[(k + si * 2) % COLS.length]}"></b>`;
+        // a small network: pulsing spots joined by lines that carry moving signals
+        const P = Array.from({ length: 9 }, (_, k) => [12 + ((k * 41 + si * 17) % 76), 6 + k * 10.5 + ((k * 13 + si * 7) % 6)]);
+        const E = []; P.forEach((_, k) => { if (k) E.push([k - 1, k]); if (k > 1 && k % 2 === 0) E.push([k - 2, k]); });
+        let h = `<svg viewBox="0 0 100 100" preserveAspectRatio="none">${E.map(([x, y], k) => { const a = `x1="${P[x][0]}" y1="${P[x][1]}" x2="${P[y][0]}" y2="${P[y][1]}" style="--c:${COLS[(k + si) % COLS.length]};animation-delay:${-k * .7}s"`; return `<line class="base" ${a}/><line class="sig" ${a}/>`; }).join("")}</svg>`;
+        P.forEach(([x, y], k) => h += `<b class="dot" style="left:${x}%;top:${y}%;animation-delay:${-k * .6}s;--c:${COLS[(k + si * 2) % COLS.length]}"></b>`);
         d.innerHTML = h; gate.prepend(d);
       });
       hydrate(gate);
