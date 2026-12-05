@@ -204,10 +204,12 @@
     const fitH = () => { if (!alive || cur < 0) return; box.style.minHeight = "";
       page.style.transform = ""; page.style.marginBottom = "";
       if (matchMedia("(max-width:900px)").matches) { box.style.height = ""; return; }
-      box.style.height = Math.max(...slides.map(s => s.scrollHeight)) + "px";
-      const H = page.offsetHeight + 8; if (H <= innerHeight) return;
+      const nat = s => { const k = [...s.children].filter(c => c.offsetHeight); const gap = parseFloat(getComputedStyle(s).rowGap) || 0; return k.reduce((a, c) => a + c.offsetHeight, 0) + gap * Math.max(0, k.length - 1); };
+      box.style.height = Math.ceil(Math.max(...slides.map(nat))) + "px";
+      const H = page.offsetHeight + 8;                       // scale is based on the tallest slide, so it never jumps
+      if (H <= innerHeight) return;
       const z = Math.max(.74, innerHeight / H);
-      page.style.transform = `scale(${z.toFixed(3)})`; page.style.marginBottom = `${-(H * (1 - z)).toFixed(0)}px`;
+      page.style.transform = `scale(${z.toFixed(3)})`; page.style.marginBottom = `${-(page.offsetHeight * (1 - z)).toFixed(0)}px`;
     };
     const ro = window.ResizeObserver ? new ResizeObserver(() => fitH()) : null; if (ro) { slides.forEach(sl => ro.observe(sl)); ro.observe(root.querySelector(".nl-right")); }
     function go(i) {
