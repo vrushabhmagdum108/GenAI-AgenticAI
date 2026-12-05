@@ -101,6 +101,55 @@
     };
     raf = requestAnimationFrame(frame);
   }
+  /* ---------- GSAP motion layer ---------- */
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let GS = null;
+  const gsapReady = () => window.gsap ? Promise.resolve(window.gsap) : REDUCED ? Promise.resolve(null) : new Promise(res => {
+    const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js";
+    sc.onload = () => res(window.gsap); sc.onerror = () => res(null); document.head.appendChild(sc); });
+  function splitWords(h) {
+    if (!h || h.dataset.split) return; h.dataset.split = 1;
+    const walk = n => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.append(t); else { const w = document.createElement("span"); w.className = "w"; w.textContent = t; f.append(w); } }); c.replaceWith(f); }
+      else if (c.nodeType === 1 && c.tagName !== "BR") walk(c); });
+    walk(h);
+  }
+  function countUp(el) {
+    const m = el.textContent.trim().match(/^(\d+)$/); if (!m || !GS) return; const to = +m[1], o = { v: 0 };
+    GS.to(o, { v: to, duration: 1.1, ease: "power2.out", onUpdate: () => el.textContent = Math.round(o.v) });
+  }
+  function animSlide(sl) {
+    if (!GS || !sl) return;
+    const h = sl.querySelector("h1.h"); splitWords(h);
+    const tl = GS.timeline({ defaults: { ease: "power3.out" } });
+    if (h) tl.fromTo(h.querySelectorAll(".w"), { yPercent: 70, opacity: 0, rotateX: -55, filter: "blur(6px)" }, { yPercent: 0, opacity: 1, rotateX: 0, filter: "blur(0px)", duration: .8, stagger: .045, clearProps: "filter" }, 0);
+    const blocks = [...sl.children].filter(c => !h || !c.contains(h));
+    tl.fromTo(sl.querySelectorAll(".lead"), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .6 }, .25);
+    tl.fromTo(blocks, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .1, clearProps: "transform" }, .3);
+    tl.fromTo(sl.querySelectorAll(".st,.feat .gl,.tl,.bt,.ms,.cand,.sbar>div"), { y: 18, scale: .94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .55, stagger: .05, ease: "back.out(1.6)", clearProps: "transform" }, .45);
+    tl.fromTo(sl.querySelectorAll(".lyr,.cube,.mini,.editor,.mtn"), { y: 30, opacity: 0, scale: .92 }, { y: 0, opacity: 1, scale: 1, duration: .9, stagger: .08, ease: "expo.out", clearProps: "transform,opacity" }, .35);
+    sl.querySelectorAll(".st b,.sbar b").forEach(countUp);
+  }
+  function intro(root) {
+    if (!GS) return;
+    const tl = GS.timeline({ defaults: { ease: "power3.out" } });
+    tl.from(root.querySelector(".brand"), { y: -18, opacity: 0, duration: .6 })
+      .from(root.querySelectorAll(".nl-right>*"), { x: 46, opacity: 0, filter: "blur(8px)", duration: .9, stagger: .14, clearProps: "filter,transform,opacity" }, .15)
+      .from(root.querySelectorAll(".snav,.full"), { y: 20, opacity: 0, duration: .6, stagger: .1, clearProps: "transform,opacity" }, .7);
+    // magnetic Google button + gentle 3D tilt of the card + depth parallax
+    const card = root.querySelector(".g-card"), slides = root.querySelector(".slides"), net = root.querySelector(".nl-net");
+    if (!card || matchMedia("(pointer: coarse)").matches) return;
+    GS.set(card, { transformPerspective: 1000 });
+    const rx = GS.quickTo(card, "rotationX", { duration: .7, ease: "power3" }), ry = GS.quickTo(card, "rotationY", { duration: .7, ease: "power3" });
+    const px = GS.quickTo(slides, "x", { duration: 1.2, ease: "power3" }), py = GS.quickTo(slides, "y", { duration: 1.2, ease: "power3" });
+    const nx = GS.quickTo(net, "x", { duration: 1.6, ease: "power3" }), ny = GS.quickTo(net, "y", { duration: 1.6, ease: "power3" });
+    root.addEventListener("pointermove", e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      ry(x * 7); rx(-y * 7); px(x * -10); py(y * -6); nx(x * 24); ny(y * 18); });
+    root.addEventListener("pointerleave", () => { rx(0); ry(0); px(0); py(0); });
+    root.addEventListener("pointermove", e => { const b = e.target.closest && e.target.closest(".g-btn"); root.querySelectorAll(".g-btn").forEach(btn => {
+      if (btn !== b) { GS.to(btn, { x: 0, y: 0, duration: .5, ease: "elastic.out(1,.45)", overwrite: "auto" }); return; }
+      const r = btn.getBoundingClientRect(); GS.to(btn, { x: (e.clientX - r.left - r.width / 2) * .12, y: (e.clientY - r.top - r.height / 2) * .3, duration: .3, ease: "power3.out", overwrite: "auto" }); }); });
+  }
   /* auto-sliding showcase */
   function slider(root) {
     const box = root.querySelector(".slides"), dots = root.querySelector(".sdots"), label = root.querySelector(".slabel"), DUR = 7000;
@@ -123,7 +172,7 @@
     function go(i) {
       i = (i + slides.length) % slides.length; if (i === cur) return;
       if (cur >= 0) { const o = slides[cur]; o.classList.remove("on"); o.classList.add("leave"); T(() => o.classList.remove("leave"), 750); }
-      cur = i; slides[i].classList.add("on");
+      cur = i; slides[i].classList.add("on"); animSlide(slides[i]);
       root.className = "nl " + SLIDES[i][0];
       btns.forEach((b, j) => { b.classList.toggle("on", j === i); b.classList.toggle("done", j < i); b.setAttribute("aria-current", j === i ? "true" : "false"); const n = b.firstChild; n.style.animation = "none"; void n.offsetWidth; n.style.animation = ""; });
       label.textContent = `${i + 1} / ${slides.length} · ${SLIDES[i][1]}`;
@@ -158,6 +207,7 @@
       hydrate(gate);
       slider(gate);
       net(gate.querySelector(".nl-net"));
+      gsapReady().then(g => { if (!alive || !g) return; GS = g; intro(gate); const on = gate.querySelector(".slide.on"); if (on) animSlide(on); });
       const gl = gate.querySelector(".nl-glow");
       gate.addEventListener("pointermove", e => { gl.style.setProperty("--x", e.clientX + "px"); gl.style.setProperty("--y", e.clientY + "px"); gl.style.opacity = 1; });
     },
