@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>GenAI Atlas — GenAI & Agentic AI</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=28">
+<link rel="stylesheet" href="css/style.css?v=35">
 <script>try{if(!localStorage.getItem("genai_atlas_ok")||Date.now()-(+localStorage.getItem("genai_atlas_last")||0)>36e5)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script><link rel="stylesheet" href="css/gate.css?v=28"><script>try{var t=localStorage.getItem("genai_theme");if(t&&t!=="midnight")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="css/themes.css?v=33"></head>
 <body><div id="gate"></div>
 <div class="app">
@@ -51,6 +51,7 @@
             <label class="speed">Speed
               <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select>
             </label>
+            <button class="cb full-btn" id="bFull" title="Full screen (F)" aria-label="Full screen"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
           </div>
         </div>
         <div class="statusbar">
@@ -85,7 +86,7 @@
       <div class="take"><span class="tag">Key takeaway</span><p id="takeaway"></p></div>
       <div id="doneSlot"></div>
       <div class="pager" id="pager"></div>
-      <div class="kbd"><kbd>Space</kbd> play/pause · <kbd>←</kbd><kbd>→</kbd> step · <kbd>R</kbd> reset · <kbd>[</kbd><kbd>]</kbd> topic</div>
+      <div class="kbd"><kbd>Space</kbd> play/pause · <kbd>←</kbd><kbd>→</kbd> step · <kbd>R</kbd> reset · <kbd>[</kbd><kbd>]</kbd> topic · <kbd>F</kbd> full screen</div>
     </div>
   </main>
 </div>
@@ -95,6 +96,7 @@
 <script src="js/animations.js?v=28"></script>
 <script src="js/progress.js?v=28"></script>
 <script src="js/app.js?v=28"></script>
+<script src="js/fullscreen.js?v=34"></script>
 <script src="js/runner.js?v=28"></script>
 <script src="js/theme.js?v=31"></script><script type="module" src="js/auth.js?v=28"></script></body>
 </html>
