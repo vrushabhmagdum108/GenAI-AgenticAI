@@ -4,7 +4,8 @@
   const G = {
     1: { title: "Why NLP, and how it leads to GenAI", pts: [
       "<b>NLP (Natural Language Processing)</b> is the part of AI that helps computers read, understand and write human language — emails, chats, documents, reviews.",
-      "<b>Why we need it:</b> computers only understand numbers, but most business data is text. NLP turns messy human text into something a computer can work with.",
+      "<b>Why NLP is needed:</b> computers only understand numbers, but most of the information people create is text — emails, chats, complaints, reviews, contracts, loan forms. NLP turns this messy human language into a form a computer can work with.",
+      "<b>What it makes possible:</b> a bank gets thousands of messages a day, far too many for people to read one by one. NLP lets a computer sort them automatically (complaint or query), find key details (names, amounts, account numbers), detect the customer's mood, search documents by meaning, translate languages and answer common questions 24×7 through a chatbot.",
       "<b>How it connects to GenAI:</b> ChatGPT, Claude and Gemini are NLP systems at a huge scale. Every step they take starts with the same basics you learn here: clean the text, split it into tokens, turn it into numbers.",
       "<b>Why start with text preprocessing:</b> real text is messy (typos, emojis, CAPS, extra spaces). Cleaning it first makes every later step — search, classification, chatbots, RAG — more accurate.",
       "<b>Your path in this course:</b> clean text → turn text into numbers → classic ML → deep learning → Transformers and LLMs → using LLMs → RAG → frameworks → fine-tuning." ] },
