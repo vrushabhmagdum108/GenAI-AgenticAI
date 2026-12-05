@@ -3,7 +3,7 @@
   const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
   // modules that work in the browser (Pyodide ships numpy, pandas, scikit-learn, pyyaml)
   const OK = new Set(["numpy", "sklearn", "pandas", "yaml", "re", "collections", "math", "random", "json", "itertools", "string",
-    "difflib", "statistics", "functools", "time", "datetime", "textwrap", "heapq", "bisect", "operator", "typing", "dataclasses"]);
+    "difflib", "statistics", "functools", "time", "datetime", "textwrap", "heapq", "bisect", "operator", "typing", "dataclasses", "hashlib", "sqlite3"]);
   const codeEl = document.getElementById("code"), card = codeEl && codeEl.closest(".code-card");
   if (!card) return;
 
