@@ -6,6 +6,8 @@
     ["aurora", "Aurora Night", "Colourful dark", "linear-gradient(135deg,#070b1d 45%,#43e97b 45% 64%,#38f9d7 64% 82%,#c471f5 82%)"],
     ["mint", "Mint Fresh", "Colourful fresh light", "linear-gradient(135deg,#f3fbf8 45%,#10b981 45% 64%,#06b6d4 64% 82%,#8b5cf6 82%)"],
     ["breeze", "Ocean Breeze", "Warm cream light", "linear-gradient(135deg,#fbf3e6 45%,#06b6d4 45% 64%,#3b82f6 64% 82%,#8b5cf6 82%)"],
+    ["cream", "Warm Cream", "Soft cream, peach & violet", "linear-gradient(135deg,#fbf8f3 45%,#0f766e 45% 64%,#1d4ed8 64% 82%,#6d28d9 82%)"],
+    ["lavender", "Soft Lavender", "Light lilac, violet & pink", "linear-gradient(135deg,#f7f5ff 45%,#6d28d9 45% 64%,#a21caf 64% 82%,#0369a1 82%)"],
     ["neon", "Neon Night", "Black + neon", "linear-gradient(135deg,#050505 45%,#a3ff12 45% 72%,#22f0ff 72%)"]
   ];
   const get = () => { try { return localStorage.getItem(KEY) || "midnight"; } catch (e) { return "midnight"; } };
