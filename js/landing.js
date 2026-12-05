@@ -182,20 +182,13 @@
     let cur = -1, tm = null, paused = false, left = DUR, started = 0;
     const page = root.querySelector(".page");
     // desktop: whole page fits the screen (no vertical scrollbar); phones scroll normally
-    // desktop: fill the whole window (no side gaps) and fit its height (no vertical scroll)
     const fitH = () => { if (!alive || cur < 0) return; box.style.minHeight = "";
-      page.style.transform = ""; page.style.marginBottom = ""; page.style.width = "";
+      page.style.transform = ""; page.style.marginBottom = "";
       if (matchMedia("(max-width:900px)").matches) { box.style.height = ""; return; }
-      let z = 1;
-      for (let k = 0; k < 4; k++) {
-        page.style.width = (innerWidth / z) + "px";
-        box.style.height = Math.max(...slides.map(s => s.scrollHeight)) + "px";
-        const H = page.offsetHeight + 6; const nz = Math.max(.72, Math.min(1, innerHeight / H));
-        if (Math.abs(nz - z) < .004) { z = nz; break; } z = nz;
-      }
-      page.style.width = (innerWidth / z) + "px";
       box.style.height = Math.max(...slides.map(s => s.scrollHeight)) + "px";
-      if (z < 1) { page.style.transform = `scale(${z.toFixed(4)})`; page.style.marginBottom = `${-Math.round(page.offsetHeight * (1 - z))}px`; }
+      const H = page.offsetHeight + 8; if (H <= innerHeight) return;
+      const z = Math.max(.74, innerHeight / H);
+      page.style.transform = `scale(${z.toFixed(3)})`; page.style.marginBottom = `${-(H * (1 - z)).toFixed(0)}px`;
     };
     const ro = window.ResizeObserver ? new ResizeObserver(() => fitH()) : null; if (ro) { slides.forEach(sl => ro.observe(sl)); ro.observe(root.querySelector(".nl-right")); }
     function go(i) {
