@@ -64,6 +64,7 @@ h1{font-size:34px;line-height:1.1;letter-spacing:-.4px;margin:6px 0 8px}
 .bar{height:6px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:4px;transition:width .4s}
 .mod.full .bar i{background:var(--green)}
 .pill{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 9px;border-radius:20px;flex:none}
+.pill.i{background:rgba(91,140,255,.14);color:#9fb8ff}
 .pill.b{background:rgba(52,211,153,.12);color:var(--green)}.pill.p{background:rgba(251,191,36,.12);color:var(--amber)}
 .chev{color:var(--dim);font-size:20px;transition:transform .2s;flex:none}
 .mod.open .chev{transform:rotate(90deg)}
@@ -92,12 +93,12 @@ mark{background:rgba(251,191,36,.25);color:#fff;border-radius:3px}
 @media(max-width:900px){html body.xs-page{padding-top:0}.topbar .crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="../css/shell.css?v=22">
+<link rel="stylesheet" href="../css/shell.css?v=23">
 <script>window.XS={tab:"syllabus",course:"Course: <b>Syllabus</b> · 164 topics",nav:[{group:'Syllabus',tag:'S',items:[{label:'GenAI syllabus',href:'#genai',id:'genai',on:!/agentic/.test(location.hash)},{label:'Agentic AI syllabus',href:'#agentic',id:'agentic',on:/agentic/.test(location.hash)}]}]};</script>
-<script>try{if(!localStorage.getItem("genai_atlas_ok")||Date.now()-(+localStorage.getItem("genai_atlas_last")||0)>36e5)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script><link rel="stylesheet" href="../css/gate.css?v=22"></head>
+<script>try{if(!localStorage.getItem("genai_atlas_ok")||Date.now()-(+localStorage.getItem("genai_atlas_last")||0)>36e5)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script><link rel="stylesheet" href="../css/gate.css?v=23"></head>
 <body><div id="gate"></div>
-<script src="../js/shell.js?v=22"></script>
-<script src="../js/progress.js?v=22"></script>
+<script src="../js/shell.js?v=23"></script>
+<script src="../js/progress.js?v=23"></script>
 <main>
   <div class="topbar"><div class="crumb">Syllabus › <b id="crumbT">GenAI</b></div>
     <button class="tb" id="expx"><span class="lbl">Download </span>CSV</button><button class="tb pri" id="expxl">Download Excel</button></div>
@@ -154,7 +155,7 @@ function render(){
       <div class="badge"><small>${m.key.startsWith('LG')?'LG':'MOD'}</small>${m.key.replace(/^(LG|M)/,'')}</div>
       <div class="mt"><b>${esc(m.name)}</b><span>${range}${n} topics</span></div>
       <div class="mp"><div><span>Progress</span><b>${d}/${n}</b></div><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div></div>
-      <span class="pill ${m.built?'b':'p'}">${m.built?'Lessons built':'Planned'}</span><span class="chev">›</span></button>
+      <span class="pill ${m.built?'b':m.topics.some(t=>t.link)?'i':'p'}">${m.built?'Lessons built':m.topics.some(t=>t.link)?'In progress':'Planned'}</span><span class="chev">›</span></button>
       <div class="tl">${tops.map(t=>`<div class="tp${S.done[t.id]?' done':''}"><input type="checkbox" class="chk" id="c-${t.id}" data-id="${t.id}"${S.done[t.id]?' checked':''}><span class="no">${t.no}</span><label for="c-${t.id}">${hl(t.name,q)}</label>${t.link?`<a class="open-l" href="${t.link}">Open lesson →</a>`:''}</div>`).join('')}</div></div>`;
   });
   document.getElementById('list').innerHTML=h||'<div class="empty">No topics match. Clear the search or pick another filter.</div>';
@@ -192,5 +193,5 @@ foldMsg('Progress is saved to your account automatically. It shows on any device
 render();
 }
 </script>
-<script type="module" src="../js/auth.js?v=22"></script></body>
+<script type="module" src="../js/auth.js?v=23"></script></body>
 </html>
