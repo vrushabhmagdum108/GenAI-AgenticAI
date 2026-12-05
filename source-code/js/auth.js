@@ -374,6 +374,7 @@ onAuthStateChanged(auth, async user => {
   idleUser = user; lastWrite = 0; touch();
   if (localStorage.getItem(OKEY) === user.uid) { open(); }
   const isAdmin = (user.email || "").toLowerCase() === ADMIN && user.emailVerified;
+  window.__atlasAdmin = isAdmin; document.documentElement.classList.toggle("atlas-adm", isAdmin);
   const uref = doc(db, "users", user.uid);
   try {
     const s = await getDoc(uref);
