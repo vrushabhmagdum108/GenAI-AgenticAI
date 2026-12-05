@@ -368,7 +368,7 @@ onAuthStateChanged(auth, async user => {
   if (unsubProg) { unsubProg(); unsubProg = null; } clearTimeout(pushT);
   settled = true;
   if (user && lastActive() && Date.now() - lastActive() >= IDLE_MS) { idleSignedOut = true; localStorage.removeItem(OKEY); idleUser = null; await signOut(auth); return; }
-  if (!user) { window.saveThemeCloud = null; progRef = null; idleUser = null; localStorage.removeItem(OKEY); show("login", idleSignedOut ? { err: "You were signed out after 60 minutes of inactivity. Please sign in again." } : {}); idleSignedOut = false; return; }
+  if (!user) { window.saveThemeCloud = null; window.__themeUid = ''; progRef = null; idleUser = null; localStorage.removeItem(OKEY); show("login", idleSignedOut ? { err: "You were signed out after 60 minutes of inactivity. Please sign in again." } : {}); idleSignedOut = false; return; }
   idleUser = user; lastWrite = 0; touch();
   if (localStorage.getItem(OKEY) === user.uid) { open(); }
   const isAdmin = (user.email || "").toLowerCase() === ADMIN && user.emailVerified;
@@ -384,10 +384,18 @@ onAuthStateChanged(auth, async user => {
   } catch (e) { if (localStorage.getItem(OKEY) === user.uid) return; show("error", { user, msg: "Could not reach the database. Check your internet connection and refresh." }); return; }
   let started = false;
   // theme is saved per user, so it follows them on every device
-  window.saveThemeCloud = t => updateDoc(uref, { theme: t }).catch(() => {});
+  window.__themeUid = user.uid;
+  window.saveThemeCloud = (t, at) => updateDoc(uref, { theme: t, themeAt: at || Date.now() }).catch(() => {});
+  const syncTheme = d => {                 // the newest choice wins, so a pick is never undone by an older saved value
+    let lt = "", la = 0, lu = "";
+    try { lt = localStorage.getItem("genai_theme") || ""; la = +localStorage.getItem("genai_theme_at") || 0; lu = localStorage.getItem("genai_theme_uid") || ""; } catch (e) {}
+    const ct = d && d.theme, ca = (d && d.themeAt) || 0, mine = !lu || lu === user.uid;
+    if (lt && la && mine && la > ca) { if (lt !== ct) window.saveThemeCloud(lt, la); return; }
+    if (ct && window.setTheme) { window.setTheme(ct, true); try { localStorage.setItem("genai_theme_at", ca); localStorage.setItem("genai_theme_uid", user.uid); } catch (e) {} }
+  };
   unsubUser = onSnapshot(uref, async s => {
     const st = s.exists() ? s.data().status : "pending";
-    const th = s.exists() && s.data().theme; if (th && window.setTheme) window.setTheme(th, true);
+    syncTheme(s.exists() ? s.data() : null);
     if (st === "approved") {
       localStorage.setItem(OKEY, user.uid); open();
       if (!started) { started = true; const ra = s.data() && s.data().requestedAt; chip(user, isAdmin, ra && ra.toDate ? ra.toDate().toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" }) : null); try { await startSync(user.uid); } catch (e) {} }
