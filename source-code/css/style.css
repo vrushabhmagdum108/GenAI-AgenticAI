@@ -483,3 +483,47 @@ body.anim-full-open .uchip{display:none}
 .sb-top.show{opacity:1;pointer-events:auto;transform:none}
 .sb-top:hover{border-color:var(--blue)}
 .sb-top svg{flex:none}
+
+/* five course tabs: GenAI, Agentic AI, Python on the first row; Projects, Syllabus on the second */
+.tracks{grid-template-columns:repeat(6,1fr)}
+.tracks>button{grid-column:span 2}
+.tracks>a{grid-column:span 3}
+/* ---- Python notes track ---- */
+#pyNotes{display:none}
+body.notes #pyNotes{display:block}
+body.notes #content>.sec-title,body.notes #cards,body.notes #example,body.notes .anim-card,body.notes #content>.code-card,body.notes #content>.take,body.notes #content>.kbd{display:none!important}
+.nav-item .n.nb,.hero .badge.nb{font-size:10px;letter-spacing:-.2px}
+.hero .badge.nb{font-size:20px}
+.pcard{margin:0 0 18px;grid-column:auto}
+#pyNotes .card.pcard{padding:18px 22px}
+#pyNotes .pcard .ch{margin-bottom:10px}
+#pyNotes .pcard ul,#pyNotes .pcard ol{margin:6px 0 4px;padding-left:22px}
+#pyNotes .pcard li{margin:6px 0;line-height:1.65}
+#pyNotes .pcard li b{color:var(--text)}
+#pyNotes .ptxt{margin:8px 0;line-height:1.7;color:var(--soft)}
+#pyNotes .simple{margin-top:12px}
+#pyNotes code{font-family:var(--mono);font-size:.88em;padding:1px 6px;border-radius:6px;background:rgba(91,140,255,.12);color:var(--text)}
+#pyNotes pre code,#pyNotes .rn-hl code{background:none;padding:0}
+.ptip{margin:12px 0 0;padding:11px 14px;border-radius:10px;border:1px solid rgba(91,140,255,.35);background:rgba(91,140,255,.08);color:var(--soft);line-height:1.65;font-size:14px}
+.ptip b{color:var(--blue)}
+.pc-code{margin:0 0 18px}
+.pc-code .code-card{margin-bottom:0}
+.pc-code .ptip{margin-top:10px}
+.ptable td,.ptable th{vertical-align:top}
+.pflow{display:flex;flex-direction:column;gap:8px;padding:6px 0}
+.pflow .frow{font:600 13.5px var(--sans);color:var(--text);padding:9px 14px;border-radius:10px;border:1px dashed var(--line2);background:rgba(155,107,255,.06);line-height:1.55}
+.pflow .frow i{font-style:normal;color:#f472b6;font-weight:800;margin:0 4px}
+.pyrun .rn-ed{background:#060b19}
+.pr-in{padding:10px 16px;border-top:1px solid var(--line);background:rgba(255,255,255,.02)}
+.pr-in label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.pr-in textarea{width:100%;box-sizing:border-box;font:13px/1.5 var(--mono);color:#e5e7eb;background:#0b1224;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;resize:vertical}
+.pa-def{--ac:#22c55e;--acc:linear-gradient(90deg,#22c55e,#16a34a)}.pa-exp{--ac:#3b82f6;--acc:linear-gradient(90deg,#3b82f6,#6366f1)}
+.pa-chr{--ac:#f97316;--acc:linear-gradient(90deg,#f97316,#f59e0b)}.pa-adv{--ac:#10b981;--acc:linear-gradient(90deg,#10b981,#22c55e)}
+.pa-dis{--ac:#f43f5e;--acc:linear-gradient(90deg,#f43f5e,#fb7185)}.pa-flw{--ac:#ec4899;--acc:linear-gradient(90deg,#ec4899,#a855f7)}
+.pa-stp{--ac:#6366f1;--acc:linear-gradient(90deg,#6366f1,#3b82f6)}.pa-ins{--ac:#06b6d4;--acc:linear-gradient(90deg,#06b6d4,#3b82f6)}
+.pa-cmd{--ac:#8b5cf6;--acc:linear-gradient(90deg,#8b5cf6,#6366f1)}.pa-cex{--ac:#64748b;--acc:linear-gradient(90deg,#64748b,#94a3b8)}
+.pa-tip{--ac:#3b82f6;--acc:linear-gradient(90deg,#3b82f6,#06b6d4)}.pa-cmp{--ac:#a855f7;--acc:linear-gradient(90deg,#a855f7,#ec4899)}
+.pa-typ{--ac:#7c3aed;--acc:linear-gradient(90deg,#7c3aed,#a855f7)}.pa-exm{--ac:#f59e0b;--acc:linear-gradient(90deg,#f59e0b,#f97316)}
+.pa-plain{--ac:#64748b;--acc:linear-gradient(90deg,#64748b,#94a3b8)}
+.pflow .frow.ar{border:0;background:none;padding:0 14px;font-size:16px;line-height:1}
+.pr-in code{color:#e5e7eb!important;background:rgba(255,255,255,.1)!important}

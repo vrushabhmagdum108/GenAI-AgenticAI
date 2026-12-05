@@ -22,7 +22,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 let visited=new Set();
 /* done marks: shared with the Syllabus tracker page (same localStorage key and topic ids) */
 const DKEY='genai_syllabus137_v1';
-const did=n=>(track==='genai'?'t':'lg')+n;
+const did=n=>(track==='genai'?'t':track==='python'?'py':'lg')+n;
 function doneMap(){try{return (JSON.parse(localStorage.getItem(DKEY)||'{}').done)||{};}catch(e){return {};}}
 function isDone(n){return !!doneMap()[did(n)];}
 function setDone(n,v){try{const o=JSON.parse(localStorage.getItem(DKEY)||'{}');o.done=o.done||{};if(v)o.done[did(n)]=1;else delete o.done[did(n)];o.ts=Date.now();localStorage.setItem(DKEY,JSON.stringify(o));}catch(e){} if(window.cloudSave)window.cloudSave(); updateNav(current); paintDone();}
@@ -35,13 +35,15 @@ let current=1;
 function setTrack(k){
   if(!TRACKS[k]) k='genai';
   track=k; const t=TRACKS[k]; TOPICS=t.topics; MODULES=t.modules;
+  document.body.classList.toggle('notes',!!t.notes);
   visited=new Set(store.get(t.store,[])); store.set('ai_last_track',k);
   document.querySelectorAll('#tracks button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
   $('#course').innerHTML='Course: <b>'+esc(t.course)+'</b> · '+TOPICS.length+' topics';
   $('#stepLbl').textContent=t.stepLabel;
   buildNav();
 }
-document.querySelectorAll('#tracks button').forEach(b=>b.onclick=()=>{ if(b.dataset.k!==track){ setTrack(b.dataset.k); go(store.get('ai_last_'+b.dataset.k,1)); window.scrollTo({top:0}); } });
+// course tabs open with a real page load, the same as the Projects and Syllabus tabs
+document.querySelectorAll('#tracks button').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; store.set('ai_last_track',k); location.hash=k+'/t'+store.get('ai_last_'+k,1); location.reload(); });
 
 /* ---------- sidebar ---------- */
 function buildNav(){
@@ -54,13 +56,13 @@ function buildNav(){
   nav.appendChild(bar);
   MODULES.forEach((m,mi)=>{
     const d=document.createElement('div'); d.className='mod'+(m.advanced?' adv':'')+(col.has(mi)?' collapsed':'');
-    d.innerHTML=`<div class="mod-h" role="button" tabindex="0" aria-expanded="${!col.has(mi)}" title="Show or hide topics"><span>M${mi+1}</span>${esc(m.name)}${m.advanced?'<i class="adv-tag">ADVANCED</i>':''}<svg class="mod-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>`;
+    d.innerHTML=`<div class="mod-h" role="button" tabindex="0" aria-expanded="${!col.has(mi)}" title="Show or hide topics"><span>${m.tag||'M'+(mi+1)}</span>${esc(m.name)}${m.advanced?'<i class="adv-tag">ADVANCED</i>':''}<svg class="mod-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>`;
     const hd=d.querySelector('.mod-h'), tog=()=>{const c=d.classList.toggle('collapsed');hd.setAttribute('aria-expanded',!c);if(c)col.add(mi);else col.delete(mi);saveCol();};
     hd.onclick=tog; hd.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}};
     m.topics.forEach(n=>{
       const t=TOPICS[n-1], b=document.createElement('button');
       b.className='nav-item'; b.dataset.n=n;
-      b.innerHTML=`<span class="n">${String(n).padStart(2,'0')}</span><span class="tt">${esc(t.title)}${t.capstone?'<i class="cap-tag">FINAL</i>':''}</span><span class="dk" role="checkbox" tabindex="0" title="Mark as done" aria-label="Mark ${esc(t.title)} as done"></span>`;
+      b.innerHTML=`<span class="n${t.badge?' nb':''}">${t.badge||String(n).padStart(2,'0')}</span><span class="tt">${esc(t.title)}${t.capstone?'<i class="cap-tag">FINAL</i>':''}</span><span class="dk" role="checkbox" tabindex="0" title="Mark as done" aria-label="Mark ${esc(t.title)} as done"></span>`;
       b.onclick=e=>{if(e.target.closest('.dk')){e.stopPropagation();setDone(n,!isDone(n));return;}go(n);closeMenu();window.scrollTo({top:0});};
       b.querySelector('.dk').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();setDone(n,!isDone(n));}};
       d.appendChild(b);
@@ -102,7 +104,10 @@ function go(n){
   document.body.classList.toggle('cap',!!t.capstone);
   $('#crumb').innerHTML=`${esc(TRACKS[track].name)} &nbsp;›&nbsp; ${esc(TRACKS[track].course)} &nbsp;›&nbsp; <b>Topic ${n} of ${TOPICS.length}</b>`;
   const flag=t.capstone?'<span class="flag cap">Final project</span>':mod.advanced?'<span class="flag adv">Advanced</span>':'';
-  $('#topicHead').innerHTML=`<div class="hero fade"><div class="badge">${String(n).padStart(2,'0')}</div><div><div class="kicker">Module ${t.module+1} · ${esc(mod.name)}${flag}</div><h1>${esc(t.title)}</h1></div></div>`;
+  const NOTES=!!TRACKS[track].notes;
+  $('#topicHead').innerHTML=`<div class="hero fade"><div class="badge${NOTES?' nb':''}">${t.badge||String(n).padStart(2,'0')}</div><div><div class="kicker">${NOTES?esc(mod.tag.replace('T','Topic ')):'Module '+(t.module+1)} · ${esc(mod.name)}${flag}</div><h1>${esc(t.title)}</h1></div></div>`;
+  if(NOTES){ const pn=$('#pyNotes'); pn.innerHTML=t.html; pn.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic)); if(window.PyRun) window.PyRun.mount(pn,t.codes); }
+  else {
   const li=a=>a.map(x=>`<li>${x}</li>`).join('');
   const nli=a=>a.map(x=>{const n=(t.notes||[]).find(k=>x.startsWith(k[0]));return `<li>${x}${n?`<span class="pnote">${n[1]}</span>`:''}</li>`;}).join('');
   $('#cards').innerHTML=
@@ -121,6 +126,7 @@ function go(n){
   $('#outBox').style.display=t.output?'':'none';
   $('#fname').textContent=t.capstone?'loan_approval_system.py':'example.py';
   $('#takeaway').textContent=t.takeaway;
+  }
   const prev=TOPICS[n-2], next=TOPICS[n];
   $('#doneSlot').innerHTML=`<div class="donecard" id="doneCard"><span class="dci"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div><b></b><p></p></div><button class="dcb"><span></span></button></div>`;
   $('#doneCard').querySelector('.dcb').onclick=()=>setDone(current,!isDone(current));
@@ -130,7 +136,7 @@ function go(n){
   $('#tbPrev').disabled=!prev; $('#tbNext').disabled=!next;
   updateNav(n);
   paintDone();
-  Player.load(t);
+  if(!NOTES) Player.load(t); else if(Player.pause) Player.pause();
 }
 $('#doneBtn').onclick=()=>setDone(current,!isDone(current));
 $('#tbPrev').onclick=()=>{go(current-1);window.scrollTo({top:0});};
@@ -150,6 +156,7 @@ $('#bReset').onclick=()=>Player.reset(false);
 $('#speed').onchange=e=>{Player.speed=+e.target.value;};
 document.addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if(TRACKS[track].notes && e.key!==']' && e.key!=='[') return;
   if(e.code==='Space'){e.preventDefault();Player.toggle();}
   else if(e.key==='ArrowRight'){Player.pause();Player.next();}
   else if(e.key==='ArrowLeft') Player.prev();
@@ -157,7 +164,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key===']'){go(current+1);window.scrollTo({top:0});}
   else if(e.key==='['){go(current-1);window.scrollTo({top:0});}
 });
-function parseHash(){ let m=location.hash.match(/^#(genai|agentic)\/t(\d+)$/); if(m) return [m[1],+m[2]]; m=location.hash.match(/^#(genai|agentic)$/); if(m) return [m[1],store.get('ai_last_'+m[1],1)]; m=location.hash.match(/^#t(\d+)$/); return m?['agentic',+m[1]]:null; }
+function parseHash(){ let m=location.hash.match(/^#(genai|agentic|python)\/t(\d+)$/); if(m) return [m[1],+m[2]]; m=location.hash.match(/^#(genai|agentic|python)$/); if(m) return [m[1],store.get('ai_last_'+m[1],1)]; m=location.hash.match(/^#t(\d+)$/); return m?['agentic',+m[1]]:null; }
 window.addEventListener('hashchange',()=>{const h=parseHash(); if(!h) return; if(h[0]!==track) setTrack(h[0]); if(h[1]!==current||h[0]!==track) go(h[1]); else go(h[1]);});
 
 const h0=parseHash();

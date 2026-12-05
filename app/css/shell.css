@@ -69,3 +69,8 @@ body.xs-off .topbar{padding-left:72px!important}
 html:is([data-theme="breeze"],[data-theme="mint"],[data-theme="cream"],[data-theme="lavender"]) :is(.xs,.lab-nav) .xs-mod span{color:#fff!important}
 html:is([data-theme="aurora"],[data-theme="neon"]) :is(.xs,.lab-nav) .xs-mod span{color:#061018!important}
 html:is([data-theme="breeze"],[data-theme="mint"],[data-theme="cream"],[data-theme="lavender"]) .lab-nav .xs-item .tag.live{color:#047857!important;background:#d1fae5!important;border-color:#6ee7b7!important;font-weight:600}
+
+/* five course tabs */
+.xs-tracks{grid-template-columns:repeat(6,1fr)}
+.xs-tracks a:nth-child(-n+3){grid-column:span 2}
+.xs-tracks a:nth-child(n+4){grid-column:span 3}
