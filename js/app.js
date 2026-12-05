@@ -68,6 +68,14 @@ function buildNav(){
     nav.appendChild(d);
   });
 }
+(function(){ // "Back to top" button for the long sidebar list
+  const sb=document.getElementById('sidebar'); if(!sb) return;
+  const b=document.createElement('button'); b.type='button'; b.className='sb-top'; b.title='Back to top'; b.setAttribute('aria-label','Back to top');
+  b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Back to top</span>';
+  b.onclick=()=>sb.scrollTo({top:0,behavior:'smooth'});
+  sb.appendChild(b);
+  const upd=()=>b.classList.toggle('show',sb.scrollTop>400); sb.addEventListener('scroll',upd,{passive:true}); upd();
+})();
 function updateNav(cur){
   const dm=doneMap();let dn=0;
   document.querySelectorAll('.nav-item').forEach(b=>{const n=+b.dataset.n,d=!!dm[did(n)];if(d)dn++; b.classList.toggle('active',n===cur); b.classList.toggle('visited',visited.has(n)); b.classList.toggle('done',d); const k=b.querySelector('.dk'); if(k){k.setAttribute('aria-checked',d);k.title=d?'Completed (click to undo)':'Mark as done';}});
