@@ -109,6 +109,7 @@ function updateNav(cur){
   if(a){const md=a.closest('.mod');if(md&&md.classList.contains('collapsed')){md.classList.remove('collapsed');md.querySelector('.mod-h').setAttribute('aria-expanded','true');}}
   // the sidebar keeps the user's own scroll position (no automatic jumping to the selected topic)
 }
+window.closeMenuX=()=>closeMenu();
 function closeMenu(){ $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show'); }
 const DESK=()=>matchMedia('(min-width:901px)').matches;
 function setSb(off){ document.querySelector('.app').classList.toggle('sb-off',off); try{localStorage.setItem('genai_sb_off',off?'1':'')}catch(e){} }

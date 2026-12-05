@@ -281,15 +281,17 @@ function notifyOwner(u) {
 /* ---------- progress sync: localStorage <-> Firestore progress/{uid} ---------- */
 let progRef = null, pushT = null, lastPushed = "", unsubProg = null;
 function readLocal() { try { return JSON.parse(localStorage.getItem(PKEY) || "{}"); } catch (e) { return {}; } }
-function writeLocal(done, ts) {
+const PF = o => ({ done: o.done || {}, bm: o.bm || {}, notes: o.notes || {}, days: o.days || [] });   // everything that is saved to the account
+function writeLocal(done, ts, extra) {
   const o = readLocal(); o.done = done || {}; o.ts = ts || Date.now();
+  if (extra) { o.bm = extra.bm || {}; o.notes = extra.notes || {}; o.days = extra.days || []; }
   try { localStorage.setItem(PKEY, JSON.stringify(o)); } catch (e) {}
   window.dispatchEvent(new CustomEvent("progress-remote"));
 }
 function pushNow() {
-  if (!progRef) return; const o = readLocal(); const key = JSON.stringify(o.done || {});
+  if (!progRef) return; const o = readLocal(), f = PF(o); const key = JSON.stringify(f);
   if (key === lastPushed) return; lastPushed = key;
-  setDoc(progRef, { done: o.done || {}, ts: o.ts || Date.now(), updatedAt: serverTimestamp(), count: Object.keys(o.done || {}).length }).catch(() => { lastPushed = ""; });
+  setDoc(progRef, { ...f, ts: o.ts || Date.now(), updatedAt: serverTimestamp(), count: Object.keys(f.done).length }).catch(() => { lastPushed = ""; });
 }
 window.cloudSave = () => { clearTimeout(pushT); pushT = setTimeout(pushNow, 400); };
 async function startSync(uid) {
@@ -297,7 +299,7 @@ async function startSync(uid) {
   const sameUser = localStorage.getItem(UKEY) === uid;
   const snap = await getDoc(progRef);
   const remote = snap.exists() ? snap.data() : null, local = readLocal();
-  if (remote && (!sameUser || (remote.ts || 0) >= (local.ts || 0))) { lastPushed = JSON.stringify(remote.done || {}); writeLocal(remote.done, remote.ts); }
+  if (remote && (!sameUser || (remote.ts || 0) >= (local.ts || 0))) { lastPushed = JSON.stringify(PF(remote)); writeLocal(remote.done, remote.ts, remote); }
   else if (!sameUser) { writeLocal({}, Date.now()); pushNow(); }
   else pushNow();
   localStorage.setItem(UKEY, uid);
@@ -306,8 +308,8 @@ async function startSync(uid) {
   unsubProg = onSnapshot(myRef, s => {
     if (progRef !== myRef) return;
     if (!s.exists() || s.metadata.hasPendingWrites) return;
-    const d = s.data(), key = JSON.stringify(d.done || {});
-    if (key !== JSON.stringify(readLocal().done || {})) { lastPushed = key; writeLocal(d.done, d.ts); }
+    const d = s.data(), key = JSON.stringify(PF(d));
+    if (key !== JSON.stringify(PF(readLocal()))) { lastPushed = key; writeLocal(d.done, d.ts, d); }
   });
 }
 
