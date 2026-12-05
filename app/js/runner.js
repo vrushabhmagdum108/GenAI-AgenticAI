@@ -15,19 +15,23 @@
   bar.appendChild(copyBtn);
   const pre = codeEl.parentElement;
   const ta = document.createElement("textarea"); ta.className = "rn-ta"; ta.spellcheck = false; ta.hidden = true;
-  pre.after(ta);
+  const ed = document.createElement("div"); ed.className = "rn-ed"; ed.hidden = true;
+  const hl = document.createElement("pre"); hl.className = "rn-hl"; hl.setAttribute("aria-hidden", "true");
+  ed.append(hl, ta); ta.hidden = false; pre.after(ed);
+  const paint = () => { hl.innerHTML = window.highlightPython(ta.value) + "\n"; hl.scrollLeft = ta.scrollLeft; };
+  ta.addEventListener("scroll", () => { hl.scrollLeft = ta.scrollLeft; });
   const out = document.createElement("div"); out.className = "rn-out"; out.hidden = true;
   out.innerHTML = '<div class="rn-oh"><span class="rn-dot"></span><b>Your output</b><span class="rn-st"></span><button class="rn-btn rn-x" title="Close">✕</button></div><pre class="rn-pre"></pre>';
-  ta.after(out);
-  const note = document.createElement("div"); note.className = "rn-note"; note.hidden = true; ta.after(note);
+  ed.after(out);
+  const note = document.createElement("div"); note.className = "rn-note"; note.hidden = true; ed.after(note);
   const $ = s => card.querySelector(s), runBtn = $("#rnRun"), editBtn = $("#rnEdit"), resetBtn = $("#rnReset"), oPre = out.querySelector(".rn-pre"), oSt = out.querySelector(".rn-st");
   out.querySelector(".rn-x").onclick = () => { out.hidden = true; };
 
   let original = "", editing = false;
-  const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + 4 + "px"; };
+  const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + 4 + "px"; paint(); };
   const missing = src => [...new Set([...src.matchAll(/^\s*(?:from|import)\s+([A-Za-z_][\w]*)/gm)].map(m => m[1]).filter(m => !OK.has(m)))];
   function refresh() {
-    original = codeEl.textContent; editing = false; ta.hidden = true; pre.hidden = false; resetBtn.hidden = true; editBtn.textContent = "Edit"; out.hidden = true;
+    original = codeEl.textContent; editing = false; ed.hidden = true; pre.hidden = false; resetBtn.hidden = true; editBtn.textContent = "Edit"; out.hidden = true;
     const miss = missing(original);
     runBtn.disabled = miss.length > 0;
     runBtn.title = miss.length ? "Needs " + miss.join(", ") + " (not available in the browser)" : "Run this code in your browser";
@@ -39,13 +43,13 @@
 
   editBtn.onclick = () => {
     editing = !editing;
-    if (editing) { if (!ta.value || resetBtn.hidden) ta.value = original; ta.hidden = false; pre.hidden = true; fit(); ta.focus(); editBtn.textContent = "View"; resetBtn.hidden = false; }
-    else { ta.hidden = true; pre.hidden = false; editBtn.textContent = "Edit"; }
+    if (editing) { if (!ta.value || resetBtn.hidden) ta.value = original; ed.hidden = false; pre.hidden = true; fit(); ta.focus(); editBtn.textContent = "View"; resetBtn.hidden = false; }
+    else { ed.hidden = true; pre.hidden = false; editBtn.textContent = "Edit"; }
   };
   resetBtn.onclick = () => { ta.value = original; fit(); };
   ta.addEventListener("input", fit);
   ta.addEventListener("keydown", e => {
-    if (e.key === "Tab") { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText("    ", s, ta.selectionEnd, "end"); }
+    if (e.key === "Tab") { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText("    ", s, ta.selectionEnd, "end"); fit(); }
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); }
   });
 
