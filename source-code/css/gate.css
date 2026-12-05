@@ -160,3 +160,20 @@ body.has-uchip .phead{padding-right:330px!important}
 .g-card::after{content:"";position:absolute;inset:-30px;border-radius:40px;z-index:-1;background:conic-gradient(from var(--gAng),transparent 0deg,transparent 240deg,rgba(123,108,255,.22) 300deg,transparent 360deg);filter:blur(28px);animation:gRot 5s linear infinite;pointer-events:none}
 .grip{fill:none;stroke:currentColor;stroke-width:1.5}
 @media(prefers-reduced-motion:reduce){.g-card::before,.g-card::after{animation:none}}
+/* ---- landing polish ---- */
+#gate{overflow-x:hidden}
+.g-wrap{gap:clamp(48px,6vw,120px)}
+.g-inc{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px;text-align:left}
+.g-inc li{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid rgba(91,140,255,.18);border-radius:12px;background:rgba(10,16,34,.55);font-size:13px;color:#aab4d6;line-height:1.35}
+.g-inc b{color:#eef2ff;font-weight:600}
+.g-inc i{flex:none;min-width:38px;height:30px;padding:0 6px;border-radius:9px;display:grid;place-items:center;font:700 12.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-style:normal;color:#061018}
+.g-inc i.a{background:linear-gradient(135deg,#7da2ff,#b28cff)}.g-inc i.b{background:linear-gradient(135deg,#34d399,#22d3ee)}.g-inc i.c{background:linear-gradient(135deg,#fbbf24,#fb7185)}
+@media(max-height:720px) and (min-width:921px){.g-inc{display:none}}
+/* phones/tablets: sign-in card right under the headline */
+@media(max-width:920px){
+ .g-hero{display:contents}
+ .g-wrap>*,.g-hero>*{min-width:0}
+ .g-brand{order:1}.g-hero h2{order:2;margin:14px 0 4px}.g-lead{order:3;text-align:center}
+ .g-side{order:4}.g-pred{order:5}.g-console{order:6}.g-stats{order:7}
+ .g-wrap{gap:18px}
+}
