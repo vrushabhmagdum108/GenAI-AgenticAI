@@ -70,8 +70,8 @@
       <div class="db-top">${tile("✓", "#16a34a", dn, `of ${tot} lessons done`)}${tile("🔥", "#f97316", st, st === 1 ? "day streak" : "days streak")}${tile("📅", "#0ea5e9", days.size, days.size === 1 ? "day learning" : "days learning")}${tile("★", "#eab308", bmIds.length, bmIds.length === 1 ? "bookmark" : "bookmarks")}</div>
       <div class="db-week"><b>This week</b><div>${wk.join("")}</div></div>
       <h3>Your courses</h3><div class="db-grid">${rows}</div>
-      <h3>Bookmarked lessons</h3>${bmIds.length ? `<div class="db-list">${list(bmIds)}</div>` : '<div class="db-empty"><span>☆</span>Click <b>Save</b> next to Listen on any lesson to bookmark it here.</div>'}
-      <h3>Lessons with your notes</h3>${nIds.length ? `<div class="db-list">${list(nIds, id => notes[id])}</div>` : '<div class="db-empty"><span>✎</span>Write in <b>My notes</b> at the bottom of any lesson — it will show up here.</div>'}`);
+      <h3>Bookmarked lessons</h3>${bmIds.length ? `<div class="db-list">${list(bmIds)}</div>` : '<div class="db-empty"><span>☆</span><p>Click <b>Save</b> next to Listen on any lesson to bookmark it here.</p></div>'}
+      <h3>Lessons with your notes</h3>${nIds.length ? `<div class="db-list">${list(nIds, id => notes[id])}</div>` : '<div class="db-empty"><span>✎</span><p>Write in <b>My notes</b> at the bottom of any lesson — it will show up here.</p></div>'}`);
   }
 
   let GL = null;

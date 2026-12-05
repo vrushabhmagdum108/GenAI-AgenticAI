@@ -642,3 +642,5 @@ body.notes #myNotes{display:block}
 .db-c,.db-t{min-width:0}
 .xpanel:not([hidden])~.uchip,body:has(.xpanel:not([hidden])) .uchip{display:none!important}
 @media(max-width:700px){.xp-in{padding:24px 14px 50px}.xp-x{top:16px;right:14px}.db-head{align-items:flex-start}.db-head h2{font-size:24px}.db-t{padding:12px;gap:10px}.db-ic{width:34px;height:34px;font-size:16px}.db-t b{font-size:20px}}
+
+.db-empty p{margin:0}.db-head{padding-right:72px}
