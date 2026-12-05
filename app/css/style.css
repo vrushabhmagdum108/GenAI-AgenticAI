@@ -540,3 +540,11 @@ body.notes #content>.sec-title,body.notes #cards,body.notes #example,body.notes 
  .anim-card.is-full .srow{grid-template-columns:minmax(70px,22%) 1fr}
  .anim-card.is-full .sv .chip{display:inline-block;margin:2px 4px 2px 0}
 }
+
+/* in-app Projects / Syllabus pages */
+.pageframe{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border:0;z-index:55;background:var(--bg);display:none}
+.pageframe.on{display:block}
+body.pagemode{overflow:hidden}
+body.pagemode .uchip{display:none!important}
+.tracks>button:nth-child(-n+3){grid-column:span 2}
+.tracks>button:nth-child(n+4){grid-column:span 3}
