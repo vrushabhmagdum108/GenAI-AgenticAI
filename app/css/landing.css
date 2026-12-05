@@ -430,3 +430,17 @@ html body #gate.nl [style*="color:#059669"]{color:#34D399!important}html body #g
 html body #gate.nl :is(.st,.feat .gl,.tl,.bt) i[style]{background:rgba(255,255,255,.08)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
 html body #gate.nl svg[stroke="#2563EB"]{stroke:#60A5FA}html body #gate.nl svg[stroke="#7C3AED"]{stroke:#A78BFA}html body #gate.nl svg[stroke="#0D9488"]{stroke:#2DD4BF}html body #gate.nl svg[stroke="#D97706"]{stroke:#FBBF24}html body #gate.nl svg[stroke="#4F46E5"]{stroke:#818CF8}html body #gate.nl svg[stroke="#DB2777"]{stroke:#F472B6}html body #gate.nl svg[stroke="#059669"]{stroke:#34D399}html body #gate.nl svg[stroke="#C026D3"]{stroke:#E879F9}html body #gate.nl svg[stroke="#EA580C"]{stroke:#FB923C}html body #gate.nl svg[stroke="#0284C7"]{stroke:#38BDF8}html body #gate.nl svg[stroke="#F97316"]{stroke:#FDBA74}html body #gate.nl svg[stroke="#EC4899"]{stroke:#F472B6}html body #gate.nl svg[stroke="#10B981"]{stroke:#34D399}html body #gate.nl svg[stroke="#0EA5E9"]{stroke:#38BDF8}
 html body #gate.nl .road .ms i{background:#121833!important;position:relative;z-index:2;box-shadow:0 0 0 4px #0d1226,0 10px 24px rgba(0,0,0,.35)}
+/* animated side gutters (only when there is real empty space) */
+html body #gate.nl .nl-side{display:none}
+@media(min-width:1500px){
+ html body #gate.nl .nl-side{display:block;position:fixed;top:0;bottom:0;width:calc((100vw - 1280px) / 2);z-index:0;pointer-events:none;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+ html body #gate.nl .nl-side.l{left:0}html body #gate.nl .nl-side.r{right:0}
+ html body #gate.nl .nl-side .fl{position:absolute;bottom:-40px;font:600 12px/1 var(--mono);color:var(--c);padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--c) 25%,transparent);white-space:nowrap;animation:aRise linear infinite;opacity:0}
+ @keyframes aRise{0%{transform:translate(0,0);opacity:0}10%{opacity:.85}50%{transform:translate(14px,-55vh)}90%{opacity:.85}100%{transform:translate(-8px,-112vh);opacity:0}}
+ html body #gate.nl .nl-side .stream{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(167,139,250,.35),transparent);overflow:hidden}
+ html body #gate.nl .nl-side .stream::after{content:"";position:absolute;left:-2px;width:5px;height:60px;border-radius:4px;background:linear-gradient(180deg,transparent,#5EEAD4);box-shadow:0 0 12px #5EEAD4;animation:aDrop 4.5s linear infinite}
+ @keyframes aDrop{from{top:-60px}to{top:100%}}
+ html body #gate.nl .nl-side .dot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);animation:aBeat 2.6s ease-out infinite}
+ @keyframes aBeat{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+}
+@media(prefers-reduced-motion:reduce){html body #gate.nl .nl-side{display:none}}
