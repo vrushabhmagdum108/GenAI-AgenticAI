@@ -434,3 +434,33 @@ body.cap #log,body.cap #state{height:260px}
 @media(max-width:360px){.fname{display:none}}
 @media(max-width:900px){.cards{grid-template-columns:1fr!important}}
 @media(max-width:600px){.take{flex-direction:column;align-items:flex-start;gap:10px}.kbd{display:none}}
+/* ---------- animation full screen ---------- */
+.full-btn{margin-left:2px}
+.anim-card.is-full{position:fixed;inset:0;z-index:1000;margin:0;border-radius:0;border:0;display:flex;flex-direction:column;width:100vw;height:100vh;height:100dvh;overflow:hidden;background:var(--panel)}
+.anim-card:fullscreen{background:var(--panel)}
+.anim-card.is-full>.ah{padding-left:24px;padding-right:24px}
+.anim-card.is-full .anim-body{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 380px}
+.anim-card.is-full .stage-wrap{display:flex;flex-direction:column;justify-content:center;min-height:0;overflow:auto}
+.anim-card.is-full .stage-scroll{display:flex;justify-content:center;align-items:center;flex:1;min-height:0}
+.anim-card.is-full #stage{width:100%;height:100%;max-height:calc(100dvh - 250px);min-width:0}
+.anim-card.is-full .side{flex-direction:column!important;min-height:0}
+.anim-card.is-full .side .panel{flex:1;min-height:0;border-left:0!important}
+.anim-card.is-full .panel+.panel{border-top:1px solid var(--line)!important}
+.anim-card.is-full #log,.anim-card.is-full #state{height:auto;flex:1;min-height:0}
+.anim-card.is-full .panel{display:flex;flex-direction:column}
+body.anim-full-open{overflow:hidden}
+body.anim-full-open .uchip{display:none}
+@media(max-width:900px){
+ .full-btn span{display:none}
+ .anim-card.is-full{overflow-y:auto}
+ .anim-card.is-full .anim-body{grid-template-columns:1fr;flex:none}
+ .anim-card.is-full #stage{height:auto;max-height:none;min-width:700px}
+ .anim-card.is-full .stage-scroll{display:block;overflow-x:auto}
+ .anim-card.is-full #log,.anim-card.is-full #state{height:220px;flex:none}
+}
+@media(max-width:900px) and (orientation:landscape){
+ .anim-card.is-full .anim-body{grid-template-columns:minmax(0,1fr) 260px;flex:1}
+ .anim-card.is-full #stage{min-width:0;width:100%;max-height:calc(100dvh - 150px)}
+ .anim-card.is-full .stage-scroll{overflow:visible}
+ .anim-card.is-full .statusbar,.anim-card.is-full .inputs{display:none}
+}
