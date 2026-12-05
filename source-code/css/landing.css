@@ -468,3 +468,12 @@ html body #gate.nl .term-out{min-height:8.6em}
  @keyframes aSig2{from{stroke-dashoffset:234}to{stroke-dashoffset:0}}
 }
 html body #gate.nl .nl-side{display:none!important}
+/* no empty gap under shorter slides */
+@media(min-width:901px){html body #gate.nl .slides{min-height:0!important}}
+/* desktop: project + live-agents cards on top, sign-in card below */
+@media(min-width:901px){html body #gate.nl .nl-right>.pj{order:1}html body #gate.nl .nl-right>.orb{order:2}html body #gate.nl .nl-right>.g-card{order:3}}
+/* slider bar stays in one fixed place; shorter slides spread their content to fill the space (no empty gap) */
+@media(min-width:901px){
+ html body #gate.nl .slide{bottom:0!important;justify-content:space-between}
+ html body #gate.nl .slide>.hero,html body #gate.nl .slide>.m4.drow,html body #gate.nl .slide>.m4.jrow{flex-grow:0}
+}
