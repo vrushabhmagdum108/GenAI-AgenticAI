@@ -58,6 +58,7 @@ function showPage(p){
 }
 function hidePage(){ page=null; document.body.classList.remove('pagemode'); Object.values(frames).forEach(f=>f.classList.remove('on')); }
 window.atlasNav=dest=>{
+  closeMenu();
   if(PAGES[dest]){ showPage(dest); return; }
   if(!TRACKS[dest]) return;
   const was=page; hidePage();
