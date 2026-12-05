@@ -352,3 +352,10 @@ html body #gate.nl{scrollbar-width:none}
 html body #gate.nl::-webkit-scrollbar{display:none}
 @media(min-width:901px){html body #gate.nl .page{padding-top:22px;padding-bottom:6px}}
 @media(min-width:901px){html body #gate.nl .foot{display:none}}
+/* GSAP word reveal */
+html body #gate.nl h1.h{perspective:700px}
+html body #gate.nl h1.h .w{display:inline-block;transform-origin:50% 100%;will-change:transform}
+html body #gate.nl h1.h em{background:none;animation:none;-webkit-text-fill-color:initial}
+html body #gate.nl h1.h em .w{background:var(--hl);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:aShine 7s linear infinite;padding-bottom:.06em}
+html body #gate.nl .g-btn{will-change:transform}
+html body #gate.nl .g-card{transform-style:preserve-3d}
