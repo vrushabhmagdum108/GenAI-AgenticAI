@@ -245,18 +245,6 @@
         <div class="nl-right"><div class="g-card" role="dialog" aria-live="polite"></div><div data-c="projects"></div><div data-c="orbit"></div></div>
         <div class="full" data-c="marquee"></div><div class="full" data-c="foot"></div>
       </div>`;
-      // side gutters: floating tokens and data streams (wide screens only)
-      const TOK = ["embedding", "attention", "tool_call()", "RAG", "LLM", "vector DB", "plan()", "memory", "MCP", "agent", "softmax", "LangGraph", "tokens", "critic ✓", "retrieve", "LoRA", "state", "handoff"];
-      const COLS = ["#5EEAD4", "#A78BFA", "#F472B6", "#60A5FA", "#FBBF24", "#34D399"];
-      ["l", "r"].forEach((side, si) => {
-        const d = document.createElement("div"); d.className = "nl-side " + side; d.setAttribute("aria-hidden", "true");
-        // a small network: pulsing spots joined by lines that carry moving signals
-        const P = Array.from({ length: 9 }, (_, k) => [12 + ((k * 41 + si * 17) % 76), 6 + k * 10.5 + ((k * 13 + si * 7) % 6)]);
-        const E = []; P.forEach((_, k) => { if (k) E.push([k - 1, k]); if (k > 1 && k % 2 === 0) E.push([k - 2, k]); });
-        let h = `<svg viewBox="0 0 100 100" preserveAspectRatio="none">${E.map(([x, y], k) => { const a = `x1="${P[x][0]}" y1="${P[x][1]}" x2="${P[y][0]}" y2="${P[y][1]}" style="--c:${COLS[(k + si) % COLS.length]};animation-delay:${-k * .7}s"`; return `<line class="base" ${a}/><line class="sig" ${a}/>`; }).join("")}</svg>`;
-        P.forEach(([x, y], k) => h += `<b class="dot" style="left:${x}%;top:${y}%;animation-delay:${-k * .6}s;--c:${COLS[(k + si * 2) % COLS.length]}"></b>`);
-        d.innerHTML = h; gate.prepend(d);
-      });
       hydrate(gate);
       slider(gate);
       net(gate.querySelector(".nl-net"));
