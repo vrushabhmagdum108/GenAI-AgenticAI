@@ -527,3 +527,16 @@ body.notes #content>.sec-title,body.notes #cards,body.notes #example,body.notes 
 .pa-plain{--ac:#64748b;--acc:linear-gradient(90deg,#64748b,#94a3b8)}
 .pflow .frow.ar{border:0;background:none;padding:0 14px;font-size:16px;line-height:1}
 .pr-in code{color:#e5e7eb!important;background:rgba(255,255,255,.1)!important}
+/* full screen: keep the diagram at a natural size and give the execution log and state more room */
+@media (min-width:901px){
+ .anim-card.is-full .anim-body{grid-template-columns:minmax(0,1fr) clamp(440px,36vw,640px)}
+ .anim-card.is-full #stage{max-width:1040px;max-height:calc(100dvh - 260px);margin:0 auto}
+ .anim-card.is-full .stage-scroll{padding:8px 12px}
+ .anim-card.is-full #log{font-size:14px;gap:9px;padding:0 18px 14px}
+ .anim-card.is-full #state{padding:0 14px 14px}
+ .anim-card.is-full .side .panel:first-child{flex:1.15}
+}
+@media (min-width:901px){
+ .anim-card.is-full .srow{grid-template-columns:minmax(70px,22%) 1fr}
+ .anim-card.is-full .sv .chip{display:inline-block;margin:2px 4px 2px 0}
+}
