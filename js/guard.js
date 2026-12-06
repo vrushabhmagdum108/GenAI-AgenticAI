@@ -29,7 +29,7 @@
    "Maybe later" brings it back after another 5 minutes. Runs only in the top window, never inside the embedded pages. */
 (function () {
   if (window.top !== window) return;
-  const G = 'atlas_gtime', FIRST = 6 * 60e3, AGAIN = 5 * 60e3;
+  const G = 'atlas_gtime', FIRST = 5 * 60e3, AGAIN = 10 * 60e3;
   const isGuest = () => { try { return !!localStorage.getItem('atlas_guest') && !localStorage.getItem('genai_atlas_ok'); } catch (e) { return false; } };
   const get = k => { try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } };
   const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
