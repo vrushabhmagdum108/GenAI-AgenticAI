@@ -32,18 +32,20 @@
     return Q;
   }
 
+  const G = x => { const m = window.SUMGEN || {}; return typeof x === 'string' && m[x] ? m[x] : x; };
+  const gl = a => a.map(G);
   function summary(t) {
     const S = [], sec = (h, body) => { if (body) S.push(`<div class="iv-s"><h4>${h}</h4>${body}</div>`); };
     const defs = [...(t.definition || []), ...(t.terms || [])];
-    sec('Definitions to remember', defs.length ? `<dl>${defs.map(d => `<dt>${d.term}</dt><dd>${d.text}</dd>`).join('')}</dl>` : '');
-    sec('In simple words', arr(t.explain).length ? ul(arr(t.explain)) : '');
-    sec('Why it is used', arr(t.why).length ? ul(arr(t.why)) : '');
-    (t.traits || []).forEach(g => g.items && g.items.length && sec(g.group ? strip(g.group) : 'Key characteristics', ul(g.items)));
-    if (t.types && t.types.rows) sec('Types / approaches', `<ul>${t.types.rows.map(r => `<li><b>${r[0]}</b> — ${r[1]}${r[3] ? ` <i>(best for: ${r[3]})</i>` : ''}</li>`).join('')}</ul>${t.types.best ? `<p class="iv-best"><b>Best choice:</b> ${t.types.best}</p>` : ''}`);
-    if (t.pros) sec('Advantages vs disadvantages', `<div class="iv-2"><div><b>✓ Advantages</b>${ul(t.pros.adv || [])}</div><div><b>✗ Disadvantages</b>${ul(t.pros.dis || [])}</div></div>`);
-    if (t.deep) sec('How it works step by step — ' + strip(t.deep.title), (t.deep.intro ? `<p>${t.deep.intro}</p>` : '') + `<ol>${t.deep.steps.map(x => `<li>${x}</li>`).join('')}</ol>` + (t.deep.note ? `<p class="iv-best">${t.deep.note}</p>` : ''));
-    if (t.example) sec('Real project example (Smart Loan Approval System)', `<ol>${t.example.map(x => `<li>${x}</li>`).join('')}</ol>` + (t.exp ? ul(t.exp) : ''));
-    if (t.takeaway) sec('Key takeaway', `<p class="iv-take">${t.takeaway}</p>`);
+    sec('Definitions to remember', defs.length ? `<dl>${defs.map(d => `<dt>${d.term}</dt><dd>${G(d.text)}</dd>`).join('')}</dl>` : '');
+    sec('In simple words', arr(t.explain).length ? ul(gl(arr(t.explain))) : '');
+    sec('Why it is used', arr(t.why).length ? ul(gl(arr(t.why))) : '');
+    (t.traits || []).forEach(g => g.items && g.items.length && sec(g.group ? strip(g.group) : 'Key characteristics', ul(gl(g.items))));
+    if (t.types && t.types.rows) sec('Types / approaches', `<ul>${t.types.rows.map(r => `<li><b>${r[0]}</b> — ${G(r[1])}${r[3] ? ` <i>(best for: ${G(r[3])})</i>` : ''}</li>`).join('')}</ul>${t.types.best ? `<p class="iv-best"><b>Best choice:</b> ${G(t.types.best)}</p>` : ''}`);
+    if (t.pros) sec('Advantages vs disadvantages', `<div class="iv-2"><div><b>✓ Advantages</b>${ul(gl(t.pros.adv || []))}</div><div><b>✗ Disadvantages</b>${ul(gl(t.pros.dis || []))}</div></div>`);
+    if (t.deep) sec('How it works step by step — ' + strip(t.deep.title), (t.deep.intro ? `<p>${G(t.deep.intro)}</p>` : '') + `<ol>${t.deep.steps.map(x => `<li>${G(x)}</li>`).join('')}</ol>` + (t.deep.note ? `<p class="iv-best">${G(t.deep.note)}</p>` : ''));
+    if (t.example) sec('Worked example (from the course project)', `<ol>${t.example.map(x => `<li>${x}</li>`).join('')}</ol>` + (t.exp ? ul(t.exp) : ''));
+    if (t.takeaway) sec('Key takeaway', `<p class="iv-take">${G(t.takeaway)}</p>`);
     return S.join('');
   }
 
