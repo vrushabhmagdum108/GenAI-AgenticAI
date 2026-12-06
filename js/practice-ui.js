@@ -107,14 +107,27 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
   }
 
   /* ---------------- browser AI (Chrome / Edge built-in model) ---------------- */
-  let AIok = null;
-  async function aiAvail() { if (AIok !== null) return AIok; try { AIok = !!(self.LanguageModel && (await LanguageModel.availability()) !== 'unavailable'); } catch (e) { AIok = false; } return AIok; }
-  async function aiAsk(prompt, onText) {
-    const s = await LanguageModel.create({ initialPrompts: [{ role: 'system', content: 'You are a patient programming teacher for beginners. Use simple English, short sentences and small examples. Never invent facts about the problem; use only the problem and the code you are given.' }] });
-    try {
-      if (s.promptStreaming) { let acc = ''; for await (const ch of s.promptStreaming(prompt)) { acc = ch.startsWith(acc) ? ch : acc + ch; onText(acc); } return acc; }
-      const r = await s.prompt(prompt); onText(r); return r;
-    } finally { s.destroy && s.destroy(); }
+  let AIok = null, AIkind = '';
+  const has = async n => { try { return !!(self[n] && (await self[n].availability()) !== 'unavailable'); } catch (e) { return false; } };
+  async function aiAvail() {
+    if (AIok !== null) return AIok;
+    AIkind = (await has('LanguageModel')) ? 'lm' : (await has('Writer')) ? 'wr' : (await has('Summarizer')) ? 'sum' : '';
+    return (AIok = !!AIkind);
+  }
+  const TEACH = 'You are a patient programming teacher for beginners. Use simple English, short sentences and small examples. Never invent facts about the problem; use only the problem and code given.';
+  async function stream(it, onText) { let acc = ''; for await (const ch of it) { acc = ch.startsWith(acc) ? ch : acc + ch; onText(acc); } return acc; }
+  async function aiAsk(prompt, onText, raw) {
+    if (AIkind === 'lm') {
+      const s = await LanguageModel.create({ initialPrompts: [{ role: 'system', content: TEACH }] });
+      try { if (s.promptStreaming) return await stream(s.promptStreaming(prompt), onText); const r = await s.prompt(prompt); onText(r); return r; } finally { s.destroy && s.destroy(); }
+    }
+    if (AIkind === 'wr') {
+      const w = await Writer.create({ tone: 'neutral', format: 'markdown', length: 'medium', sharedContext: TEACH });
+      try { if (w.writeStreaming) return await stream(w.writeStreaming(prompt), onText); const r = await w.write(prompt); onText(r); return r; } finally { w.destroy && w.destroy(); }
+    }
+    // Summarizer only (e.g. some Edge versions): summarise the problem + code as key points
+    const sm = await Summarizer.create({ type: 'key-points', format: 'markdown', length: 'long', sharedContext: 'A beginner wants to understand this programming problem and code. Explain what the code does, step by step, in simple words.' });
+    try { const txt = raw || prompt; if (sm.summarizeStreaming) return await stream(sm.summarizeStreaming(txt), onText); const r = await sm.summarize(txt); onText(r); return r; } finally { sm.destroy && sm.destroy(); }
   }
 
   /* ---------------- views ---------------- */
@@ -229,14 +242,14 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
     }
     $('#cpRun').onclick = () => go(false); $('#cpChk').onclick = () => go(true);
     aiAvail().then(ok => {
-      if (!$('#cpAI')) return; if (!ok) { $('#cpAI').hidden = true; $('#cpAIT').innerHTML = 'Your browser\'s built-in AI is not available here. It works in recent <b>Google Chrome</b> or <b>Microsoft Edge</b> on a computer.'; return; }
+      if (!$('#cpAI')) return; if (!ok) { $('#cpAI').hidden = true; $('#cpAIT').innerHTML = 'Your browser\'s built-in AI is not available here. It works in recent <b>Google Chrome</b> or <b>Microsoft Edge</b> on a computer. In Edge, open <code>edge://flags</code>, turn on <b>Prompt API for Phi mini</b>, restart Edge and come back.'; return; }
       $('#cpAI').onclick = async e => {
         const b = e.target.closest('[data-m]'); if (!b) return; const t = $('#cpAIT'); $('#cpAI').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); t.className = 'busy'; t.innerHTML = '<span class="cp-spin"></span> Thinking…';
         const L = LANGS.find(x => x[0] === lang)[1], code = ta.value, ex = p.ex[0];
         const prompt = { explain: `Problem: ${p.q}\n\nHere is a ${L} solution:\n${code}\n\nExplain what this code does, part by part, in simple words for a beginner. If the code is still the empty template, explain the approach in plain words instead (no full code). Format: use short headings starting with ### , bullet points with - , **bold** for key words, and put code in \`\`\` blocks. Keep it short.`,
           steps: `Problem: ${p.q}\nExample input: ${ex[0]} (expected output ${ex[1]}).\n\nHere is a ${L} solution:\n${code}\n\nWalk through the code step by step with the example input. Show how the important variables change at each step in a short list. If the code is the empty template, walk through the idea instead. Format: use short headings starting with ### , bullet points with - , **bold** for key words, and put code in \`\`\` blocks. Keep it short.`,
           alt: `Problem: ${p.q}\n\nShow a different, simple way to solve it in ${L} (different from this one):\n${C.solution(lang, p)}\n\nGive the code first, then explain it in 3-5 short bullet points and say which approach is better and why. Format: use short headings starting with ### , bullet points with - , **bold** for key words, and put code in \`\`\` blocks. Keep it short.` }[b.dataset.m];
-        try { await aiAsk(prompt, txt => { t.className = ''; t.innerHTML = md(txt); }); }
+        try { await aiAsk(prompt, txt => { t.className = ''; t.innerHTML = md(txt); }, `Problem: ${p.q}\n\n${L} code:\n${code}`); }
         catch (err) { t.className = 'err'; t.textContent = 'Your browser\'s AI assistant is still getting ready. Please try again in a minute.'; }
       };
     });
