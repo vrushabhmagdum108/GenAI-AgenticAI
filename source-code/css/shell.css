@@ -82,3 +82,5 @@ html:is([data-theme="breeze"],[data-theme="mint"],[data-theme="cream"],[data-the
 .xs-ctl button{font:600 11.5px var(--xs-sans);color:var(--xs-muted);background:transparent;border:1px solid var(--xs-line2);border-radius:8px;padding:4px 10px;cursor:pointer}
 .xs-ctl button:hover{color:var(--xs-text)}
 .xs .xs-ctl+.xs-ctl{display:none}
+
+.xs-tracks a:nth-child(n+4){grid-column:span 2}
