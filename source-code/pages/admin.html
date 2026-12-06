@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin — GenAI Atlas</title>
-<script>(function(){var V="1796535041";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd")!==t){sessionStorage.setItem("atlas_upd",t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var V="1796535229";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd")!==t){sessionStorage.setItem("atlas_upd",t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
 <style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}</style><link rel="prefetch" href="../syllabus.html"><link rel="prefetch" href="../projects.html"><link rel="prefetch" href="../../index.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <script>try{if(!localStorage.getItem("genai_atlas_ok")||Date.now()-(+localStorage.getItem("genai_atlas_last")||0)>36e5)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
@@ -63,6 +63,15 @@ h1{font-size:32px;line-height:1.1;margin:6px 0 8px;letter-spacing:-.3px}
 .fbl{display:flex;flex-direction:column;gap:8px}.fbr{display:flex;gap:12px;border:1px solid var(--line,#2b3a68);border-radius:12px;padding:10px 14px;font-size:14px}.fbr p{margin:4px 0;color:var(--text)}.fbr small{color:var(--muted);font-size:12px}.fv{font-size:18px}
 .pg small{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}
 @media(max-width:800px){.ins{grid-template-columns:1fr}}
+.usel{font-size:14px;font-weight:600;color:var(--muted);margin-left:10px}.usel select{margin-left:6px;font:600 14px var(--sans);padding:6px 10px;border-radius:9px;border:1px solid var(--line,#2b3a68);background:var(--panel,transparent);color:var(--text)}
+.sx{display:block;font-size:12px;color:var(--muted);margin-top:2px}.stat b.sm{font-size:15px;line-height:1.4}
+.uhead{display:flex;align-items:center;gap:12px;margin:0 0 14px}.uhead img,.uhead .ua{width:42px;height:42px;border-radius:50%}.uhead .ua{display:grid;place-items:center;background:#7c3aed;color:#fff;font-weight:800}
+.uhead b{display:block;font-size:16px}.uhead span{font-size:13px;color:var(--muted)}.uhead .tb{margin-left:auto}
+.ucs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.uc{border:1px solid var(--line,#2b3a68);border-radius:14px;padding:12px 14px}.uc-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.uc .bar{height:6px;border-radius:4px;background:color-mix(in srgb,var(--muted) 20%,transparent);overflow:hidden}.uc .bar i{display:block;height:100%;background:#7c3aed}.uc small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.strip-c{margin-top:14px}.strip{display:flex;gap:4px;flex-wrap:wrap}.strip i{width:16px;height:16px;border-radius:4px;background:color-mix(in srgb,var(--muted) 18%,transparent)}.strip i.on{background:#16a34a}
+.ins-l.sc{max-height:260px;overflow:auto}.ins-c h3 small{font-size:12px;color:var(--muted);font-weight:600;margin-left:6px}.va{margin-right:6px;font-size:12.5px!important}
+@media(max-width:800px){.ucs{grid-template-columns:1fr}}
 </style>
 <script>window.XS={tab:"",course:"Course: <b>Admin</b> · access requests",nav:[{group:'Admin',tag:'A',items:[{label:'Access requests',href:'admin.html',on:true}]}]};</script>
 <script>try{var t=localStorage.getItem("genai_theme");if(t&&t!=="midnight")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../css/themes.css?v=46"><script src="../js/theme.js?v=40"></script>
@@ -83,11 +92,30 @@ const TOTAL = ["genai", "agentic", "python"].reduce((s, k) => s + ((TR[k] && TR[
 const title = id => { const m = String(id).match(/^(lg|py|t)(\d+)$/); if (!m) return esc(id); const k = PREF[m[1]], t = TR[k] && TR[k].topics[+m[2] - 1]; return `<i class="tk ${k}">${LB[k]}</i> ${t ? esc((t.badge ? t.badge + " " : "") + t.title) : esc(id)}`; };
 const dkey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const streak = days => { const s = new Set(days || []); let n = 0; const d = new Date(); if (!s.has(dkey(d))) d.setDate(d.getDate() - 1); while (s.has(dkey(d))) { n++; d.setDate(d.getDate() - 1); } return n; };
-let progD = {}, ann = null, annMsg = "";
+let progD = {}, ann = null, annMsg = "", selUid = "";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = t => t && t.toDate ? t.toDate().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "—";
 let users = [], prog = {}, filter = "pending", me = null;
 const app = document.getElementById("app");
+function userView(uid) {
+  const p = progD[uid] || {}, u = users.find(x => x.id === uid) || {}, done = Object.keys(p.done || {}), days = new Set(p.days || []);
+  const per = ["genai", "agentic", "python"].map(k => { const pre = { genai: "t", agentic: "lg", python: "py" }[k], all = (TR[k] && TR[k].topics.length) || 0, d = done.filter(id => new RegExp("^" + pre + "\\d+$").test(id)).length, l = (p.last || {})[k];
+    return `<div class="uc"><div class="uc-h"><i class="tk ${k}">${LB[k]}</i><b>${all ? Math.round(d / all * 100) : 0}%</b></div><div class="bar"><i style="width:${all ? d / all * 100 : 0}%"></i></div><small>${d} / ${all} lessons${l ? ` · on: ${title(pre + l).replace(/<i[^>]*>[^<]*<\/i>\s*/, "")}` : ""}</small></div>`; }).join("");
+  const strip = []; for (let k = 29; k >= 0; k--) { const d = new Date(); d.setDate(d.getDate() - k); strip.push(`<i class="${days.has(dkey(d)) ? "on" : ""}" title="${dkey(d)}"></i>`); }
+  const fbs = Object.entries(p.fb || {}).filter(([, f]) => f && (f.v || f.m)).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+  const lastL = Object.entries(p.last || {}).map(([k, n]) => [{ genai: "t", agentic: "lg", python: "py" }[k] + n, ""]);
+  return `<div class="uhead">${u.photo ? `<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">` : `<span class="ua">${esc((u.name || u.email || "?")[0].toUpperCase())}</span>`}<div><b>${esc(u.name || "—")}</b><span>${esc(u.email || "")}</span></div><button class="tb" id="anaAll">← All users</button></div>
+  <div class="stats"><div class="stat a"><small>Completion</small><b>${(done.length / TOTAL * 100).toFixed(1)}%</b><span class="sx">${done.length} / ${TOTAL} lessons</span></div>
+    <div class="stat p"><small>Current streak</small><b>${streak(p.days)}</b><span class="sx">days in a row</span></div>
+    <div class="stat"><small>Days active</small><b>${days.size}</b><span class="sx">total</span></div>
+    <div class="stat"><small>Last active</small><b class="sm">${fmt(p.updatedAt || u.lastSeen)}</b></div></div>
+  <div class="ucs">${per}</div>
+  <div class="ins-c strip-c"><h3>Activity · last 30 days</h3><div class="strip">${strip.join("")}</div></div>
+  <div class="ins"><div class="ins-c"><h3>Lessons completed <small>${done.length}</small></h3>${done.length ? `<ol class="ins-l sc">${done.map(id => `<li><span>${title(id)}</span></li>`).join("")}</ol>` : '<p class="ins-e">None yet.</p>'}</div>
+    <div class="ins-c"><h3>Where they stopped</h3>${lastL.length ? `<ol class="ins-l">${lastL.map(([id]) => `<li><span>${title(id)}</span></li>`).join("")}</ol>` : '<p class="ins-e">No data yet.</p>'}
+      <h3 style="margin-top:14px">Engagement</h3><p class="ins-n">★ ${Object.keys(p.bm || {}).length} bookmark${Object.keys(p.bm || {}).length === 1 ? "" : "s"} · ✎ notes on ${Object.keys(p.notes || {}).length} lesson${Object.keys(p.notes || {}).length === 1 ? "" : "s"}</p></div></div>
+  <div class="ins-c" style="margin-top:14px"><h3>Their feedback <small>${fbs.length}</small></h3>${fbs.length ? fbs.map(([id, f]) => `<div class="fbr"><span class="fv">${f.v === 1 ? "👍" : f.v === -1 ? "👎" : "⚑"}</span><div><div>${title(id)}</div>${f.m ? `<p>${esc(f.m)}</p>` : ""}</div></div>`).join("") : '<p class="ins-e">No feedback yet.</p>'}</div>`;
+}
 function insights() {
   const P = Object.values(progD), today = dkey(new Date()), wk = new Set(); for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); wk.add(dkey(d)); }
   const act1 = P.filter(p => (p.days || []).includes(today)).length, act7 = P.filter(p => (p.days || []).some(x => wk.has(x))).length;
@@ -103,9 +131,10 @@ function insights() {
   const li = (arr, unit) => arr.length ? `<ol class="ins-l">${arr.map(([id, n]) => `<li><span>${title(id)}</span><b>${n} ${n === 1 ? unit.replace(/s$/, "") : unit}</b></li>`).join("")}</ol>` : '<p class="ins-e">No data yet.</p>';
   return `<h2 class="sec">Announcement</h2><div class="ann"><textarea id="annT" rows="2" maxlength="300" placeholder="e.g. New module added: Deployment! (shown at the top of every lesson for signed-in users)">${esc(ann && ann.on ? ann.text : "")}</textarea>
     <div><button class="ok" id="annPub">Publish</button><button class="no" id="annOff" ${ann && ann.on ? "" : "disabled"}>Remove</button><span class="ann-st">${annMsg || (ann && ann.on ? "Live now" : "Nothing published")}</span></div></div>
-  <h2 class="sec">Analytics</h2><div class="stats"><div class="stat a"><small>Active today</small><b>${act1}</b></div><div class="stat"><small>Active in last 7 days</small><b>${act7}</b></div>
-    <div class="stat p"><small>Lessons completed (all users)</small><b>${totDone}</b></div><div class="stat"><small>Average completion</small><b>${P.length ? Math.round(totDone / P.length / TOTAL * 100) : 0}%</b></div></div>
-  <div class="ins"><div class="ins-c"><h3>Most completed lessons</h3>${li(top, "users")}</div><div class="ins-c"><h3>Where people stop</h3><p class="ins-n">The lesson each user last opened in a course</p>${li(stops, "users")}</div></div>
+  <h2 class="sec" id="anaTop">Analytics <label class="usel">for <select id="anaSel"><option value="">All users</option>${users.filter(u => progD[u.id]).map(u => `<option value="${u.id}" ${selUid === u.id ? "selected" : ""}>${esc(u.name || u.email)}</option>`).join("")}</select></label></h2>
+  ${selUid && progD[selUid] ? userView(selUid) : `  <div class="stats"><div class="stat a"><small>Active today</small><b>${act1}</b></div><div class="stat"><small>Active in last 7 days</small><b>${act7}</b></div>
+    <div class="stat p"><small>Lessons completed (all users)</small><b>${totDone}</b></div><div class="stat"><small>Average completion</small><b>${P.length ? (totDone / P.length / TOTAL * 100).toFixed(1) : 0}%</b><span class="sx">≈ ${P.length ? (totDone / P.length).toFixed(1) : 0} lessons per user</span><b hidden></b></div></div>
+  <div class="ins"><div class="ins-c"><h3>Most completed lessons</h3>${li(top, "users")}</div><div class="ins-c"><h3>Where people stop</h3><p class="ins-n">The lesson each user last opened in a course</p>${li(stops, "users")}</div></div>`}
   <h2 class="sec">Lesson feedback <small>👍 ${up} · 👎 ${down} · ${fb.filter(f => f.m).length} reports</small></h2>
   ${fb.length ? `<div class="fbl">${fb.slice(0, 30).map(f => `<div class="fbr"><span class="fv">${f.v === 1 ? "👍" : f.v === -1 ? "👎" : "⚑"}</span><div><div>${title(f.id)}</div>${f.m ? `<p>${esc(f.m)}</p>` : ""}<small>${esc(em[f.uid] || "User")} · ${f.ts ? new Date(f.ts).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : ""}</small></div></div>`).join("")}</div>` : '<p class="ins-e">No feedback yet.</p>'}
   <h2 class="sec">Users</h2>`;
@@ -130,10 +159,13 @@ function renderX() {
     <span class="st ${esc(u.status)}">${u.status === "pending" ? "Awaiting" : u.status === "rejected" && u.revoked ? "Revoked" : esc(u.status)}</span>
     <span class="dt">${fmt(u.requestedAt)}<br>Last seen: ${fmt(u.lastSeen)}</span>
     <div class="pg"><b>${Math.round(n / TOTAL * 100)}%</b> · ${n} / ${TOTAL} lessons<div class="bar"><i style="width:${Math.round(n / TOTAL * 100)}%"></i></div><small>🔥 ${streak((progD[u.id] || {}).days)}-day streak · active ${fmt((progD[u.id] || {}).updatedAt || u.lastSeen)}</small></div>
-    <div class="act">${self ? '<span class="you">You (owner)</span>' : (u.status !== "approved" ? `<button class="ok" data-a="approved" data-id="${u.id}">${u.status === "rejected" ? (u.revoked ? "Restore access" : "Approve now") : "Approve"}</button>` : "") + (u.status === "approved" ? `<button class="no" data-a="revoke" data-id="${u.id}">Revoke access</button>` : u.status === "pending" ? `<button class="no" data-a="rejected" data-id="${u.id}">Reject</button>` : "")}</div></div>`; }).join("") || `<div class="empty">No users here.</div>`}</div>`;
+    <div class="act">${progD[u.id] ? `<button class="tb va" data-va="${u.id}">View analytics</button>` : ""}${self ? '<span class="you">You (owner)</span>' : (u.status !== "approved" ? `<button class="ok" data-a="approved" data-id="${u.id}">${u.status === "rejected" ? (u.revoked ? "Restore access" : "Approve now") : "Approve"}</button>` : "") + (u.status === "approved" ? `<button class="no" data-a="revoke" data-id="${u.id}">Revoke access</button>` : u.status === "pending" ? `<button class="no" data-a="rejected" data-id="${u.id}">Reject</button>` : "")}</div></div>`; }).join("") || `<div class="empty">No users here.</div>`}</div>`;
   app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
   const pub = async on => { const t = (document.getElementById("annT").value || "").trim(); if (on && !t) { annMsg = "Write a message first."; return render(); }
     annMsg = "Saving…"; render(); try { await setDoc(doc(db, "config", "announce"), { text: on ? t : "", on, ts: Date.now() }); annMsg = on ? "Published ✓" : "Removed ✓"; } catch (e) { annMsg = "Could not save — paste the new Firestore rules (see SETUP.txt)."; } render(); };
+  const as = document.getElementById("anaSel"); if (as) as.onchange = () => { selUid = as.value; render(); };
+  const aa = document.getElementById("anaAll"); if (aa) aa.onclick = () => { selUid = ""; render(); };
+  app.querySelectorAll("[data-va]").forEach(b => b.onclick = () => { selUid = b.dataset.va; render(); document.getElementById("anaTop").scrollIntoView({ behavior: "smooth" }); });
   document.getElementById("annPub").onclick = () => pub(true); document.getElementById("annOff").onclick = () => pub(false);
   app.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => {
     const act = b.dataset.a;
