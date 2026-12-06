@@ -50,7 +50,7 @@
     };
     step();
   };
-  const STATS = [["385", "topics", "book", "#7C3AED", "#EDE9FE"], ["3", "courses", "layers", "#0EA5E9", "#E0F2FE"], ["4", "live projects", "rocket", "#DB2777", "#FCE7F3"], ["220", "Python examples", "code", "#EA580C", "#FFEDD5"]];
+  const STATS = [["385", "topics", "book", "#7C3AED", "#EDE9FE"], ["3", "courses", "layers", "#0EA5E9", "#E0F2FE"], ["8", "live projects", "rocket", "#DB2777", "#FCE7F3"], ["220", "Python examples", "code", "#EA580C", "#FFEDD5"]];
   C.stats = el => { el.classList.add("stats"); el.innerHTML = STATS.map(([b, s, n, c, bg]) => `<div class="gl st hov"><i style="background:${bg}">${ic(n, c)}</i><div><b>${b}</b><span>${s}</span></div></div>`).join(""); };
   const PROJ = [["AML Investigation &amp; SAR Copilot", "Banking · Financial crime compliance", "bank"], ["Cyber Threat Intelligence", "Cybersecurity · Vulnerability prioritisation", "lock"],
     ["M&amp;A Due Diligence Assistant", "Finance · Legal", "brief"], ["IT Helpdesk Resolution Agent", "IT operations · Service desk", "chat"]];
