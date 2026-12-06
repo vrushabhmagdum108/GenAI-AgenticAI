@@ -35,6 +35,8 @@
   const G = x => { const m = window.SUMGEN || {}; return typeof x === 'string' && m[x] ? m[x] : x; };
   const gl = a => a.map(G);
   function summaryN(t, n) {
+    const d0 = t.definition && t.definition[0] && t.definition[0].text;
+    if (n.p && d0) n = Object.assign({}, n, { p: [[d0].concat(n.p[0].slice(1))].concat(n.p.slice(1)) });
     if (n.p) return `<ol class="iv-3">${n.p.map(x => `<li><b>${x[0]}</b>${x.length > 1 ? `<ul class="iv-sub">${x.slice(1).map(y => `<li>${y}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ol>` + (n.ex ? `<p class="iv-exl"><b>Examples:</b> ${n.ex}</p>` : '');
     if (n.pts) return `<ol class="iv-3">${n.pts.map(x => `<li>${x}</li>`).join('')}</ol>`;
     const li = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
