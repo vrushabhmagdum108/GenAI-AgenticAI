@@ -180,6 +180,7 @@ function go(n){
   $('#fname').textContent=t.capstone?'loan_approval_system.py':'example.py';
   $('#takeaway').textContent=t.takeaway;
   }
+  if(window.IVPrep) window.IVPrep(NOTES?null:t);
   const prev=TOPICS[n-2], next=TOPICS[n];
   $('#doneSlot').innerHTML=`<div class="donecard" id="doneCard"><span class="dci"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div><b></b><p></p></div><button class="dcb"><span></span></button></div>`;
   $('#doneCard').querySelector('.dcb').onclick=()=>setDone(current,!isDone(current));
