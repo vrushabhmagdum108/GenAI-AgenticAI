@@ -140,23 +140,19 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
       <div class="cp-solbox" id="cpSol" hidden></div>
     </section>
     <section class="cp-ed card">
-      <div class="cp-tabs">${LANGS.map(([k, n]) => `<button data-l="${k}" class="${k === lang ? 'on' : ''}">${n}</button>`).join('')}<span></span><button class="cp-sbtn" id="cpShow">Show solution</button></div>
-      <div class="cp-edw"><pre class="cp-hl" aria-hidden="true"></pre><textarea class="cp-ta" spellcheck="false" aria-label="Code editor"></textarea></div>
-      <div class="cp-act"><button class="cp-run" id="cpRun">▶ Run</button><button class="cp-chk" id="cpChk">✓ Check my answer</button><button id="cpReset">Reset</button><span></span><span class="cp-ai" id="cpAI" hidden><button data-m="explain">✨ Explain my code</button><button data-m="steps">✨ Step by step</button><button data-m="alt">✨ Another way</button></span></div>
+      <div class="cp-tabs">${LANGS.map(([k, n]) => `<button data-l="${k}" class="${k === lang ? 'on' : ''}">${n}</button>`).join('')}<span></span><button id="cpReset" title="Reset to the starting template">↺ Reset</button><button class="cp-sbtn" id="cpShow">Show solution</button></div>
+      <div class="cp-edw" id="cpEd"></div>
+      <div class="cp-act"><span class="cp-ai" id="cpAI" hidden><button data-m="explain">✨ Explain</button><button data-m="steps">✨ Step by step</button><button data-m="alt">✨ Another way</button></span><span></span><button class="cp-run" id="cpRun" title="Ctrl + Enter">▶ Run</button><button class="cp-chk" id="cpChk">✓ Submit</button></div>
+      <div class="cp-con">
       <div class="cp-out" id="cpOut" hidden><div class="cp-oh"><b id="cpOT">Output</b><span id="cpSt"></span></div><pre id="cpPre"></pre><div id="cpRes"></div></div>
-      <div class="cp-aibox" id="cpAIB" hidden><div class="cp-oh"><b>✨ AI explanation</b><small>made by your browser's built-in AI from this problem and your code</small><button class="cp-x" id="cpAIX">✕</button></div><div id="cpAIT"></div></div>
-      <p class="cp-note">Ctrl + Enter runs your code. Your code is saved in this browser. The first Java or C# run downloads the compiler once (Java ≈ 8 MB, C# ≈ 30 MB).</p>
+      <div class="cp-aibox" id="cpAIB" hidden><div class="cp-oh"><b>✨ AI explanation</b><small>made by your browser's built-in AI</small><button class="cp-x" id="cpAIX">✕</button></div><div id="cpAIT"></div></div>
+      </div>
+      <p class="cp-note">Suggestions appear as you type (Ctrl + Space to open them). Ctrl + Enter runs. Your code is saved in this browser. First Java / C# run downloads the compiler once.</p>
     </section></div>`;
-    const ta = $('.cp-ta'), hlb = $('.cp-hl'), out = $('#cpOut'), pre = $('#cpPre'), st = $('#cpSt'), res = $('#cpRes');
-    const paint = () => { hlb.innerHTML = hl(ta.value, lang) + '\n'; hlb.scrollTop = ta.scrollTop; hlb.scrollLeft = ta.scrollLeft; };
-    const load = () => { ta.value = getCode(p, lang); paint(); $('#cpSol').hidden = true; };
-    load();
-    ta.addEventListener('input', () => { setCode(p, lang, ta.value); paint(); });
-    ta.addEventListener('scroll', () => { hlb.scrollTop = ta.scrollTop; hlb.scrollLeft = ta.scrollLeft; });
-    ta.addEventListener('keydown', e => {
-      if (e.key === 'Tab') { e.preventDefault(); const s = ta.selectionStart, en = ta.selectionEnd; ta.setRangeText('    ', s, en, 'end'); ta.dispatchEvent(new Event('input')); }
-      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(false); }
-    });
+    const out = $('#cpOut'), pre = $('#cpPre'), st = $('#cpSt'), res = $('#cpRes');
+    const ed = window.CM.create($('#cpEd'), { doc: getCode(p, lang), lang, onChange: v => setCode(p, lang, v), onRun: () => go(false) });
+    const ta = { get value() { return ed.value; }, set value(v) { ed.value = v; }, dispatchEvent() {} };
+    const load = () => { ed.setLang(lang); ed.value = getCode(p, lang); $('#cpSol').hidden = true; };
     $('.cp-tabs').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('cp_lang', lang); } catch (x) {} $('.cp-tabs').querySelectorAll('[data-l]').forEach(x => x.classList.toggle('on', x === b)); load(); out.hidden = true; };
     $('#cpReset').onclick = () => { if (!confirm('Reset your code to the starting template?')) return; try { localStorage.removeItem(codeKey(p.id, lang)); } catch (e) {} load(); };
     $('#cpShow').onclick = () => {
