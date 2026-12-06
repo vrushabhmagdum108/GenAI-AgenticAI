@@ -700,3 +700,10 @@ html:not([data-acc=full]) #fbBox,body.lockv #fbBox,body.lockv #aiBox,body.lockv 
 .mm-ar{align-self:center;font-style:normal;font-weight:800;color:var(--muted)}
 .mm-leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:12.5px;color:var(--muted)}.mm-leg .done{color:#16a34a}.mm-leg .cur{color:#d97706}
 @media(max-width:700px){.mm-n{width:100%}.mm-ar{transform:rotate(90deg);margin:0 auto}}
+
+.ai-acts[hidden],.ai-prev[hidden]{display:none!important}
+.ai-out.busy{display:flex;align-items:center;gap:10px}
+.ai-spin{width:16px;height:16px;flex:none;border-radius:50%;border:2.5px solid color-mix(in srgb,#7c3aed 25%,transparent);border-top-color:#7c3aed;animation:aispin .8s linear infinite}
+@keyframes aispin{to{transform:rotate(360deg)}}
+.ai-out.typing::after{content:"▍";color:#7c3aed;animation:aiblink 1s steps(2) infinite}@keyframes aiblink{50%{opacity:0}}
+.ai-tabs button:disabled,.ai-bar>button:disabled{opacity:.55;cursor:wait}

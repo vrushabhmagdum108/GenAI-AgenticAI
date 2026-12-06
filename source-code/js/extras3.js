@@ -31,17 +31,33 @@
     return AI;
   }
   const ONLY = "Use ONLY the text given below. Do not add facts, examples or opinions that are not in it. If something is not in the text, leave it out.";
-  async function aiRun(mode, text) {
+  const monitor = on => ({ monitor(m) { m.addEventListener("downloadprogress", e => on && on("dl", Math.round((e.loaded || 0) * 100))); } });
+  async function drain(stream, on) { let acc = ""; for await (const ch of stream) { acc = ch.startsWith(acc) ? ch : acc + ch; on && on("text", acc); } return acc; }
+  async function aiRun(mode, text, on) {
     const a = await aiCheck(); text = text.slice(0, 9000);
     if ((mode === "points" || mode === "line") && a.sum) {
-      const s = await Summarizer.create({ type: mode === "line" ? "tldr" : "key-points", length: mode === "line" ? "short" : "medium", format: "plain-text", sharedContext: "A lesson from an AI course. " + ONLY });
-      try { return await s.summarize(text); } finally { s.destroy && s.destroy(); }
+      const s = await Summarizer.create({ type: mode === "line" ? "tldr" : "key-points", length: mode === "line" ? "short" : "medium", format: "plain-text", sharedContext: "A lesson from an AI course. " + ONLY, ...monitor(on) });
+      on && on("think");
+      try { return s.summarizeStreaming ? await drain(s.summarizeStreaming(text), on) : await s.summarize(text); } finally { s.destroy && s.destroy(); }
     }
     if (!a.lm) throw new Error("no-ai");
     const task = { points: "Summarise the text as 4-7 short bullet points starting with '• '.", line: "Summarise the text in ONE short sentence.",
       simple: "Explain the text in very simple words for a complete beginner, in 4-6 short sentences.", clear: "Rewrite these personal notes so they are clear and well organised as short bullet points starting with '• '. Keep every point, fix grammar, add nothing new." }[mode];
-    const s = await LanguageModel.create({ initialPrompts: [{ role: "system", content: "You help learners. " + ONLY }] });
-    try { return await s.prompt(task + "\n\nTEXT:\n" + text); } finally { s.destroy && s.destroy(); }
+    const s = await LanguageModel.create({ initialPrompts: [{ role: "system", content: "You help learners. " + ONLY }], ...monitor(on) });
+    on && on("think");
+    try { const q = task + "\n\nTEXT:\n" + text; return s.promptStreaming ? await drain(s.promptStreaming(q), on) : await s.prompt(q); } finally { s.destroy && s.destroy(); }
+  }
+  /* live status while the browser AI works: spinner, phase, seconds, streamed text */
+  function runUI(out, label) {
+    const t0 = Date.now(); let phase = label, got = false;
+    out.className = "ai-out busy"; out.innerHTML = `<span class="ai-spin"></span><span class="ai-ph"></span>`;
+    const ph = out.querySelector(".ai-ph");
+    const tick = () => { if (got) return; const sec = Math.round((Date.now() - t0) / 1000); ph.textContent = phase + (sec > 1 ? ` · ${sec}s` : "") + (sec > 25 ? " — the first run can take a minute" : ""); };
+    tick(); const iv = setInterval(tick, 1000);
+    return { on(k, v) { if (k === "dl") { phase = `Downloading the AI model to your browser (one time) … ${v}%`; tick(); }
+                       else if (k === "think") { phase = "Writing the summary"; tick(); }
+                       else if (k === "text" && v) { got = true; out.className = "ai-out typing"; out.textContent = v; } },
+             end() { clearInterval(iv); out.classList.remove("typing"); } };
   }
   const lessonText = () => { const c = $("#content").cloneNode(true); c.querySelectorAll("#accBar,#annBar,#lockWall,#myNotes,#fbBox,#aiBox,#doneSlot,.anim-card,button,.ai-bar,script,style").forEach(e => e.remove()); return c.innerText.replace(/\n{3,}/g, "\n\n").trim(); };
 
@@ -61,9 +77,13 @@
           <div class="ai-acts" hidden><button type="button" class="ai-copy">Copy</button>${full() ? '<button type="button" class="ai-note">Add to My notes</button>' : ""}</div>`;
         $("#topicHead").after(box);
         const out = box.querySelector(".ai-out"), acts = box.querySelector(".ai-acts");
-        const go = async m => { box.querySelectorAll(".ai-tabs button").forEach(x => x.classList.toggle("on", x.dataset.m === m)); out.className = "ai-out busy"; out.textContent = "Reading this lesson…"; acts.hidden = true;
-          try { const r = await aiRun(m, lessonText()); out.className = "ai-out"; out.textContent = r.trim(); acts.hidden = false; }
-          catch (e) { out.className = "ai-out err"; out.textContent = "Your browser's AI could not finish. If it is still downloading the model, try again in a minute."; } };
+        let busy = false;
+        const go = async m => { if (busy) return; busy = true; const tabs = box.querySelectorAll(".ai-tabs button");
+          tabs.forEach(x => { x.classList.toggle("on", x.dataset.m === m); x.disabled = true; }); acts.hidden = true;
+          const ui = runUI(out, "Reading this lesson");
+          try { const r = await aiRun(m, lessonText(), ui.on); ui.end(); out.className = "ai-out"; out.textContent = r.trim(); acts.hidden = false; }
+          catch (e) { ui.end(); out.className = "ai-out err"; out.textContent = "Your browser's AI could not finish. If it is still downloading the model, try again in a minute."; }
+          busy = false; tabs.forEach(x => x.disabled = false); };
         box.querySelectorAll(".ai-tabs button").forEach(x => x.onclick = () => go(x.dataset.m));
         box.querySelector(".ai-x").onclick = () => box.remove();
         box.querySelector(".ai-copy").onclick = e => { navigator.clipboard && navigator.clipboard.writeText(out.textContent); e.target.textContent = "Copied ✓"; };
@@ -92,9 +112,11 @@
         const ta = box.querySelector("textarea"), t = ta ? ta.value.trim() : "";
         prev.hidden = false; prev.querySelector(".ai-acts").hidden = true;
         if (t.length < 20) { out.className = "ai-out err"; out.textContent = "Write a few lines of notes first."; return; }
-        out.className = "ai-out busy"; out.textContent = "Working on your notes…";
-        try { out.textContent = (await aiRun(b.dataset.m, t)).trim(); out.className = "ai-out"; prev.querySelector(".ai-acts").hidden = false; }
-        catch (e) { out.className = "ai-out err"; out.textContent = "Your browser's AI could not finish. Try again in a minute."; }
+        const btns = bar.querySelectorAll("[data-m]"); btns.forEach(x => x.disabled = true);
+        const ui = runUI(out, "Reading your notes");
+        try { const r = await aiRun(b.dataset.m, t, ui.on); ui.end(); out.textContent = r.trim(); out.className = "ai-out"; prev.querySelector(".ai-acts").hidden = false; }
+        catch (e) { ui.end(); out.className = "ai-out err"; out.textContent = "Your browser's AI could not finish. Try again in a minute."; }
+        btns.forEach(x => x.disabled = false);
       });
       const set = v => { const ta = box.querySelector("textarea"); ta.value = v; ta.dispatchEvent(new Event("input")); prev.hidden = true; };
       prev.querySelector(".ok").onclick = () => set(out.textContent);
