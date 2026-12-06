@@ -98,10 +98,10 @@ html.gated body{overflow:hidden}
 .u-pop{position:absolute;right:0;top:calc(100% + 8px);width:320px;padding:16px;border:1px solid var(--chip-line,#2b3a68);border-radius:16px;background:var(--pop-bg,#0d1428);box-shadow:0 20px 50px rgba(0,0,0,.35);color:var(--chip-text,#eef2ff)}
 .u-pop[hidden]{display:none}
 /* make room in each page header for the fixed profile */
-body.has-uchip .topbar{padding-right:340px!important}
+body.has-uchip .topbar{padding-right:392px!important}
 body.has-uchip .phead{padding-right:330px!important}
 @media(max-width:900px){.uchip{top:10px;right:12px}.u-row{padding:0 4px;gap:0}.u-row .ut,.u-row .u-chev{display:none}.u-pop{width:min(320px,calc(100vw - 24px))}
- body.has-uchip .topbar{padding-right:114px!important}body.has-uchip .phead{padding-right:114px!important}}
+ body.has-uchip .topbar{padding-right:164px!important}body.has-uchip .phead{padding-right:114px!important}}
 .u-head{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--chip-line,#1c2747);margin-bottom:10px}
 .u-pop .u-head img,.u-pop .u-head .ua{width:42px;height:42px}
 .u-head b{display:block;font-size:14.5px}.u-head span{display:block;font-size:12px;color:var(--pop-muted,#8a95bd);word-break:break-all}
@@ -177,3 +177,17 @@ body.has-uchip .phead{padding-right:330px!important}
  .g-side{order:4}.g-pred{order:5}.g-console{order:6}.g-stats{order:7}
  .g-wrap{gap:18px}
 }
+
+.uchip .nbell{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;cursor:pointer;border:1px solid var(--chip-line,#2b3a68);background:var(--chip-bg,rgba(13,20,40,.92));color:var(--chip-text,#eef2ff);backdrop-filter:blur(10px)}
+.uchip .nbell:hover{border-color:var(--chip-acc,#5b8cff)}
+.nb-dot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px var(--chip-bg,#0d1428);display:none}
+.nbell.new .nb-dot{display:block;animation:nbpulse 1.4s ease-in-out infinite}
+.nbell.new svg{animation:nbring 1.6s ease-in-out infinite;transform-origin:50% 4px}
+@keyframes nbring{0%,40%,100%{transform:rotate(0)}5%{transform:rotate(16deg)}10%{transform:rotate(-14deg)}15%{transform:rotate(10deg)}20%{transform:rotate(-8deg)}25%{transform:rotate(4deg)}}
+@keyframes nbpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.nbell.new svg,.nbell.new .nb-dot{animation:none}}
+.uchip .nb-pop{position:absolute;top:52px;right:0;width:320px;max-width:calc(100vw - 24px);border-radius:14px;border:1px solid var(--chip-line,#2b3a68);background:var(--chip-bg,#0d1428);color:var(--chip-text,#eef2ff);box-shadow:0 18px 40px rgba(0,0,0,.35);padding:10px;z-index:70}
+.uchip .nb-pop[hidden]{display:none}
+.nb-h{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;opacity:.7;padding:4px 6px 8px}
+.nb-i{display:flex;gap:10px;padding:10px;border-radius:10px;background:rgba(124,58,237,.1)}.nb-i p{margin:0 0 4px;font-size:14px;line-height:1.5}.nb-i small{font-size:12px;opacity:.65}
+.nb-e{padding:10px 8px;font-size:13.5px;opacity:.75}
