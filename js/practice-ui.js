@@ -37,7 +37,22 @@
     paintSide();
   }
   const markSolved = id => setDone(id, true);
-  function paintSide() { document.querySelectorAll('.xs-item[data-id]').forEach(a => a.classList.toggle('cp-done', a.dataset.id !== 'all' && solved(a.dataset.id))); }
+  const canSave = () => !!(window.ATLAS_FULL && window.ATLAS_FULL());
+  function paintSide() {
+    document.querySelectorAll('.xs-item[data-id]').forEach(a => {
+      if (a.dataset.id === 'all') return; const d = solved(a.dataset.id);
+      a.classList.toggle('cp-done', d);
+      let k = a.querySelector('.cp-dk');
+      if (!k && canSave()) { k = document.createElement('span'); k.className = 'cp-dk'; k.setAttribute('role', 'checkbox'); k.tabIndex = 0; a.appendChild(k); }
+      if (k) { k.classList.toggle('on', d); k.setAttribute('aria-checked', d); k.title = d ? 'Done — click to mark as not done' : 'Mark as done'; k.innerHTML = d ? '✓' : ''; }
+    });
+  }
+  const toggleFromList = id => { setDone(id, !solved(id)); if (!location.hash.slice(1)) listView(); else { const b = document.getElementById('cpMark'); if (b && location.hash.slice(1) === id) { const d = solved(id); b.classList.toggle('on', d); b.textContent = d ? '✓ Done' : '○ Mark as done'; } } };
+  document.addEventListener('click', e => {
+    const k = e.target.closest('.cp-dk'); if (k) { e.preventDefault(); e.stopPropagation(); const a = k.closest('.xs-item'); toggleFromList(a.dataset.id); return; }
+    const c = e.target.closest('.cp-item .cp-st'); if (c && canSave()) { e.preventDefault(); e.stopPropagation(); toggleFromList(c.closest('.cp-item').getAttribute('href').slice(1)); }
+  }, true);
+  document.addEventListener('keydown', e => { const k = e.target.closest && e.target.closest('.cp-dk'); if (k && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); toggleFromList(k.closest('.xs-item').dataset.id); } });
   setTimeout(paintSide, 300); window.addEventListener('storage', paintSide);
   let lang = (() => { try { return localStorage.getItem('cp_lang') || 'py'; } catch (e) { return 'py'; } })();
   const codeKey = (id, l) => 'cp_code_' + id + '_' + l;

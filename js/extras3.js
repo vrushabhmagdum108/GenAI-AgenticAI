@@ -33,19 +33,34 @@
   const ONLY = "Use ONLY the text given below. Do not add facts, examples or opinions that are not in it. If something is not in the text, leave it out.";
   const monitor = on => ({ monitor(m) { m.addEventListener("downloadprogress", e => on && on("dl", Math.round((e.loaded || 0) * 100))); } });
   async function drain(stream, on) { let acc = ""; for await (const ch of stream) { acc = ch.startsWith(acc) ? ch : acc + ch; on && on("text", acc); } return acc; }
+  /* split long lessons so they always fit the browser model's input limit */
+  const chunksOf = (t, n) => { const out = []; let cur = ""; t.split(/\n+/).forEach(p => { if ((cur + "\n" + p).length > n && cur) { out.push(cur); cur = ""; } cur += (cur ? "\n" : "") + p.slice(0, n); }); if (cur) out.push(cur); return out; };
+  async function fits(s, t) { try { if (s.measureInputUsage && s.inputQuota) return (await s.measureInputUsage(t)) <= s.inputQuota * 0.9; } catch (e) {} return t.length <= 3500; }
+  async function sumText(s, t, on) { return s.summarizeStreaming ? await drain(s.summarizeStreaming(t), on) : await s.summarize(t); }
   async function aiRun(mode, text, on) {
-    const a = await aiCheck(); text = text.slice(0, 9000);
+    const a = await aiCheck(); text = text.slice(0, 24000);
     if ((mode === "points" || mode === "line") && a.sum) {
-      const s = await Summarizer.create({ type: mode === "line" ? "tldr" : "key-points", length: mode === "line" ? "short" : "medium", format: "plain-text", sharedContext: "A lesson from an AI course. " + ONLY, ...monitor(on) });
-      on && on("think");
-      try { return s.summarizeStreaming ? await drain(s.summarizeStreaming(text), on) : await s.summarize(text); } finally { s.destroy && s.destroy(); }
+      try {
+        const s = await Summarizer.create({ type: mode === "line" ? "tldr" : "key-points", length: mode === "line" ? "short" : "medium", format: "plain-text", sharedContext: "A lesson from an AI course. " + ONLY, ...monitor(on) });
+        on && on("think");
+        try {
+          if (await fits(s, text)) return await sumText(s, text, on);
+          /* long page: summarise each part, then summarise the parts together */
+          const parts = chunksOf(text, 3000), notes = [];
+          const k = await Summarizer.create({ type: "key-points", length: "short", format: "plain-text", sharedContext: "Part of a lesson from an AI course. " + ONLY });
+          try { for (let i = 0; i < parts.length; i++) { on && on("part " + (i + 1) + " of " + parts.length); notes.push(await k.summarize(parts[i])); } } finally { k.destroy && k.destroy(); }
+          let joined = notes.join("\n"); if (!(await fits(s, joined))) joined = joined.slice(0, 3500);
+          return await sumText(s, joined, on);
+        } finally { s.destroy && s.destroy(); }
+      } catch (e) { if (!a.lm) throw e; /* fall through to the Prompt API */ }
     }
     if (!a.lm) throw new Error("no-ai");
     const task = { points: "Summarise the text as 4-7 short bullet points starting with '• '.", line: "Summarise the text in ONE short sentence.",
       simple: "Explain the text in very simple words for a complete beginner, in 4-6 short sentences.", clear: "Rewrite these personal notes so they are clear and well organised as short bullet points starting with '• '. Keep every point, fix grammar, add nothing new." }[mode];
     const s = await LanguageModel.create({ initialPrompts: [{ role: "system", content: "You help learners. " + ONLY }], ...monitor(on) });
     on && on("think");
-    try { const q = task + "\n\nTEXT:\n" + text; return s.promptStreaming ? await drain(s.promptStreaming(q), on) : await s.prompt(q); } finally { s.destroy && s.destroy(); }
+    try { let t = text; if (s.measureInputUsage && s.inputQuota) { try { while (t.length > 2000 && (await s.measureInputUsage(task + t)) > s.inputQuota * 0.85) t = t.slice(0, Math.floor(t.length * 0.75)); } catch (e) { t = t.slice(0, 6000); } } else t = t.slice(0, 6000);
+      const q = task + "\n\nTEXT:\n" + t; return s.promptStreaming ? await drain(s.promptStreaming(q), on) : await s.prompt(q); } finally { s.destroy && s.destroy(); }
   }
   /* live status while the browser AI works: spinner, phase, seconds, streamed text */
   function runUI(out, label) {
@@ -56,6 +71,7 @@
     tick(); const iv = setInterval(tick, 1000);
     return { on(k, v) { if (k === "dl") { phase = `Getting your AI assistant ready … ${v}%`; tick(); }
                        else if (k === "think") { phase = "Writing the summary"; tick(); }
+                       else if (/^part /.test(k)) { phase = "Long lesson — reading " + k; tick(); }
                        else if (k === "text" && v) { got = true; out.className = "ai-out typing"; out.textContent = v; } },
              end() { clearInterval(iv); out.classList.remove("typing"); } };
   }
@@ -91,7 +107,7 @@
           if (AIC[key]) { out.className = "ai-out"; out.textContent = AIC[key]; acts.hidden = false; busy = false; tabs.forEach(x => x.disabled = false); return; }
           const ui = runUI(out, "Reading this lesson");
           try { const r = (await aiRun(m, lessonText(), ui.on)).trim(); ui.end(); if (!box.isConnected) { busy = false; return; } AIC[key] = r; out.className = "ai-out"; out.textContent = r; acts.hidden = false; }
-          catch (e) { ui.end(); out.className = "ai-out err"; out.textContent = "Your AI assistant is still getting ready. Please try again in a minute."; }
+          catch (e) { ui.end(); out.className = "ai-out err"; out.textContent = /quota|too ?large|exceed/i.test((e && (e.name + " " + e.message)) || "") ? "This page is too long for the browser AI in one go. Please try again — or open 📝 Summary notes at the end of the lesson." : "Your AI assistant is still getting ready (it may be downloading). Please try again in a minute. You can also read the 📝 Summary notes at the end of the lesson."; console.warn("AI summary failed:", e); }
           busy = false; tabs.forEach(x => x.disabled = false); };
         box.querySelectorAll(".ai-tabs button").forEach(x => x.onclick = () => go(x.dataset.m));
         box.querySelector(".ai-x").onclick = () => box.remove();
