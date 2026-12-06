@@ -136,44 +136,74 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
   function probView(p) {
     const i = ALL.indexOf(p), prev = ALL[i - 1], next = ALL[i + 1];
     document.getElementById('crumbT').textContent = p.cat + ' › ' + p.t;
-    $('#pv').innerHTML = `<div class="cp-nav"><a href="#" class="tb">← All problems</a><span></span>${prev ? `<a class="tb" href="#${prev.id}">← Prev</a>` : ''}${next ? `<a class="tb" href="#${next.id}">Next →</a>` : ''}</div>
-    <div class="cp-wrap"><section class="cp-q card">
-      <div class="cp-qh"><span class="lv ${p.lvl}">${LV[p.lvl]}</span><span class="cp-cat-t">${esc(p.cat)}</span><span style="flex:1"></span><button class="cp-mark${solved(p.id) ? ' on' : ''}" id="cpMark">${solved(p.id) ? '✓ Done' : '○ Mark as done'}</button></div>
-      <h1>${esc(p.t)}</h1><p class="cp-desc">${esc(p.q)}</p>
-      ${p.ex.map((e, k) => `<div class="cp-ex"><b>Example ${k + 1}</b><div><span>Input:</span> <code>${esc(e[0])}</code></div><div><span>Output:</span> <code>${esc(e[1])}</code></div></div>`).join('')}
-      <div class="cp-hints">${p.hints.map((h, k) => `<details><summary>💡 Hint ${k + 1}</summary><p>${esc(h)}</p></details>`).join('')}</div>
-      <div class="cp-solbox" id="cpSol" hidden></div>
-    </section>
-    <section class="cp-ed card">
-      <div class="cp-tabs">${LANGS.map(([k, n]) => `<button data-l="${k}" class="${k === lang ? 'on' : ''}">${n}</button>`).join('')}<span></span><button id="cpReset" title="Reset to the starting template">↺ Reset</button><button class="cp-sbtn" id="cpShow">Show solution</button></div>
-      <div class="cp-edw" id="cpEd"></div>
-      <div class="cp-act"><span class="cp-ai" id="cpAI" hidden><button data-m="explain">✨ Explain</button><button data-m="steps">✨ Step by step</button><button data-m="alt">✨ Another way</button></span><span></span><button class="cp-run" id="cpRun" title="Ctrl + Enter">▶ Run</button><button class="cp-chk" id="cpChk">✓ Submit</button></div>
-      <div class="cp-con">
-      <div class="cp-out" id="cpOut" hidden><div class="cp-oh"><b id="cpOT">Output</b><span id="cpSt"></span></div><pre id="cpPre"></pre><div id="cpRes"></div></div>
-      <div class="cp-aibox" id="cpAIB" hidden><div class="cp-oh"><b>✨ AI explanation</b><small>made by your browser's built-in AI</small><button class="cp-x" id="cpAIX">✕</button></div><div id="cpAIT"></div></div>
+    const MX = '<button class="lc-ib lc-mx" title="Maximize (Esc to restore)">⛶</button>';
+    $('#pv').innerHTML = `<div class="lc">
+    <div class="lc-top"><a href="#" class="lc-b" title="All problems">☰ Problems</a><a class="lc-b${prev ? '' : ' off'}" href="${prev ? '#' + prev.id : '#'}" title="Previous">‹</a><a class="lc-b${next ? '' : ' off'}" href="${next ? '#' + next.id : '#'}" title="Next">›</a>
+      <span class="lc-sp"></span><button class="lc-b cp-run" id="cpRun" title="Run (Ctrl + Enter)">▶ Run</button><button class="lc-b cp-chk" id="cpChk" title="Check against hidden tests">✓ Submit</button><span class="lc-sp"></span>
+      <button class="lc-b lc-aib" id="cpAIo" title="Open the AI tutor">✨ AI tutor</button><button class="cp-mark" id="cpMark"></button></div>
+    <div class="lc-body" id="lcB">
+      <section class="lc-p" id="pD"><div class="lc-h"><div class="lc-tabs" id="dTabs"><button data-t="d" class="on">📄 Description</button><button data-t="s">💡 Solution</button></div><span class="lc-sp"></span>${MX}</div>
+        <div class="lc-c" id="dC"><div id="dDesc">
+          <h1 class="lc-t">${i + 1}. ${esc(p.t)}</h1><div class="cp-qh"><span class="lv ${p.lvl}">${LV[p.lvl]}</span><span class="lc-tag">${esc(p.cat)}</span></div>
+          <p class="cp-desc">${esc(p.q)}</p>
+          ${p.ex.map((e, k) => `<div class="lc-exh">Example ${k + 1}:</div><div class="cp-ex"><div><b>Input:</b> <code>${esc(e[0])}</code></div><div><b>Output:</b> <code>${esc(e[1])}</code></div></div>`).join('')}
+          <div class="cp-hints">${p.hints.map((h, k) => `<details><summary>💡 Hint ${k + 1}</summary><p>${esc(h)}</p></details>`).join('')}</div></div>
+          <div id="cpSol" hidden></div></div></section>
+      <div class="lc-g v" data-g="l"></div>
+      <div class="lc-col" id="lcCol">
+        <section class="lc-p" id="pC"><div class="lc-h"><b class="lc-ttl">&lt;/&gt; Code</b><select id="cpLang" class="lc-sel">${LANGS.map(([k, n]) => `<option value="${k}"${k === lang ? ' selected' : ''}>${n}</option>`).join('')}</select><span class="lc-sp"></span><button class="lc-ib" id="cpReset" title="Reset to the starting template">↺</button>${MX}</div>
+          <div class="cp-edw" id="cpEd"></div><div class="lc-ft"><span id="cpSaved">Saved</span><span class="lc-sp"></span><span>Ctrl + Space: suggestions · Ctrl + Enter: run</span></div></section>
+        <div class="lc-g h" data-g="c"></div>
+        <section class="lc-p" id="pT"><div class="lc-h"><div class="lc-tabs" id="tTabs"><button data-t="c" class="on">☑ Testcase</button><button data-t="r">&gt;_ Test Result</button></div><span class="lc-sp"></span>${MX}</div>
+          <div class="lc-c"><div id="tCase">${p.ex.map((e, k) => `<div class="lc-case"><small>Case ${k + 1}</small><code>${esc(e[0])}</code><small>Expected</small><code>${esc(e[1])}</code></div>`).join('')}</div>
+          <div id="cpOut" hidden><div class="cp-oh"><b id="cpOT">Output</b><span id="cpSt"></span></div><pre id="cpPre"></pre><div id="cpRes"></div></div>
+          <p class="lc-empty" id="tEmpty" hidden>Press <b>▶ Run</b> or <b>✓ Submit</b> to see the result here.</p></div></section>
       </div>
-      <p class="cp-note">Suggestions appear as you type (Ctrl + Space to open them). Ctrl + Enter runs. Your code is saved in this browser. First Java / C# run downloads the compiler once.</p>
-    </section></div>`;
+      <div class="lc-g v" data-g="a"></div>
+      <section class="lc-p" id="pA"><div class="lc-h"><b class="lc-ttl">✨ AI tutor</b><span class="lc-sp"></span>${MX}<button class="lc-ib" id="cpAIX" title="Close">✕</button></div>
+        <div class="lc-c"><div class="cp-ai" id="cpAI"><button data-m="explain">Explain my code</button><button data-m="steps">Step by step</button><button data-m="alt">Another way</button></div>
+          <div id="cpAIT" class="lc-aiempty">Pick an option above. Your browser's built-in AI reads this problem and your code, then explains it in simple words.</div></div></section>
+    </div></div>`;
+    const B = $('#lcB'), full = pn => { const on = !pn.classList.contains('full'); document.querySelectorAll('.lc-p.full').forEach(x => x.classList.remove('full')); pn.classList.toggle('full', on); document.body.classList.toggle('lc-fs', on); document.querySelectorAll('.lc-mx').forEach(x => x.textContent = x.closest('.lc-p.full') ? '🗗' : '⛶'); };
+    B.addEventListener('click', e => { const m = e.target.closest('.lc-mx'); if (m) full(m.closest('.lc-p')); });
+    if (!window.__lcEsc) { window.__lcEsc = 1; document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.lc-p.full').forEach(x => { x.classList.remove('full'); x.querySelector('.lc-mx').textContent = '⛶'; }); document.body.classList.remove('lc-fs'); }); }
+    // resizable splitters
+    const lsGet = (k, d) => { try { return +localStorage.getItem('lc_' + k) || d; } catch (e) { return d; } };
+    const setV = (k, v) => { B.style.setProperty('--' + k, v + (k === 'ch' ? '%' : 'px')); try { localStorage.setItem('lc_' + k, v); } catch (e) {} };
+    setV('lw', lsGet('lw', Math.round(B.clientWidth * 0.4))); setV('ch', lsGet('ch', 62)); setV('aw', lsGet('aw', 360));
+    B.querySelectorAll('.lc-g').forEach(g => g.addEventListener('pointerdown', e => {
+      e.preventDefault(); g.setPointerCapture(e.pointerId); g.classList.add('drag'); const r = B.getBoundingClientRect(), cr = $('#lcCol').getBoundingClientRect();
+      const mv = ev => { const k = g.dataset.g;
+        if (k === 'l') setV('lw', Math.max(260, Math.min(ev.clientX - r.left, r.width - 380)));
+        else if (k === 'a') setV('aw', Math.max(260, Math.min(r.right - ev.clientX, r.width - 600)));
+        else setV('ch', Math.max(20, Math.min(88, (ev.clientY - cr.top) / cr.height * 100))); };
+      const up = () => { g.classList.remove('drag'); g.removeEventListener('pointermove', mv); g.removeEventListener('pointerup', up); };
+      g.addEventListener('pointermove', mv); g.addEventListener('pointerup', up);
+    }));
+    const tab = (box, t) => box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
+    const showT = t => { tab($('#tTabs'), t); $('#tCase').hidden = t !== 'c'; const ran = !!B.dataset.ran; $('#cpOut').hidden = t !== 'r' || !ran; $('#tEmpty').hidden = t !== 'r' || ran; };
+    $('#tTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) showT(b.dataset.t); };
     const paintMark = () => { const b = $('#cpMark'), d = solved(p.id); b.classList.toggle('on', d); b.textContent = d ? '✓ Done' : '○ Mark as done'; b.title = d ? 'Click to mark as not done' : 'Mark this problem as done'; };
     $('#cpMark').onclick = () => { setDone(p.id, !solved(p.id)); paintMark(); }; paintMark(); paintSide();
     const out = $('#cpOut'), pre = $('#cpPre'), st = $('#cpSt'), res = $('#cpRes');
-    const ed = window.CM.create($('#cpEd'), { doc: getCode(p, lang), lang, onChange: v => setCode(p, lang, v), onRun: () => go(false) });
+    let svT; const ed = window.CM.create($('#cpEd'), { doc: getCode(p, lang), lang, onChange: v => { setCode(p, lang, v); $('#cpSaved').textContent = 'Saving…'; clearTimeout(svT); svT = setTimeout(() => { const el = $('#cpSaved'); if (el) el.textContent = 'Saved'; }, 400); }, onRun: () => go(false) });
     const ta = { get value() { return ed.value; }, set value(v) { ed.value = v; }, dispatchEvent() {} };
-    const load = () => { ed.setLang(lang); ed.value = getCode(p, lang); $('#cpSol').hidden = true; };
-    $('.cp-tabs').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('cp_lang', lang); } catch (x) {} $('.cp-tabs').querySelectorAll('[data-l]').forEach(x => x.classList.toggle('on', x === b)); load(); out.hidden = true; };
-    $('#cpReset').onclick = () => { if (!confirm('Reset your code to the starting template?')) return; try { localStorage.removeItem(codeKey(p.id, lang)); } catch (e) {} load(); };
-    $('#cpShow').onclick = () => {
-      const box = $('#cpSol'); if (!box.hidden) { box.hidden = true; return; }
-      const code = C.solution(lang, p);
-      const altCode = p.alt && p.alt[lang] && p.alt[lang] !== p.sol[lang] ? C.solution(lang, Object.assign({}, p, { sol: p.alt })) : '';
-      box.innerHTML = `<div class="cp-sh"><b>Solution · ${LANGS.find(x => x[0] === lang)[1]}</b><span>${esc(p.big)}</span></div><p>${esc(p.why)}</p><pre class="cp-code">${hl(code, lang)}</pre><div class="cp-sb"><button id="cpCopy">Copy</button><button id="cpUse">Load into editor</button></div>${altCode ? `<details class="cp-alt"><summary>Short version (uses built-in functions)</summary><pre class="cp-code">${hl(altCode, lang)}</pre></details>` : ''}`;
-      box.hidden = false; box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const solHTML = () => { const code = C.solution(lang, p), altCode = p.alt && p.alt[lang] && p.alt[lang] !== p.sol[lang] ? C.solution(lang, Object.assign({}, p, { sol: p.alt })) : '';
+      return `<div class="cp-sh"><b>Solution · ${LANGS.find(x => x[0] === lang)[1]}</b><span>${esc(p.big)}</span></div><p>${esc(p.why)}</p><pre class="cp-code">${hl(code, lang)}</pre><div class="cp-sb"><button id="cpCopy">Copy</button><button id="cpUse">Load into editor</button></div>${altCode ? `<details class="cp-alt"><summary>Short version (uses built-in functions)</summary><pre class="cp-code">${hl(altCode, lang)}</pre></details>` : ''}`; };
+    const showD = t => { tab($('#dTabs'), t); $('#dDesc').hidden = t !== 'd'; const box = $('#cpSol'); box.hidden = t !== 's'; if (t !== 's') return;
+      const code = C.solution(lang, p); box.innerHTML = solHTML();
       $('#cpCopy').onclick = e => { navigator.clipboard && navigator.clipboard.writeText(code); e.target.textContent = 'Copied ✓'; };
-      $('#cpUse').onclick = () => { if (ta.value !== C.starter(lang, p) && !confirm('Replace your code with the solution?')) return; ta.value = code; ta.dispatchEvent(new Event('input')); };
-    };
+      $('#cpUse').onclick = () => { if (ta.value !== C.starter(lang, p) && !confirm('Replace your code with the solution?')) return; ta.value = code; }; };
+    $('#dTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) showD(b.dataset.t); };
+    const load = () => { ed.setLang(lang); ed.value = getCode(p, lang); if (!$('#cpSol').hidden) showD('s'); };
+    $('#cpLang').onchange = e => { lang = e.target.value; try { localStorage.setItem('cp_lang', lang); } catch (x) {} load(); };
+    $('#cpReset').onclick = () => { if (!confirm('Reset your code to the starting template?')) return; try { localStorage.removeItem(codeKey(p.id, lang)); } catch (e) {} load(); };
+    const openAI = on => { B.classList.toggle('ai', on); $('#cpAIo').classList.toggle('on', on); if (!on) { $('#pA').classList.remove('full'); document.body.classList.toggle('lc-fs', !!document.querySelector('.lc-p.full')); } };
+    $('#cpAIo').onclick = () => openAI(!B.classList.contains('ai'));
+    $('#cpAIX').onclick = () => openAI(false);
     let busy = false;
     async function go(check) {
-      if (busy) return; busy = true; out.hidden = false; res.innerHTML = ''; pre.textContent = ''; pre.className = '';
+      if (busy) return; busy = true; res.innerHTML = ''; st.innerHTML = '<span class="cp-spin"></span>'; B.dataset.ran = 1; showT('r'); pre.textContent = ''; pre.className = '';
       $('#cpOT').textContent = check ? 'Checking against hidden tests' : 'Output'; st.innerHTML = '<span class="cp-spin"></span> Starting…';
       const btns = [$('#cpRun'), $('#cpChk')]; btns.forEach(b => b.disabled = true);
       const code = check ? C.driver(lang, p, ta.value) : ta.value;
@@ -199,9 +229,9 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
     }
     $('#cpRun').onclick = () => go(false); $('#cpChk').onclick = () => go(true);
     aiAvail().then(ok => {
-      if (!ok || !$('#cpAI')) return; $('#cpAI').hidden = false;
+      if (!$('#cpAI')) return; if (!ok) { $('#cpAI').hidden = true; $('#cpAIT').innerHTML = 'Your browser\'s built-in AI is not available here. It works in recent <b>Google Chrome</b> or <b>Microsoft Edge</b> on a computer.'; return; }
       $('#cpAI').onclick = async e => {
-        const b = e.target.closest('[data-m]'); if (!b) return; const box = $('#cpAIB'), t = $('#cpAIT'); box.hidden = false; t.className = 'busy'; t.innerHTML = '<span class="cp-spin"></span> Thinking…';
+        const b = e.target.closest('[data-m]'); if (!b) return; const t = $('#cpAIT'); $('#cpAI').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); t.className = 'busy'; t.innerHTML = '<span class="cp-spin"></span> Thinking…';
         const L = LANGS.find(x => x[0] === lang)[1], code = ta.value, ex = p.ex[0];
         const prompt = { explain: `Problem: ${p.q}\n\nHere is a ${L} solution:\n${code}\n\nExplain what this code does, part by part, in simple words for a beginner. If the code is still the empty template, explain the approach in plain words instead (no full code). Format: use short headings starting with ### , bullet points with - , **bold** for key words, and put code in \`\`\` blocks. Keep it short.`,
           steps: `Problem: ${p.q}\nExample input: ${ex[0]} (expected output ${ex[1]}).\n\nHere is a ${L} solution:\n${code}\n\nWalk through the code step by step with the example input. Show how the important variables change at each step in a short list. If the code is the empty template, walk through the idea instead. Format: use short headings starting with ### , bullet points with - , **bold** for key words, and put code in \`\`\` blocks. Keep it short.`,
@@ -209,7 +239,6 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
         try { await aiAsk(prompt, txt => { t.className = ''; t.innerHTML = md(txt); }); }
         catch (err) { t.className = 'err'; t.textContent = 'Your browser\'s AI assistant is still getting ready. Please try again in a minute.'; }
       };
-      $('#cpAIX').onclick = () => { $('#cpAIB').hidden = true; };
     });
     window.scrollTo({ top: 0 });
   }
