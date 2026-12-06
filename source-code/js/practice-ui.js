@@ -166,6 +166,17 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
   }
 
   const hsh = t => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; return h >>> 0; };
+  /* guests can read and Run the free problems; Submit, Solution and the AI tutor ask for sign-in */
+  function needSignIn(what) {
+    if (canSave()) return false;
+    let m = document.getElementById('cpGate'); if (m) m.remove();
+    m = document.createElement('div'); m.id = 'cpGate';
+    m.innerHTML = '<div class="cpg-card">' + window.lockBox('Sign in to ' + what, 'Running code is free. Sign in with Google to submit against hidden tests, see solutions, use the AI tutor and save your progress.') + '<button type="button" class="cpg-x">Not now</button></div>';
+    document.body.appendChild(m);
+    const close = () => m.remove();
+    m.querySelector('.cpg-x').onclick = close; m.addEventListener('click', e => { if (e.target === m) close(); });
+    return true;
+  }
   const freeP = p => { const i = ALL.filter(x => x.cat === p.cat).indexOf(p); return i === 0 || (hsh('gx' + p.id) % 100) < 36; };
   const lockedP = p => !(window.ATLAS_FULL && window.ATLAS_FULL()) && !freeP(p);
   function probView(p) {
@@ -220,7 +231,7 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
     const showT = t => { tab($('#tTabs'), t); $('#tCase').hidden = t !== 'c'; const ran = !!B.dataset.ran; $('#cpOut').hidden = t !== 'r' || !ran; $('#tEmpty').hidden = t !== 'r' || ran; };
     $('#tTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) showT(b.dataset.t); };
     const paintMark = () => { const b = $('#cpMark'), d = solved(p.id); b.classList.toggle('on', d); b.textContent = d ? '✓ Done' : '○ Mark as done'; b.title = d ? 'Click to mark as not done' : 'Mark this problem as done'; };
-    $('#cpMark').onclick = () => { setDone(p.id, !solved(p.id)); paintMark(); }; paintMark(); paintSide();
+    $('#cpMark').onclick = () => { if (needSignIn('save your progress')) return; setDone(p.id, !solved(p.id)); paintMark(); }; paintMark(); paintSide();
     const out = $('#cpOut'), pre = $('#cpPre'), st = $('#cpSt'), res = $('#cpRes');
     let svT; const ed = window.CM.create($('#cpEd'), { doc: getCode(p, lang), lang, onChange: v => { setCode(p, lang, v); $('#cpSaved').textContent = 'Saving…'; clearTimeout(svT); svT = setTimeout(() => { const el = $('#cpSaved'); if (el) el.textContent = 'Saved'; }, 400); }, onRun: () => go(false) });
     const ta = { get value() { return ed.value; }, set value(v) { ed.value = v; }, dispatchEvent() {} };
@@ -230,12 +241,12 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
       const code = C.solution(lang, p); box.innerHTML = solHTML();
       $('#cpCopy').onclick = e => { navigator.clipboard && navigator.clipboard.writeText(code); e.target.textContent = 'Copied ✓'; };
       $('#cpUse').onclick = () => { if (ta.value !== C.starter(lang, p) && !confirm('Replace your code with the solution?')) return; ta.value = code; }; };
-    $('#dTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) showD(b.dataset.t); };
+    $('#dTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; if (b.dataset.t === 's' && needSignIn('see the solution')) return; showD(b.dataset.t); };
     const load = () => { ed.setLang(lang); ed.value = getCode(p, lang); if (!$('#cpSol').hidden) showD('s'); };
     $('#cpLang').onchange = e => { lang = e.target.value; try { localStorage.setItem('cp_lang', lang); } catch (x) {} load(); };
     $('#cpReset').onclick = () => { if (!confirm('Reset your code to the starting template?')) return; try { localStorage.removeItem(codeKey(p.id, lang)); } catch (e) {} load(); };
     const openAI = on => { B.classList.toggle('ai', on); $('#cpAIo').classList.toggle('on', on); if (!on) { $('#pA').classList.remove('full'); document.body.classList.toggle('lc-fs', !!document.querySelector('.lc-p.full')); } };
-    $('#cpAIo').onclick = () => openAI(!B.classList.contains('ai'));
+    $('#cpAIo').onclick = () => { if (!B.classList.contains('ai') && needSignIn('use the AI tutor')) return; openAI(!B.classList.contains('ai')); };
     $('#cpAIX').onclick = () => openAI(false);
     let busy = false;
     async function go(check) {
@@ -263,7 +274,7 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
       } catch (e) { pre.textContent = 'Could not run: ' + (e.message || e); pre.className = 'err'; st.textContent = 'Error'; }
       pre.hidden = !pre.textContent; btns.forEach(b => b.disabled = false); busy = false;
     }
-    $('#cpRun').onclick = () => go(false); $('#cpChk').onclick = () => go(true);
+    $('#cpRun').onclick = () => go(false); $('#cpChk').onclick = () => { if (!needSignIn('submit your answer')) go(true); };
     aiAvail().then(ok => {
       if (!$('#cpAI')) return; if (!ok) { $('#cpAI').hidden = true; $('#cpAIT').innerHTML = 'Your browser\'s built-in AI is not available here. It works in recent <b>Google Chrome</b> or <b>Microsoft Edge</b> on a computer. In Edge, open <code>edge://flags</code>, turn on <b>Prompt API for Phi mini</b>, restart Edge and come back.'; return; }
       $('#cpAI').onclick = async e => {
