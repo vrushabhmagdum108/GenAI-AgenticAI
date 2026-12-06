@@ -753,3 +753,6 @@ html:not([data-acc=full]) #fbBox,body.lockv #fbBox,body.lockv #aiBox,body.lockv 
 
 .iv-3{margin:4px 0;padding-left:22px}.iv-3 li{margin:10px 0!important;line-height:1.7;font-size:15px}.iv-3 li::marker{font-weight:800;color:var(--c1,#7c3aed)}
 .iv-3 li::before{display:none!important;content:none!important}.iv-3 li{padding-left:4px!important}
+
+.iv-3>li>b{font-weight:700;color:var(--text)}.iv-sub{margin:4px 0 2px;padding-left:18px}.iv-sub li{margin:2px 0!important;font-size:14.5px;color:var(--muted)}.iv-exl{margin:12px 0 2px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--c1,#7c3aed) 8%,transparent);font-size:14.5px;line-height:1.7}
+.iv-3 .iv-sub{list-style:disc;padding-left:22px}.iv-3 .iv-sub li{display:list-item;list-style:disc;margin:0!important;padding:1px 0 1px 2px!important;line-height:1.6}.iv-3 .iv-sub li::marker{color:var(--c1,#7c3aed)}.iv-3>li{margin:8px 0!important}
