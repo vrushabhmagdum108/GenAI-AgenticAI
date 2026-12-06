@@ -71,7 +71,7 @@ document.querySelectorAll('#tracks button').forEach(b=>b.onclick=()=>window.atla
 
 /* ---------- access: full (approved) / guest / pending — some lessons stay free ---------- */
 const ACC=()=>{const h=document.documentElement; if(!h.dataset.acc){let ok=null; try{ok=localStorage.getItem('genai_atlas_ok');}catch(e){} h.dataset.acc=ok?'full':'guest';} return h.dataset.acc;};
-function isFree(n){const t=TOPICS[n-1]; if(!t||t.capstone) return false; const m=MODULES[t.module]; const i=m.topics.indexOf(n), L=m.topics.length; return i===0||(L>=3&&i===Math.floor(L/2));}
+function isFree(n){const t=TOPICS[n-1]; if(!t||t.capstone) return false; const m=MODULES[t.module]; const i=m.topics.indexOf(n), L=m.topics.length; return i===0;}
 function isLocked(n){return ACC()!=='full'&&!isFree(n);}
 function nextFree(n){for(let k=n+1;k<=TOPICS.length;k++) if(isFree(k)) return k; for(let k=1;k<n;k++) if(isFree(k)) return k; return 1;}
 function paintAccess(){
