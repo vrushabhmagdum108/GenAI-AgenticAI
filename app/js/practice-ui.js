@@ -4,6 +4,26 @@
   const C = window.PracticeCore, ALL = window.PRACTICE || [];
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function md(src) {
+    const parts = String(src).split(/```[a-zA-Z#+]*\n?/); let h = '';
+    const inl = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>');
+    parts.forEach((part, i) => {
+      if (i % 2) { h += `<pre class="cp-code">${esc(part.replace(/\n$/, ''))}</pre>`; return; }
+      let list = '';
+      const close = () => { if (list) { h += `</${list}>`; list = ''; } };
+      part.split('\n').forEach(line => {
+        const l = line.trim(); let m;
+        if (!l) { close(); return; }
+        if ((m = l.match(/^#{1,6}\s+(.*)/))) { close(); h += `<h4>${inl(m[1].replace(/\*\*/g, ''))}</h4>`; }
+        else if ((m = l.match(/^\*\*([^*]+)\*\*:?$/))) { close(); h += `<h4>${inl(m[1])}</h4>`; }
+        else if ((m = l.match(/^[-*•]\s+(.*)/))) { if (list !== 'ul') { close(); h += '<ul>'; list = 'ul'; } h += `<li>${inl(m[1])}</li>`; }
+        else if ((m = l.match(/^\d+[.)]\s+(.*)/))) { if (list !== 'ol') { close(); h += '<ol>'; list = 'ol'; } h += `<li>${inl(m[1])}</li>`; }
+        else { close(); h += `<p>${inl(l)}</p>`; }
+      });
+      close();
+    });
+    return h;
+  }
   const LV = { E: 'Easy', M: 'Medium', H: 'Hard' };
   const LANGS = [['py', 'Python'], ['java', 'Java'], ['cs', 'C#']];
   const KEY = 'genai_syllabus137_v1', CATS = [...new Set(ALL.map(p => p.cat))];
@@ -142,7 +162,8 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
     $('#cpShow').onclick = () => {
       const box = $('#cpSol'); if (!box.hidden) { box.hidden = true; return; }
       const code = C.solution(lang, p);
-      box.innerHTML = `<div class="cp-sh"><b>Solution · ${LANGS.find(x => x[0] === lang)[1]}</b><span>${esc(p.big)}</span></div><p>${esc(p.why)}</p><pre class="cp-code">${hl(code, lang)}</pre><div class="cp-sb"><button id="cpCopy">Copy</button><button id="cpUse">Load into editor</button></div>`;
+      const altCode = p.alt && p.alt[lang] && p.alt[lang] !== p.sol[lang] ? C.solution(lang, Object.assign({}, p, { sol: p.alt })) : '';
+      box.innerHTML = `<div class="cp-sh"><b>Solution · ${LANGS.find(x => x[0] === lang)[1]}</b><span>${esc(p.big)}</span></div><p>${esc(p.why)}</p><pre class="cp-code">${hl(code, lang)}</pre><div class="cp-sb"><button id="cpCopy">Copy</button><button id="cpUse">Load into editor</button></div>${altCode ? `<details class="cp-alt"><summary>Short version (uses built-in functions)</summary><pre class="cp-code">${hl(altCode, lang)}</pre></details>` : ''}`;
       box.hidden = false; box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       $('#cpCopy').onclick = e => { navigator.clipboard && navigator.clipboard.writeText(code); e.target.textContent = 'Copied ✓'; };
       $('#cpUse').onclick = () => { if (ta.value !== C.starter(lang, p) && !confirm('Replace your code with the solution?')) return; ta.value = code; ta.dispatchEvent(new Event('input')); };
@@ -165,7 +186,7 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
             else {
               const pass = g.results.filter(x => x.ok).length; pre.textContent = clean ? 'Your prints:\n' + clean : ''; if (!clean) pre.hidden = true;
               st.innerHTML = g.ok ? `<b class="cp-pass">✓ All ${pass} tests passed — solved!</b>` : `<b class="cp-fail">${pass} of ${g.results.length} tests passed</b>`;
-              res.innerHTML = `<table class="cp-tt"><tr><th></th><th>Input</th><th>Expected</th><th>Your result</th></tr>${g.results.map(x => `<tr class="${x.ok ? 'ok' : 'no'}"><td>${x.ok ? '✓' : '✕'}</td><td>${esc(x.input)}</td><td><code>${esc(x.exp)}</code></td><td><code>${esc(x.got)}</code></td></tr>`).join('')}</table>`;
+              res.innerHTML = `<table class="cp-tt"><tr><th></th><th>Input</th><th>Expected</th><th>Your result</th></tr>${g.results.map(x => `<tr class="${x.ok ? 'ok' : 'bad'}"><td>${x.ok ? '✓' : '✕'}</td><td>${esc(x.input)}</td><td><code>${esc(x.exp)}</code></td><td><code>${esc(x.got)}</code></td></tr>`).join('')}</table>`;
               if (g.ok) { markSolved(p.id); const h = $('.cp-qh'); if (h && !h.querySelector('.cp-ok')) h.insertAdjacentHTML('beforeend', '<span class="cp-ok">✓ Solved</span>'); }
             }
           }
@@ -179,10 +200,10 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
       $('#cpAI').onclick = async e => {
         const b = e.target.closest('[data-m]'); if (!b) return; const box = $('#cpAIB'), t = $('#cpAIT'); box.hidden = false; t.className = 'busy'; t.innerHTML = '<span class="cp-spin"></span> Thinking…';
         const L = LANGS.find(x => x[0] === lang)[1], code = ta.value, ex = p.ex[0];
-        const prompt = { explain: `Problem: ${p.q}\n\nHere is a ${L} solution:\n${code}\n\nExplain what this code does, part by part, in simple words for a beginner. If the code is still the empty template, explain the approach in plain words instead (no full code).`,
-          steps: `Problem: ${p.q}\nExample input: ${ex[0]} (expected output ${ex[1]}).\n\nHere is a ${L} solution:\n${code}\n\nWalk through the code step by step with the example input. Show how the important variables change at each step in a short list. If the code is the empty template, walk through the idea instead.`,
-          alt: `Problem: ${p.q}\n\nShow a different, simple way to solve it in ${L} (different from this one):\n${C.solution(lang, p)}\n\nGive the code first, then explain it in 3-5 short bullet points and say which approach is better and why.` }[b.dataset.m];
-        try { await aiAsk(prompt, txt => { t.className = ''; t.textContent = txt; }); }
+        const prompt = { explain: `Problem: ${p.q}\n\nHere is a ${L} solution:\n${code}\n\nExplain what this code does, part by part, in simple words for a beginner. If the code is still the empty template, explain the approach in plain words instead (no full code). Format: use short headings starting with ### , bullet points with - , **bold** for key words, and put code in \`\`\` blocks. Keep it short.`,
+          steps: `Problem: ${p.q}\nExample input: ${ex[0]} (expected output ${ex[1]}).\n\nHere is a ${L} solution:\n${code}\n\nWalk through the code step by step with the example input. Show how the important variables change at each step in a short list. If the code is the empty template, walk through the idea instead. Format: use short headings starting with ### , bullet points with - , **bold** for key words, and put code in \`\`\` blocks. Keep it short.`,
+          alt: `Problem: ${p.q}\n\nShow a different, simple way to solve it in ${L} (different from this one):\n${C.solution(lang, p)}\n\nGive the code first, then explain it in 3-5 short bullet points and say which approach is better and why. Format: use short headings starting with ### , bullet points with - , **bold** for key words, and put code in \`\`\` blocks. Keep it short.` }[b.dataset.m];
+        try { await aiAsk(prompt, txt => { t.className = ''; t.innerHTML = md(txt); }); }
         catch (err) { t.className = 'err'; t.textContent = 'Your browser\'s AI assistant is still getting ready. Please try again in a minute.'; }
       };
       $('#cpAIX').onclick = () => { $('#cpAIB').hidden = true; };
