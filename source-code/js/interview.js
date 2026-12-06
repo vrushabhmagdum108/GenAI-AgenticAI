@@ -34,7 +34,22 @@
 
   const G = x => { const m = window.SUMGEN || {}; return typeof x === 'string' && m[x] ? m[x] : x; };
   const gl = a => a.map(G);
+  function summaryN(t, n) {
+    const li = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    let k = 0; const sec = (h, body) => `<div class="iv-s"><h4><span class="iv-sn">${++k}</span>${h}</h4>${body}</div>`;
+    return `<div class="iv-nh">${t.title} – Interview Notes</div>`
+      + sec('Definition', `<p>${n.def}</p>`)
+      + sec('Purpose', `<p>${n.purpose}</p>`)
+      + sec('Working Process', li(n.process))
+      + sec('Example', li(n.ex))
+      + (n.cmp ? sec(n.cmp.t, li(n.cmp.p)) : '')
+      + sec('Important Terms', li(n.terms.map(x => `<b>${x[0]}:</b> ${x[1]}`)))
+      + (n.libs && n.libs.length ? sec('Python Libraries', li(n.libs)) : '')
+      + sec('Real-World Application', `<p>${n.real}</p>`)
+      + `<div class="iv-s"><p class="iv-take"><b>Key Takeaway:</b> ${n.take}</p></div>`;
+  }
   function summary(t) {
+    const N = (window.SUMQ || {})[t.title]; if (N) return summaryN(t, N);
     const S = [], sec = (h, body) => { if (body) S.push(`<div class="iv-s"><h4>${h}</h4>${body}</div>`); };
     const defs = [...(t.definition || []), ...(t.terms || [])];
     sec('Definitions to remember', defs.length ? `<dl>${defs.map(d => `<dt>${d.term}</dt><dd>${G(d.text)}</dd>`).join('')}</dl>` : '');
@@ -58,7 +73,7 @@
       <div class="card iv"><div class="iv-tabs"><button data-v="s" class="on">📝 Summary notes</button><button data-v="q">🎯 Interview questions <small>${Q.length}</small></button><span></span><button class="iv-all" data-a="1" hidden>Show all answers</button></div>
         <div class="iv-q" hidden>${Q.map((x, i) => `<details class="iv-item"><summary><span class="iv-n">Q${i + 1}</span><span class="iv-qt">${x.q}</span><span class="iv-tag">${x.tag}</span></summary><div class="iv-a">${x.a}</div></details>`).join('')}
           <p class="iv-tip">These are the questions most commonly asked on this topic in GenAI / AI engineer interviews (collected from popular interview-question lists). Tip: say your answer out loud first, then open it to compare.</p></div>
-        <div class="iv-sum"><p class="iv-lead">Everything important from this lesson in one place — read this before an interview.</p>${summary(t)}</div></div>`;
+        <div class="iv-sum"><p class="iv-lead">The key points of this lesson in short, interview-ready form.</p>${summary(t)}</div></div>`;
     const card = el.querySelector('.iv'), all = card.querySelector('.iv-all');
     card.querySelector('.iv-tabs').onclick = e => {
       const b = e.target.closest('[data-v]');
