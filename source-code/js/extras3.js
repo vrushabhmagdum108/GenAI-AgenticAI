@@ -214,7 +214,7 @@
     const next = S.MODULES[mi + 1];
     const box = n => { const t = S.TOPICS[n - 1], st = S.isLocked(n) ? "lock" : S.isDone(n) ? "done" : n === S.current ? "cur" : "todo";
       const lab = { lock: "🔒 Locked", done: "✓ Done", cur: "● You are here", todo: "Not started" }[st];
-      return `<button type="button" class="mm-n ${st}" data-n="${n}"><span class="mm-b">${esc(t.badge || String(n).padStart(2, "0"))}</span><b>${esc(t.title)}</b><small>${lab}</small></button>`; };
+      return `<button type="button" class="mm-n ${st}" data-n="${n}"><span class="mm-b">${esc(t.badge || String(window.__pos ? window.__pos(n) : n).padStart(2, "0"))}</span><b>${esc(t.title)}</b><small>${lab}</small></button>`; };
     const done = m.topics.filter(n => S.isDone(n)).length;
     p.innerHTML = `<div class="xp-in"><button class="xp-x" title="Close (Esc)">✕</button>
       <div class="mm-head"><span class="mm-tag">${esc(m.tag || "M" + (mi + 1))}</span><div><h2>${esc(m.name)}</h2><p>${m.topics.length} lessons · ${done} done · follow the arrows from start to finish</p></div></div>
