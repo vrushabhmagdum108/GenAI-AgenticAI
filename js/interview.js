@@ -35,11 +35,12 @@
   const G = x => { const m = window.SUMGEN || {}; return typeof x === 'string' && m[x] ? m[x] : x; };
   const gl = a => a.map(G);
   function summaryN(t, n) {
+    if (n.pts) return `<ol class="iv-3">${n.pts.map(x => `<li>${x}</li>`).join('')}</ol>`;
     const li = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
     const row = (h, body) => `<div class="iv-s iv-c"><h4>${h}</h4>${body}</div>`;
     return row('Definition', `<p>${n.def}</p>`)
       + row('How it works', li(n.how))
-      + row('Example', `<p>${n.ex.join('       + row('Example', li(n.ex))nbsp;·      + row('Example', li(n.ex))nbsp; ')}</p>`)
+      + row('Example', `<p>${n.ex.join(' &nbsp;·&nbsp; ')}</p>`)
       + (n.cmp ? row('Key difference', li(n.cmp)) : '')
       + row('Key terms', li(n.terms.map(x => `<b>${x[0]}:</b> ${x[1]}`)))
       + (n.use ? row('Tools', `<p>${n.use}</p>`) : '')
