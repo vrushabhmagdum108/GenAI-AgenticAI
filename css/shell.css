@@ -84,3 +84,5 @@ html:is([data-theme="breeze"],[data-theme="mint"],[data-theme="cream"],[data-the
 .xs .xs-ctl+.xs-ctl{display:none}
 
 .xs-tracks a:nth-child(n+4){grid-column:span 2}
+
+.xs-tracks a:nth-child(n+4){grid-column:span 3}
