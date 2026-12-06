@@ -29,11 +29,16 @@
   const KEY = 'genai_syllabus137_v1', CATS = [...new Set(ALL.map(p => p.cat))];
   const rd = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
   const solved = id => !!(rd().done || {})['cp' + id];
-  function markSolved(id) {
-    const o = rd(); o.done = o.done || {}; if (o.done['cp' + id]) return; o.done['cp' + id] = Date.now(); o.ts = Date.now();
+  function setDone(id, on) {
+    const o = rd(); o.done = o.done || {}; if (!!o.done['cp' + id] === on) return;
+    if (on) o.done['cp' + id] = Date.now(); else delete o.done['cp' + id]; o.ts = Date.now();
     try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
     try { (window.parent && window.parent !== window && window.parent.cloudSave ? window.parent.cloudSave : window.cloudSave || (() => {}))(); } catch (e) {}
+    paintSide();
   }
+  const markSolved = id => setDone(id, true);
+  function paintSide() { document.querySelectorAll('.xs-item[data-id]').forEach(a => a.classList.toggle('cp-done', a.dataset.id !== 'all' && solved(a.dataset.id))); }
+  setTimeout(paintSide, 300); window.addEventListener('storage', paintSide);
   let lang = (() => { try { return localStorage.getItem('cp_lang') || 'py'; } catch (e) { return 'py'; } })();
   const codeKey = (id, l) => 'cp_code_' + id + '_' + l;
   const getCode = (p, l) => { try { return localStorage.getItem(codeKey(p.id, l)) || C.starter(l, p); } catch (e) { return C.starter(l, p); } };
@@ -133,7 +138,7 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
     document.getElementById('crumbT').textContent = p.cat + ' › ' + p.t;
     $('#pv').innerHTML = `<div class="cp-nav"><a href="#" class="tb">← All problems</a><span></span>${prev ? `<a class="tb" href="#${prev.id}">← Prev</a>` : ''}${next ? `<a class="tb" href="#${next.id}">Next →</a>` : ''}</div>
     <div class="cp-wrap"><section class="cp-q card">
-      <div class="cp-qh"><span class="lv ${p.lvl}">${LV[p.lvl]}</span><span class="cp-cat-t">${esc(p.cat)}</span>${solved(p.id) ? '<span class="cp-ok">✓ Solved</span>' : ''}</div>
+      <div class="cp-qh"><span class="lv ${p.lvl}">${LV[p.lvl]}</span><span class="cp-cat-t">${esc(p.cat)}</span><span style="flex:1"></span><button class="cp-mark${solved(p.id) ? ' on' : ''}" id="cpMark">${solved(p.id) ? '✓ Done' : '○ Mark as done'}</button></div>
       <h1>${esc(p.t)}</h1><p class="cp-desc">${esc(p.q)}</p>
       ${p.ex.map((e, k) => `<div class="cp-ex"><b>Example ${k + 1}</b><div><span>Input:</span> <code>${esc(e[0])}</code></div><div><span>Output:</span> <code>${esc(e[1])}</code></div></div>`).join('')}
       <div class="cp-hints">${p.hints.map((h, k) => `<details><summary>💡 Hint ${k + 1}</summary><p>${esc(h)}</p></details>`).join('')}</div>
@@ -149,6 +154,8 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
       </div>
       <p class="cp-note">Suggestions appear as you type (Ctrl + Space to open them). Ctrl + Enter runs. Your code is saved in this browser. First Java / C# run downloads the compiler once.</p>
     </section></div>`;
+    const paintMark = () => { const b = $('#cpMark'), d = solved(p.id); b.classList.toggle('on', d); b.textContent = d ? '✓ Done' : '○ Mark as done'; b.title = d ? 'Click to mark as not done' : 'Mark this problem as done'; };
+    $('#cpMark').onclick = () => { setDone(p.id, !solved(p.id)); paintMark(); }; paintMark(); paintSide();
     const out = $('#cpOut'), pre = $('#cpPre'), st = $('#cpSt'), res = $('#cpRes');
     const ed = window.CM.create($('#cpEd'), { doc: getCode(p, lang), lang, onChange: v => setCode(p, lang, v), onRun: () => go(false) });
     const ta = { get value() { return ed.value; }, set value(v) { ed.value = v; }, dispatchEvent() {} };
@@ -183,7 +190,7 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
               const pass = g.results.filter(x => x.ok).length; pre.textContent = clean ? 'Your prints:\n' + clean : ''; if (!clean) pre.hidden = true;
               st.innerHTML = g.ok ? `<b class="cp-pass">✓ All ${pass} tests passed — solved!</b>` : `<b class="cp-fail">${pass} of ${g.results.length} tests passed</b>`;
               res.innerHTML = `<table class="cp-tt"><tr><th></th><th>Input</th><th>Expected</th><th>Your result</th></tr>${g.results.map(x => `<tr class="${x.ok ? 'ok' : 'bad'}"><td>${x.ok ? '✓' : '✕'}</td><td>${esc(x.input)}</td><td><code>${esc(x.exp)}</code></td><td><code>${esc(x.got)}</code></td></tr>`).join('')}</table>`;
-              if (g.ok) { markSolved(p.id); const h = $('.cp-qh'); if (h && !h.querySelector('.cp-ok')) h.insertAdjacentHTML('beforeend', '<span class="cp-ok">✓ Solved</span>'); }
+              if (g.ok) { markSolved(p.id); paintMark(); }
             }
           }
         }
