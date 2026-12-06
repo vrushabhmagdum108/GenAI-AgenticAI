@@ -4,7 +4,7 @@ const X=window.XS||{};const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;',
 const logo='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M7.2 7.2 10.6 16M16.8 7.2 13.4 16M7.4 6h9.2"/></svg>';
 const EMB=(()=>{try{return window.top!==window&&!!window.parent.atlasNav;}catch(e){return false;}})();
 if(EMB) document.documentElement.classList.add('embedded');
-const tabs=[['genai','../index.html#genai','GenAI'],['agentic','../index.html#agentic','Agentic AI'],['python','../index.html#python','Python'],['projects','../index.html#projects','Projects'],['syllabus','../index.html#syllabus','Syllabus']];
+const tabs=[['genai','../index.html#genai','GenAI'],['agentic','../index.html#agentic','Agentic AI'],['python','../index.html#python','Python'],['projects','../index.html#projects','Projects'],['syllabus','../index.html#syllabus','Syllabus'],['roadmap','../index.html#roadmap','Roadmap']];
 document.addEventListener('click',e=>{if(!EMB)return;const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
   if(a.closest('.xs-tracks')){e.preventDefault();const k=tabs.find(t=>t[1]===h);if(k)window.parent.atlasNav(k[0]);return;}
   if(/^(\.\.\/)?index\.html#/.test(h)){e.preventDefault();window.parent.location.hash=h.split('#')[1];}},true);

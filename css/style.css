@@ -717,3 +717,5 @@ html:not([data-acc=full]) #fbBox,body.lockv #fbBox,body.lockv #aiBox,body.lockv 
 .mn-saved li::before{content:""!important;position:absolute!important;left:4px!important;top:.72em!important;width:6px!important;height:6px!important;border-radius:50%!important;background:#16a34a!important;margin:0!important;transform:none!important}
 
 .ai-btn{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+
+.tracks>button:nth-child(n+4){grid-column:span 2}
