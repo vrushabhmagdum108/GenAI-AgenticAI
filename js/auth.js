@@ -19,6 +19,20 @@ const SITE = "GenAI Atlas";
 const PKEY = "genai_syllabus137_v1";          // same key the tracker and topic pages use
 const UKEY = "genai_atlas_uid";               // which user the local copy belongs to
 const OKEY = "genai_atlas_ok", GKEY = "atlas_guest";
+/* ---------- one device per account: a second laptop is refused while the first is active ---------- */
+const DEV = (() => { try { let d = localStorage.getItem("atlas_dev"); if (!d) { d = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("atlas_dev", d); } return d; } catch (e) { return "x" + Math.random(); } })();
+const TOP = (() => { try { return window.top === window; } catch (e) { return false; } })();
+const STALE = 15 * 60 * 1000, BEAT = 5 * 60 * 1000;
+const devName = () => { const u = navigator.userAgent; const b = /Edg\//.test(u) ? "Edge" : /OPR\//.test(u) ? "Opera" : /Chrome\//.test(u) ? "Chrome" : /Firefox\//.test(u) ? "Firefox" : /Safari\//.test(u) ? "Safari" : "Browser";
+  const o = /Android/.test(u) ? "Android" : /iPhone|iPad/.test(u) ? "iPhone/iPad" : /Windows/.test(u) ? "Windows" : /Mac OS/.test(u) ? "Mac" : /Linux/.test(u) ? "Linux" : "device"; return b + " · " + o; };
+let sessRef = null, hadSess = false, beatT = null;
+const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 1 ? "just now" : m < 60 ? m + " min ago" : Math.round(m / 60) + " h ago"; };
+function claimSess() { if (!TOP || !sessRef) return; updateDoc(sessRef, { sess: { dev: DEV, at: Date.now(), ua: devName() } }).catch(() => {}); }
+function startBeat() { if (!TOP || beatT) return; beatT = setInterval(claimSess, BEAT); }
+function stopBeat() { clearInterval(beatT); beatT = null; }
+async function releaseSess() { stopBeat(); if (TOP && sessRef && hadSess) { hadSess = false; try { await updateDoc(sessRef, { sess: null }); } catch (e) {} } }
+async function outNow() { await releaseSess(); return signOut(auth); }
+window.addEventListener("pagehide", () => { if (TOP && sessRef && hadSess) updateDoc(sessRef, { sess: null }).catch(() => {}); });
 function setAcc(v) { if (document.documentElement.dataset.acc === v) return; document.documentElement.dataset.acc = v; window.dispatchEvent(new Event("atlas-access")); }
 function guestChip() {
   if (!document.body) return document.addEventListener("DOMContentLoaded", guestChip);
@@ -59,6 +73,8 @@ function show(state, extra = {}) {
     login: { ic: "logo", t: "Sign in to continue", p: "Use your Google account. New accounts are reviewed by the owner before they can enter.",
       b: `<ul class="g-inc"><li><i class="a">385</i><span><b>Topics</b> · Python, GenAI and Agentic AI, step by step</span></li><li><i class="b">4</i><span><b>Live agent projects</b> · LangGraph + RAG + human approval</span></li><li><i class="c">Py</i><span><b>Run Python</b> right inside every lesson</span></li></ul><button class="g-btn" id="gIn">${gIcon}<span>Sign in with Google</span></button><button class="g-link g-guest" id="gGuest">Continue without sign-in →</button>${extra.err ? `<p class="g-err">${esc(extra.err)}</p>` : ""}<div class="g-trust"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure Google sign-in</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Owner approval</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Progress synced</span></div>` },
     pending: { ic: "wait", t: "Awaiting approval", p: "Your request has been sent to the owner. This page opens automatically as soon as you are approved, so you can keep it open or come back later.", b: who + out },
+    inuse: { ic: "no", t: "Already signed in on another device", p: `This account is already active on another device${extra.dev ? ` (<b>${esc(extra.dev)}</b>, active ${esc(ago(extra.at))})` : ""}. Only one device can use an account at a time. Sign out on that device first, or try again 15 minutes after it is closed.`, b: who + `<button class="g-btn" onclick="location.reload()">Try again</button>` + out },
+    kicked: { ic: "no", t: "Signed out on this device", p: `This account is now being used on another device${extra.dev ? ` (<b>${esc(extra.dev)}</b>)` : ""}, so this device was signed out. Only one device can use an account at a time.`, b: who + out },
     blocked: { ic: "no", t: "This account is blocked", p: "The owner has blocked this account from GenAI Atlas. If you think this is a mistake, contact the owner.", b: who + out },
     revoked: { ic: "no", t: "Access revoked", p: "The owner has removed your access to this site. If you think this is a mistake, contact the owner.", b: who + out },
     rejected: { ic: "no", t: "Approval failed", p: "The owner did not approve access for this account. If you think this is a mistake, contact the owner or sign in with a different Google account.", b: who + out },
@@ -71,7 +87,7 @@ function show(state, extra = {}) {
   gate.querySelector(".g-card").innerHTML = `${icon}<h1>${V.t}</h1><p>${V.p}</p>${V.b || ""}`;
   const bi = document.getElementById("gIn"); if (bi) bi.onclick = login;
   const bg = document.getElementById("gGuest"); if (bg) bg.onclick = asGuest;
-  const bo = document.getElementById("gOut"); if (bo) bo.onclick = () => signOut(auth);
+  const bo = document.getElementById("gOut"); if (bo) bo.onclick = () => outNow();
 }
 let opening = false;
 function open() {
@@ -358,7 +374,7 @@ function chip(u, isAdmin, since) {
   row.onclick = e => { e.stopPropagation(); const o = pop.hidden; pop.hidden = !o; c.querySelectorAll(".th-pop").forEach(p => p.hidden = true); row.setAttribute("aria-expanded", o); if (o) c.querySelector(".u-done").textContent = doneCount(); };
   document.addEventListener("click", e => { if (!c.contains(e.target)) { pop.hidden = true; row.setAttribute("aria-expanded", false); } });
   document.addEventListener("keydown", e => { if (e.key === "Escape") { pop.hidden = true; row.setAttribute("aria-expanded", false); } });
-  c.querySelector("#uOut").onclick = () => signOut(auth);
+  c.querySelector("#uOut").onclick = () => outNow();
 }
 window.addEventListener("progress-remote", () => { const d = document.querySelector(".uchip .u-done"); if (d) d.textContent = doneCount(); });
 /* notification bell: rings when the owner publishes an announcement the user has not opened yet */
@@ -382,7 +398,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) chec
 let idleSignedOut = false;
 function checkIdle() {
   if (!idleUser) return; const gap = Date.now() - lastActive();
-  if (gap >= IDLE_MS) { idleSignedOut = true; localStorage.removeItem(OKEY); signOut(auth); return; }
+  if (gap >= IDLE_MS) { idleSignedOut = true; localStorage.removeItem(OKEY); outNow(); return; }
   if (gap >= WARN_MS && !warnEl) {
     warnEl = document.createElement("div"); warnEl.className = "idle-warn";
     warnEl.innerHTML = `<b>Still there?</b><span>You will be signed out in ${Math.max(1, Math.ceil((IDLE_MS - gap) / 60000))} minutes because of inactivity.</span><button>Stay signed in</button>`;
@@ -430,8 +446,21 @@ onAuthStateChanged(auth, async user => {
     if (lt && la && mine && la > ca) { if (lt !== ct) window.saveThemeCloud(lt, la); return; }
     if (ct && window.setTheme) { window.setTheme(ct, true); try { localStorage.setItem("genai_theme_at", ca); localStorage.setItem("genai_theme_uid", user.uid); } catch (e) {} }
   };
+  sessRef = uref; hadSess = false;
   unsubUser = onSnapshot(uref, async s => {
     const st = s.exists() ? s.data().status : "pending";
+    if (s.exists() && !isAdmin && st !== "blocked" && st !== "rejected") {
+      const ss = s.data().sess, other = ss && ss.dev && ss.dev !== DEV;
+      const kickedByReset = other && ss.dev === "reset" && hadSess;
+      const live = other && ss.dev !== "reset" && Date.now() - (ss.at || 0) < STALE;
+      if (live || kickedByReset) {
+        const was = hadSess; hadSess = false; stopBeat(); started = false; progRef = null; localStorage.removeItem(OKEY);
+        if (unsubProg) { unsubProg(); unsubProg = null; } document.querySelectorAll(".uchip").forEach(c => c.remove());
+        setAcc("guest"); show(was ? "kicked" : "inuse", { user, dev: ss.ua, at: ss.at }); return;
+      }
+      if (!ss || other || Date.now() - (ss.at || 0) > BEAT) claimSess();
+      hadSess = true; startBeat();
+    }
     syncTheme(s.exists() ? s.data() : null);
     if (st === "approved") {
       localStorage.setItem(OKEY, user.uid); setAcc("full"); open();
