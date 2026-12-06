@@ -28,5 +28,11 @@ service cloud.firestore {
       allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
       allow write: if signedIn() && request.auth.uid == uid && (approved() || isAdmin());
     }
+
+    // Site-wide announcement: every signed-in user can read it, only the owner can change it
+    match /config/{d} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
   }
 }

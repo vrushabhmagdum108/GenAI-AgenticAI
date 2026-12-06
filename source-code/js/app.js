@@ -96,6 +96,7 @@ function paintLock(n){
     <a href="#${track}/t${nf}" class="lw-free">Open a free lesson: ${esc((t.badge?t.badge+' ':'')+t.title)} →</a></div>`;
   const b=w.querySelector('.lw-btn'); if(b) b.onclick=()=>window.atlasSignIn&&window.atlasSignIn();
 }
+window.atlasState=()=>({track,TOPICS,MODULES,current,isLocked,isDone,go});
 window.addEventListener('atlas-access',()=>{ if(!TOPICS) return; buildNav(); go(current); });
 function buildNav(){
   const nav=$('#nav'); nav.innerHTML='';
@@ -107,9 +108,9 @@ function buildNav(){
   nav.appendChild(bar);
   MODULES.forEach((m,mi)=>{
     const d=document.createElement('div'); d.className='mod'+(m.advanced?' adv':'')+(col.has(mi)?' collapsed':'');
-    d.innerHTML=`<div class="mod-h" role="button" tabindex="0" aria-expanded="${!col.has(mi)}" title="Show or hide topics"><span>${m.tag||'M'+(mi+1)}</span>${esc(m.name)}${m.advanced?'<i class="adv-tag">ADVANCED</i>':''}<svg class="mod-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>`;
+    d.innerHTML=`<div class="mod-h" role="button" tabindex="0" aria-expanded="${!col.has(mi)}" title="Show or hide topics"><span>${m.tag||'M'+(mi+1)}</span>${esc(m.name)}${m.advanced?'<i class="adv-tag">ADVANCED</i>':''}<button type="button" class="mod-map" title="Open module map" aria-label="Open module map"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></button><svg class="mod-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>`;
     const hd=d.querySelector('.mod-h'), tog=()=>{const c=d.classList.toggle('collapsed');hd.setAttribute('aria-expanded',!c);if(c)col.add(mi);else col.delete(mi);saveCol();};
-    hd.onclick=tog; hd.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}};
+    hd.onclick=e=>{if(e.target.closest('.mod-map')){e.stopPropagation();if(window.openMap)window.openMap(mi);return;}tog();}; hd.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}};
     m.topics.forEach(n=>{
       const t=TOPICS[n-1], b=document.createElement('button');
       b.className='nav-item'+(isLocked(n)?' locked':(ACC()!=='full'&&isFree(n)?' free':'')); b.dataset.n=n;
