@@ -50,11 +50,12 @@
   window.IVPrep = function (t) {
     const el = document.getElementById('ivSlot'); if (!el) return;
     if (!t || !t.definition) { el.innerHTML = ''; return; }
-    const Q = questions(t);
+    const cur = (window.IVQ || {})[t.title];
+    const Q = cur ? cur.map(x => ({ q: x[0], a: `<p>${x[1]}</p>`, tag: 'Interview' })) : questions(t);
     el.innerHTML = `<div class="sec-title"><i>05</i> Summary &amp; interview prep</div>
       <div class="card iv"><div class="iv-tabs"><button data-v="s" class="on">📝 Summary notes</button><button data-v="q">🎯 Interview questions <small>${Q.length}</small></button><span></span><button class="iv-all" data-a="1" hidden>Show all answers</button></div>
         <div class="iv-q" hidden>${Q.map((x, i) => `<details class="iv-item"><summary><span class="iv-n">Q${i + 1}</span><span class="iv-qt">${x.q}</span><span class="iv-tag">${x.tag}</span></summary><div class="iv-a">${x.a}</div></details>`).join('')}
-          <p class="iv-tip">Tip: say the answer out loud before opening it. Start with the one-line definition, then why it is used, then an example.</p></div>
+          <p class="iv-tip">These are the questions most commonly asked on this topic in GenAI / AI engineer interviews (collected from popular interview-question lists). Tip: say your answer out loud first, then open it to compare.</p></div>
         <div class="iv-sum"><p class="iv-lead">Everything important from this lesson in one place — read this before an interview.</p>${summary(t)}</div></div>`;
     const card = el.querySelector('.iv'), all = card.querySelector('.iv-all');
     card.querySelector('.iv-tabs').onclick = e => {
