@@ -18,7 +18,18 @@ const ADMIN = "vrushabhmagdum108@gmail.com";
 const SITE = "GenAI Atlas";
 const PKEY = "genai_syllabus137_v1";          // same key the tracker and topic pages use
 const UKEY = "genai_atlas_uid";               // which user the local copy belongs to
-const OKEY = "genai_atlas_ok";
+const OKEY = "genai_atlas_ok", GKEY = "atlas_guest";
+function setAcc(v) { if (document.documentElement.dataset.acc === v) return; document.documentElement.dataset.acc = v; window.dispatchEvent(new Event("atlas-access")); }
+function guestChip() {
+  if (!document.body) return document.addEventListener("DOMContentLoaded", guestChip);
+  document.querySelectorAll(".uchip").forEach(c => c.remove()); document.body.classList.add("has-uchip");
+  const c = document.createElement("div"); c.className = "uchip guest";
+  c.innerHTML = `<button class="u-row g-sign" type="button"><span class="ua">G</span><div class="ut"><b>Guest</b><span class="role">Sign in</span></div></button>`;
+  if (window.themeButton) c.prepend(window.themeButton());
+  c.querySelector(".g-sign").onclick = () => login();
+  document.body.appendChild(c);
+}
+function asGuest() { try { localStorage.setItem(GKEY, "1"); } catch (e) {} setAcc("guest"); open(); guestChip(); }
 const LKEY = "genai_atlas_last";              // last activity time, shared by all tabs
 const IDLE_MS = 60 * 60 * 1000, WARN_MS = 55 * 60 * 1000;   // sign out after 60 minutes with no activity                // uid last seen as approved: lets the page open at once on return visits
 const IN_PAGES = /\/pages\//.test(location.pathname);
@@ -43,7 +54,7 @@ function show(state, extra = {}) {
   const V = {
     loading: { ic: "spin", t: "Checking your account…", p: "One moment." },
     login: { ic: "logo", t: "Sign in to continue", p: "Use your Google account. New accounts are reviewed by the owner before they can enter.",
-      b: `<ul class="g-inc"><li><i class="a">385</i><span><b>Topics</b> · Python, GenAI and Agentic AI, step by step</span></li><li><i class="b">4</i><span><b>Live agent projects</b> · LangGraph + RAG + human approval</span></li><li><i class="c">Py</i><span><b>Run Python</b> right inside every lesson</span></li></ul><button class="g-btn" id="gIn">${gIcon}<span>Sign in with Google</span></button>${extra.err ? `<p class="g-err">${esc(extra.err)}</p>` : ""}<div class="g-trust"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure Google sign-in</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Owner approval</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Progress synced</span></div>` },
+      b: `<ul class="g-inc"><li><i class="a">385</i><span><b>Topics</b> · Python, GenAI and Agentic AI, step by step</span></li><li><i class="b">4</i><span><b>Live agent projects</b> · LangGraph + RAG + human approval</span></li><li><i class="c">Py</i><span><b>Run Python</b> right inside every lesson</span></li></ul><button class="g-btn" id="gIn">${gIcon}<span>Sign in with Google</span></button><button class="g-link g-guest" id="gGuest">Continue without sign-in →</button>${extra.err ? `<p class="g-err">${esc(extra.err)}</p>` : ""}<div class="g-trust"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure Google sign-in</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Owner approval</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Progress synced</span></div>` },
     pending: { ic: "wait", t: "Awaiting approval", p: "Your request has been sent to the owner. This page opens automatically as soon as you are approved, so you can keep it open or come back later.", b: who + out },
     revoked: { ic: "no", t: "Access revoked", p: "The owner has removed your access to this site. If you think this is a mistake, contact the owner.", b: who + out },
     rejected: { ic: "no", t: "Approval failed", p: "The owner did not approve access for this account. If you think this is a mistake, contact the owner or sign in with a different Google account.", b: who + out },
@@ -55,6 +66,7 @@ function show(state, extra = {}) {
   buildShell();
   gate.querySelector(".g-card").innerHTML = `${icon}<h1>${V.t}</h1><p>${V.p}</p>${V.b || ""}`;
   const bi = document.getElementById("gIn"); if (bi) bi.onclick = login;
+  const bg = document.getElementById("gGuest"); if (bg) bg.onclick = asGuest;
   const bo = document.getElementById("gOut"); if (bo) bo.onclick = () => signOut(auth);
 }
 let opening = false;
@@ -362,7 +374,8 @@ setInterval(checkIdle, 20000);
 /* ---------- main flow ---------- */
 let unsubUser = null, settled = false;
 const okUid = localStorage.getItem(OKEY);
-if (okUid) open(); else show("loading");
+window.atlasSignIn = () => login();
+if (okUid) { setAcc("full"); open(); } else if (localStorage.getItem(GKEY)) { setAcc("guest"); open(); guestChip(); } else show("loading");
 setTimeout(() => { if (!settled && !okUid) show("error", { msg: "This is taking longer than usual. Check your internet connection, then refresh the page." }); }, 15000);
 onAuthStateChanged(auth, async user => {
   if (unsubUser) { unsubUser(); unsubUser = null; }
@@ -370,8 +383,8 @@ onAuthStateChanged(auth, async user => {
   if (unsubProg) { unsubProg(); unsubProg = null; } clearTimeout(pushT);
   settled = true;
   if (user && lastActive() && Date.now() - lastActive() >= IDLE_MS) { idleSignedOut = true; localStorage.removeItem(OKEY); idleUser = null; await signOut(auth); return; }
-  if (!user) { window.saveThemeCloud = null; window.__themeUid = ''; progRef = null; idleUser = null; localStorage.removeItem(OKEY); show("login", {}); idleSignedOut = false; return; }
-  idleUser = user; lastWrite = 0; touch();
+  if (!user) { window.saveThemeCloud = null; window.__themeUid = ''; progRef = null; idleUser = null; localStorage.removeItem(OKEY); idleSignedOut = false; if (localStorage.getItem(GKEY)) { setAcc("guest"); open(); guestChip(); return; } setAcc("guest"); show("login", {}); return; }
+  idleUser = user; lastWrite = 0; touch(); try { localStorage.removeItem(GKEY); } catch (e) {}
   if (localStorage.getItem(OKEY) === user.uid) { open(); }
   const isAdmin = (user.email || "").toLowerCase() === ADMIN && user.emailVerified;
   window.__atlasAdmin = isAdmin; document.documentElement.classList.toggle("atlas-adm", isAdmin);
@@ -400,10 +413,10 @@ onAuthStateChanged(auth, async user => {
     const st = s.exists() ? s.data().status : "pending";
     syncTheme(s.exists() ? s.data() : null);
     if (st === "approved") {
-      localStorage.setItem(OKEY, user.uid); open();
+      localStorage.setItem(OKEY, user.uid); setAcc("full"); open();
       if (!started) { started = true; const ra = s.data() && s.data().requestedAt; chip(user, isAdmin, ra && ra.toDate ? ra.toDate().toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" }) : null); try { await startSync(user.uid); } catch (e) {} }
       if (window.onAuthReady) window.onAuthReady({ user, isAdmin, db });
-    } else { started = false; progRef = null; localStorage.removeItem(OKEY); if (unsubProg) { unsubProg(); unsubProg = null; } show(st === "rejected" ? (s.data().revoked ? "revoked" : "rejected") : "pending", { user }); }
+    } else { started = false; progRef = null; localStorage.removeItem(OKEY); if (unsubProg) { unsubProg(); unsubProg = null; } if (st === "rejected") { setAcc("guest"); show(s.data().revoked ? "revoked" : "rejected", { user }); } else { setAcc("pending"); open(); if (!document.querySelector(".uchip")) chip(user, false, null); } }
   }, () => show("error", { user }));
 });
 export { auth, db };

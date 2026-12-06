@@ -68,6 +68,35 @@ window.atlasNav=dest=>{
 document.querySelectorAll('#tracks button').forEach(b=>b.onclick=()=>window.atlasNav(b.dataset.k||b.dataset.p));
 
 /* ---------- sidebar ---------- */
+
+/* ---------- access: full (approved) / guest / pending — some lessons stay free ---------- */
+const ACC=()=>document.documentElement.dataset.acc||'guest';
+function isFree(n){const t=TOPICS[n-1]; if(!t||t.capstone) return false; const m=MODULES[t.module]; const i=m.topics.indexOf(n), L=m.topics.length; return i===0||(L>=3&&i===Math.floor(L/2));}
+function isLocked(n){return ACC()!=='full'&&!isFree(n);}
+function nextFree(n){for(let k=n+1;k<=TOPICS.length;k++) if(isFree(k)) return k; for(let k=1;k<n;k++) if(isFree(k)) return k; return 1;}
+function paintAccess(){
+  const a=ACC(); let bar=$('#accBar');
+  if(a==='full'){ if(bar) bar.remove(); return; }
+  if(!bar){ bar=document.createElement('div'); bar.id='accBar'; $('#content').prepend(bar); }
+  bar.className='accbar '+a;
+  bar.innerHTML=a==='pending'
+    ?'<span class="ab-ic">⏳</span><span><b>Waiting for admin approval.</b> Free lessons are open now — locked lessons unlock automatically once you are approved.</span>'
+    :'<span class="ab-ic">🔓</span><span><b>Free preview.</b> Some lessons are open — sign in to unlock all 385 lessons, your dashboard and notes.</span><button type="button" class="ab-btn">Sign in with Google</button>';
+  const b=bar.querySelector('.ab-btn'); if(b) b.onclick=()=>window.atlasSignIn&&window.atlasSignIn();
+}
+function paintLock(n){
+  const L=isLocked(n); document.body.classList.toggle('lockv',L);
+  let w=$('#lockWall'); if(!L){ if(w) w.remove(); return; }
+  if(!w){ w=document.createElement('div'); w.id='lockWall'; $('#cards').after(w); }
+  const p=ACC()==='pending', nf=nextFree(n), t=TOPICS[nf-1];
+  w.innerHTML=`<div class="lw-sk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lw-box"><div class="lw-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <h3>${p?'Unlocks after approval':'Sign in to unlock this lesson'}</h3>
+    <p>${p?'Your account is waiting for the admin to approve it. This lesson opens automatically as soon as you are approved.':'This lesson is part of the full course. Sign in with Google to unlock all 385 lessons, the Python runner, your dashboard, bookmarks and notes.'}</p>
+    ${p?'':'<button type="button" class="lw-btn">Sign in with Google</button>'}
+    <a href="#${track}/t${nf}" class="lw-free">Open a free lesson: ${esc((t.badge?t.badge+' ':'')+t.title)} →</a></div>`;
+  const b=w.querySelector('.lw-btn'); if(b) b.onclick=()=>window.atlasSignIn&&window.atlasSignIn();
+}
+window.addEventListener('atlas-access',()=>{ if(!TOPICS) return; buildNav(); go(current); });
 function buildNav(){
   const nav=$('#nav'); nav.innerHTML='';
   const col=new Set();               // every module starts expanded on each visit
@@ -83,8 +112,8 @@ function buildNav(){
     hd.onclick=tog; hd.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}};
     m.topics.forEach(n=>{
       const t=TOPICS[n-1], b=document.createElement('button');
-      b.className='nav-item'; b.dataset.n=n;
-      b.innerHTML=`<span class="n${t.badge?' nb':''}">${t.badge||String(n).padStart(2,'0')}</span><span class="tt">${esc(t.title)}${t.capstone?'<i class="cap-tag">FINAL</i>':''}</span><span class="dk" role="checkbox" tabindex="0" title="Mark as done" aria-label="Mark ${esc(t.title)} as done"></span>`;
+      b.className='nav-item'+(isLocked(n)?' locked':(ACC()!=='full'&&isFree(n)?' free':'')); b.dataset.n=n;
+      b.innerHTML=`<span class="n${t.badge?' nb':''}">${t.badge||String(n).padStart(2,'0')}</span><span class="tt">${esc(t.title)}${t.capstone?'<i class="cap-tag">FINAL</i>':''}</span>${isLocked(n)?'<span class="lk" title="Locked"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>':''}<span class="dk" role="checkbox" tabindex="0" title="Mark as done" aria-label="Mark ${esc(t.title)} as done"></span>`;
       b.onclick=e=>{if(e.target.closest('.dk')){e.stopPropagation();setDone(n,!isDone(n));return;}go(n);closeMenu();window.scrollTo({top:0});};
       b.querySelector('.dk').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();setDone(n,!isDone(n));}};
       d.appendChild(b);
@@ -158,7 +187,7 @@ function go(n){
   document.querySelectorAll('.pg').forEach(b=>b.onclick=()=>{go(+b.dataset.go);window.scrollTo({top:0,behavior:'smooth'});});
   $('#tbPrev').disabled=!prev; $('#tbNext').disabled=!next;
   updateNav(n);
-  paintDone();
+  paintDone(); paintAccess(); paintLock(n);
   if(!NOTES) Player.load(t); else if(Player.pause) Player.pause();
 }
 $('#doneBtn').onclick=()=>setDone(current,!isDone(current));

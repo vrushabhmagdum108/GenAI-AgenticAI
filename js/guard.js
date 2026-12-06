@@ -6,6 +6,7 @@
     const kill = () => { document.documentElement.innerHTML = '<head><meta charset="utf-8"><title>GenAI Atlas</title></head><body style="margin:0;min-height:100vh;display:grid;place-items:center;font:16px system-ui,sans-serif;background:#f5f3ff;color:#1e1b4b;text-align:center"><div><h2>This saved copy does not work.</h2><p>Please open GenAI Atlas online:<br><a href="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/">vrushabhmagdum108.github.io/GenAI-AgenticAI</a></p></div></body>'; };
     kill(); document.addEventListener("DOMContentLoaded", kill); window.addEventListener("load", kill); return;
   }
+  try { document.documentElement.dataset.acc = localStorage.getItem("genai_atlas_ok") ? "full" : "guest"; } catch (e) {}
   let tm;
   const toast = () => {
     let t = document.getElementById("guardToast");
