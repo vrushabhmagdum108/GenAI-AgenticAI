@@ -768,3 +768,5 @@ html:not([data-acc=full]) #fbBox,body.lockv #fbBox,body.lockv #aiBox,body.lockv 
 .db-cd.blank{background:none}.db-cd.fut{opacity:.4}
 .db-cd.on{background:#22c55e;color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,#22c55e 25%,transparent)}
 .db-cd.today{outline:2px solid var(--c1,#7c3aed);outline-offset:1px;color:var(--text)}
+
+.iv-a ol.iv-pts{margin:4px 0 2px;padding-left:24px}.iv-a ol.iv-pts li{list-style:decimal outside!important;position:static!important;padding-left:4px!important;margin:1px 0!important;padding-top:3px!important;padding-bottom:3px!important;line-height:1.6}.iv-a ol.iv-pts li::before{display:none!important;content:none!important}.iv-a ol.iv-pts li::marker{color:var(--c1,#7c3aed);font-weight:700}
