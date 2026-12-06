@@ -750,3 +750,6 @@ html:not([data-acc=full]) #fbBox,body.lockv #fbBox,body.lockv #aiBox,body.lockv 
 .iv-nh{font-size:18px;font-weight:800;color:var(--text);margin:2px 0 6px}.iv-sn{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-right:8px;border-radius:7px;font:800 12px var(--mono);color:#fff;background:var(--grad,linear-gradient(90deg,#7c3aed,#2563eb))}.iv-s ul{margin:4px 0;padding-left:20px}.iv-s ul li{margin:3px 0}
 
 .iv-s.iv-c{padding:8px 0}.iv-s.iv-c h4{font-size:14.5px;margin:0 0 3px;color:var(--c1,#7c3aed)}.iv-s.iv-c p{margin:0}.iv-s.iv-c ul{margin:2px 0;padding-left:20px}.iv-s.iv-c li{margin:1px 0!important;padding-top:1px!important;padding-bottom:1px!important}
+
+.iv-3{margin:4px 0;padding-left:22px}.iv-3 li{margin:10px 0!important;line-height:1.7;font-size:15px}.iv-3 li::marker{font-weight:800;color:var(--c1,#7c3aed)}
+.iv-3 li::before{display:none!important;content:none!important}.iv-3 li{padding-left:4px!important}
