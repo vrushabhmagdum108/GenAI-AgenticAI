@@ -165,7 +165,8 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
     draw(); window.scrollTo({ top: 0 });
   }
 
-  const freeP = p => { const i = ALL.filter(x => x.cat === p.cat).indexOf(p); return i < 3 || i % 4 === 0; };
+  const hsh = t => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; return h >>> 0; };
+  const freeP = p => { const i = ALL.filter(x => x.cat === p.cat).indexOf(p); return i === 0 || (hsh('gx' + p.id) % 100) < 36; };
   const lockedP = p => !(window.ATLAS_FULL && window.ATLAS_FULL()) && !freeP(p);
   function probView(p) {
     if (lockedP(p)) { document.getElementById('crumbT').textContent = p.cat + ' › ' + p.t; $('#pv').innerHTML = '<div class="cp-nav"><a href="#" class="tb">← All problems</a></div>' + window.lockBox('Sign in to open this problem', 'Several problems in every category are free (look for the ones without a 🔒). Sign in with Google to unlock all ' + ALL.length + ' problems with the runnable editor, hidden tests and solutions.'); window.scrollTo({ top: 0 }); return; }
