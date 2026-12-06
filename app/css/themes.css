@@ -1545,3 +1545,34 @@ html body .xs-menu svg,html body .menu-btn svg{stroke:currentColor!important}
 }
 @media(max-width:900px){html body.has-uchip :is(main>.topbar,#ptop,#ltop) .crumb{margin-left:-48px;padding-left:4px}}
 @media(max-width:380px){html body .stats .stat b,html body .stats .st b{font-size:22px!important;white-space:nowrap}}
+/* ===== Projects: flow chart + live simulation, matched to the site ===== */
+.fc-n rect{rx:14px}.node .box{rx:14px}.node .ibx{rx:10px}
+.node.active .box{filter:drop-shadow(0 8px 18px color-mix(in srgb,var(--accent,#6d8cff) 35%,transparent))}
+.fc-n:hover rect,.fc-n:hover path{filter:drop-shadow(0 6px 14px rgba(99,102,241,.35))}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body{
+ --fcbg:#ffffff;--fcln:#c7d2fe;--fct:#1e293b;--fcs:#475569}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .fc-n rect,
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .fc-n path{fill:#fff!important;stroke:#c7d2fe!important;stroke-width:1.5}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .fc-n.agent rect{fill:#eef2ff!important;stroke:#6366f1!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .fc-n.side rect{fill:#ecfeff!important;stroke:#0891b2!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .fc-n.dia path{fill:#fffbeb!important;stroke:#d97706!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body :is(.fc-n.pill.start,.fc-n.final) rect{fill:#ecfdf5!important;stroke:#059669!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .fc-n.pill.endp rect{fill:#f1f5f9!important;stroke:#94a3b8!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .fc-t{fill:#1e293b!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .fc-s{fill:#475569!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .fc-e{stroke:#6366f1!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .fc-e.no{stroke:#dc2626!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .fc-e.dash{stroke:#0891b2!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .node .box{fill:#fff!important;stroke:#dbe1f0!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .node .ibx{fill:#eef2ff!important;stroke:#c7d2fe!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .node .ico{stroke:#4f46e5!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .node .nm{fill:#1e293b!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .node .act{fill:#64748b!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .node .st{fill:#94a3b8!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .node.active .box{fill:#eef2ff!important;stroke:var(--accent,#6366f1)!important;stroke-width:2}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .node.active .st{fill:#4f46e5!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .node.done .box{fill:#f0fdf4!important;stroke:#22c55e!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .node.done .st{fill:#15803d!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .edge{stroke:#d6dbea!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .edge.used{stroke:#a5b4fc!important}
+html body.compact .toolbar{flex-wrap:wrap!important;overflow:visible!important}html body.compact .toolbar label{white-space:nowrap}
