@@ -62,13 +62,19 @@
     const list = (ids, extra) => ids.map(id => { const m = id.match(/^(lg|py|t)(\d+)$/); if (!m) return ""; const k = { t: "genai", lg: "agentic", py: "python" }[m[1]], t = topic(k, +m[2]); if (!t) return "";
       return `<a href="#" class="db-li" data-go="${k}/t${m[2]}"><i class="gs-${k}">${LBL[k]}</i><span>${esc((t.badge ? t.badge + " " : "") + t.title)}${extra ? `<small>${esc(extra(id).slice(0, 110))}</small>` : ""}</span><em>Open →</em></a>`; }).join("");
     const bmIds = Object.keys(bm).sort((a, b) => bm[b] - bm[a]), nIds = Object.keys(notes), st = streak(o.days), opc = tot ? Math.round(dn / tot * 100) : 0;
-    const wk = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-      wk.push(`<div class="db-day${days.has(key) ? " on" : ""}"><i></i><span>${d.toLocaleDateString("en", { weekday: "short" })}</span></div>`); }
+    const K = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const cal = off => { const now = new Date(), m = new Date(now.getFullYear(), now.getMonth() + off, 1), y = m.getFullYear(), mo = m.getMonth(), n = new Date(y, mo + 1, 0).getDate(), lead = (m.getDay() + 6) % 7, tk = K(now);
+      let cells = ""; for (let i = 0; i < lead; i++) cells += `<span class="db-cd blank"></span>`;
+      let act = 0; for (let dd = 1; dd <= n; dd++) { const k = K(new Date(y, mo, dd)), on = days.has(k); if (on) act++; cells += `<span class="db-cd${on ? " on" : ""}${k === tk ? " today" : ""}${k > tk ? " fut" : ""}" title="${k}${on ? " · active" : ""}">${dd}</span>`; }
+      return `<div class="db-ch"><button type="button" class="db-cn" data-cm="-1" aria-label="Previous month">‹</button><b>${m.toLocaleDateString("en", { month: "long", year: "numeric" })}</b><button type="button" class="db-cn" data-cm="1" aria-label="Next month"${off >= 0 ? " disabled" : ""}>›</button><span class="db-cc">${act} active day${act === 1 ? "" : "s"}</span></div>
+        <div class="db-cg">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(w => `<span class="db-cw">${w}</span>`).join("")}${cells}</div>`; };
+    let calOff = 0; window.__dbCal = d => { calOff = Math.min(0, calOff + d); const el = document.getElementById("dbCal"); if (el) el.innerHTML = cal(calOff); };
+    if (!window.__dbCalL) { window.__dbCalL = 1; document.addEventListener("click", e => { const b = e.target.closest("[data-cm]"); if (b && window.__dbCal) window.__dbCal(+b.dataset.cm); }); }
     const tile = (ic, c, v, l) => `<div class="db-t" style="--c:${c}"><span class="db-ic">${ic}</span><div><b>${v}</b><span>${l}</span></div></div>`;
     open(`<div class="db-head"><div><h2>Your dashboard</h2><p class="db-sub">${dn ? "Great going — keep the streak alive!" : "Start any lesson and tick it when you finish."}</p></div>
         <div class="db-ring big" style="--p:${opc};--c:#7c3aed"><b>${opc}%</b><small>overall</small></div></div>
       <div class="db-top">${tile("✓", "#16a34a", dn, `of ${tot} lessons done`)}${tile("🔥", "#f97316", st, st === 1 ? "day streak" : "days streak")}${tile("📅", "#0ea5e9", days.size, days.size === 1 ? "day learning" : "days learning")}${tile("★", "#eab308", bmIds.length, bmIds.length === 1 ? "bookmark" : "bookmarks")}</div>
-      <div class="db-week"><b>This week</b><div>${wk.join("")}</div></div>
+      <div class="db-cal" id="dbCal">${cal(0)}</div>
       <h3>Your courses</h3><div class="db-grid">${rows}</div>
       <h3>Bookmarked lessons</h3>${bmIds.length ? `<div class="db-list">${list(bmIds)}</div>` : '<div class="db-empty"><span>☆</span><p>Click <b>Save</b> next to Listen on any lesson to bookmark it here.</p></div>'}
       <h3>Lessons with your notes</h3>${nIds.length ? `<div class="db-list">${list(nIds, id => notes[id])}</div>` : '<div class="db-empty"><span>✎</span><p>Write in <b>My notes</b> at the bottom of any lesson — it will show up here.</p></div>'}`);
