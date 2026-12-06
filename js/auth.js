@@ -29,6 +29,9 @@ function guestChip() {
   c.querySelector(".g-sign").onclick = () => login();
   document.body.appendChild(c);
 }
+let unsubAnn = null;
+function listenAnnounce() { if (unsubAnn) return; try { unsubAnn = onSnapshot(doc(db, "config", "announce"), s => { window.__announce = s.exists() ? s.data() : null; window.dispatchEvent(new Event("atlas-announce")); }, () => {}); } catch (e) {} }
+window.atlasDb = () => db;
 function asGuest() { try { localStorage.setItem(GKEY, "1"); } catch (e) {} setAcc("guest"); open(); guestChip(); }
 const LKEY = "genai_atlas_last";              // last activity time, shared by all tabs
 const IDLE_MS = 60 * 60 * 1000, WARN_MS = 55 * 60 * 1000;   // sign out after 60 minutes with no activity                // uid last seen as approved: lets the page open at once on return visits
@@ -293,10 +296,10 @@ function notifyOwner(u) {
 /* ---------- progress sync: localStorage <-> Firestore progress/{uid} ---------- */
 let progRef = null, pushT = null, lastPushed = "", unsubProg = null;
 function readLocal() { try { return JSON.parse(localStorage.getItem(PKEY) || "{}"); } catch (e) { return {}; } }
-const PF = o => ({ done: o.done || {}, bm: o.bm || {}, notes: o.notes || {}, days: o.days || [] });   // everything that is saved to the account
+const PF = o => ({ done: o.done || {}, bm: o.bm || {}, notes: o.notes || {}, days: o.days || [], fb: o.fb || {}, last: o.last || {} });   // everything that is saved to the account
 function writeLocal(done, ts, extra) {
   const o = readLocal(); o.done = done || {}; o.ts = ts || Date.now();
-  if (extra) { o.bm = extra.bm || {}; o.notes = extra.notes || {}; o.days = extra.days || []; }
+  if (extra) { o.bm = extra.bm || {}; o.notes = extra.notes || {}; o.days = extra.days || []; o.fb = extra.fb || {}; o.last = extra.last || {}; }
   try { localStorage.setItem(PKEY, JSON.stringify(o)); } catch (e) {}
   window.dispatchEvent(new CustomEvent("progress-remote"));
 }
@@ -306,6 +309,7 @@ function pushNow() {
   setDoc(progRef, { ...f, ts: o.ts || Date.now(), updatedAt: serverTimestamp(), count: Object.keys(f.done).length }).catch(() => { lastPushed = ""; });
 }
 window.cloudSave = () => { clearTimeout(pushT); pushT = setTimeout(pushNow, 400); };
+let lazyT = null; window.cloudSaveLazy = () => { if (lazyT) return; lazyT = setTimeout(() => { lazyT = null; pushNow(); }, 30000); };
 async function startSync(uid) {
   progRef = doc(db, "progress", uid);
   const sameUser = localStorage.getItem(UKEY) === uid;
@@ -416,7 +420,8 @@ onAuthStateChanged(auth, async user => {
       localStorage.setItem(OKEY, user.uid); setAcc("full"); open();
       if (!started) { started = true; const ra = s.data() && s.data().requestedAt; chip(user, isAdmin, ra && ra.toDate ? ra.toDate().toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" }) : null); try { await startSync(user.uid); } catch (e) {} }
       if (window.onAuthReady) window.onAuthReady({ user, isAdmin, db });
-    } else { started = false; progRef = null; localStorage.removeItem(OKEY); if (unsubProg) { unsubProg(); unsubProg = null; } if (st === "rejected") { setAcc("guest"); show(s.data().revoked ? "revoked" : "rejected", { user }); } else { setAcc("pending"); open(); if (!document.querySelector(".uchip")) chip(user, false, null); } }
+      listenAnnounce();
+    } else { started = false; progRef = null; localStorage.removeItem(OKEY); if (unsubProg) { unsubProg(); unsubProg = null; } if (st === "rejected") { setAcc("guest"); show(s.data().revoked ? "revoked" : "rejected", { user }); } else { setAcc("pending"); open(); listenAnnounce(); if (!document.querySelector(".uchip")) chip(user, false, null); } }
   }, () => show("error", { user }));
 });
 export { auth, db };
