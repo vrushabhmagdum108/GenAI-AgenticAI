@@ -406,7 +406,7 @@ window.PRACTICE = (window.PRACTICE || []).concat([
 }`},
  why:'The answer can never be longer than the first word. We shrink it until every other word starts with it; an empty prefix always matches, so the loop ends.',big:'Time O(n × m), Space O(m) for n words of length m'},
 
-{id:'s15',cat:'Strings',lvl:'M',t:'String Compression',
+{id:'s15',cat:'Strings',lvl:'E',t:'String Compression',
  q:'Compress runs of the same character as "character + count". Every character gets its count, even if it is 1.',
  ex:[['s = "aaabbc"','"a3b2c1"'],['s = "abc"','"a1b1c1"']],
  sig:{name:'compress',args:[['s','str']],ret:'str'},

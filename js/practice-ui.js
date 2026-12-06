@@ -4,6 +4,7 @@
   const C = window.PracticeCore, ALL = window.PRACTICE || [];
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const LV = { E: 'Easy', M: 'Medium', H: 'Hard' };
   const LANGS = [['py', 'Python'], ['java', 'Java'], ['cs', 'C#']];
   const KEY = 'genai_syllabus137_v1', CATS = [...new Set(ALL.map(p => p.cat))];
   const rd = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
@@ -97,12 +98,12 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
     document.getElementById('crumbT').textContent = 'All problems';
     $('#pv').innerHTML = `<section class="cp-hero"><div class="kick">GenAI Atlas · Coding Practice</div><h1>Coding practice</h1>
       <p>Classic interview problems. Write your answer in <b>Python</b>, <b>Java</b> or <b>C#</b>, run it in the browser, and press <b>Check</b> to test it against hidden test cases.</p>
-      <div class="cp-sum"><span><b>${n}</b> of <b>${ALL.length}</b> solved</span><span class="cp-bar"><i style="width:${(n / ALL.length * 100).toFixed(1)}%"></i></span></div>
-      <div class="cp-filt" id="cpF"><button data-c="" class="on">All</button>${CATS.map(c => `<button data-c="${esc(c)}">${esc(c)}</button>`).join('')}<span></span><button data-l="E">Easy</button><button data-l="M">Medium</button></div></section>
+      <div class="cp-sum"><span><b>${n}</b> of <b>${ALL.length}</b> solved</span><span>${['E','M','H'].map(k => `${LV[k]} ${ALL.filter(p => p.lvl === k && solved(p.id)).length}/${ALL.filter(p => p.lvl === k).length}`).join(' · ')}</span><span class="cp-bar"><i style="width:${(n / ALL.length * 100).toFixed(1)}%"></i></span></div>
+      <div class="cp-filt" id="cpF"><button data-c="" class="on">All</button>${CATS.map(c => `<button data-c="${esc(c)}">${esc(c)}</button>`).join('')}<span></span><button data-l="E">Easy</button><button data-l="M">Medium</button><button data-l="H">Hard</button></div></section>
       <div class="cp-list" id="cpL"></div>`;
     let fc = '', fl = '';
     const draw = () => { $('#cpL').innerHTML = CATS.filter(c => !fc || c === fc).map(c => { const ps = ALL.filter(p => p.cat === c && (!fl || p.lvl === fl)); if (!ps.length) return '';
-      return `<div class="cp-cat"><h3>${esc(c)} <small>${ps.filter(p => solved(p.id)).length}/${ps.length} solved</small></h3><div class="cp-grid">${ps.map(p => `<a class="cp-item${solved(p.id) ? ' done' : ''}" href="#${p.id}"><span class="cp-st"></span><span class="cp-t">${esc(p.t)}</span><span class="lv ${p.lvl}">${p.lvl === 'E' ? 'Easy' : 'Medium'}</span></a>`).join('')}</div></div>`; }).join(''); };
+      return `<div class="cp-cat"><h3>${esc(c)} <small>${ps.filter(p => solved(p.id)).length}/${ps.length} solved</small></h3><div class="cp-grid">${ps.map(p => `<a class="cp-item${solved(p.id) ? ' done' : ''}" href="#${p.id}"><span class="cp-st"></span><span class="cp-t">${esc(p.t)}</span><span class="lv ${p.lvl}">${LV[p.lvl]}</span></a>`).join('')}</div></div>`; }).join(''); };
     $('#cpF').onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('c' in b.dataset) { fc = b.dataset.c; $('#cpF').querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b)); } else { fl = fl === b.dataset.l ? '' : b.dataset.l; $('#cpF').querySelectorAll('[data-l]').forEach(x => x.classList.toggle('on', x.dataset.l === fl)); } draw(); };
     draw(); window.scrollTo({ top: 0 });
   }
@@ -112,7 +113,7 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
     document.getElementById('crumbT').textContent = p.cat + ' › ' + p.t;
     $('#pv').innerHTML = `<div class="cp-nav"><a href="#" class="tb">← All problems</a><span></span>${prev ? `<a class="tb" href="#${prev.id}">← Prev</a>` : ''}${next ? `<a class="tb" href="#${next.id}">Next →</a>` : ''}</div>
     <div class="cp-wrap"><section class="cp-q card">
-      <div class="cp-qh"><span class="lv ${p.lvl}">${p.lvl === 'E' ? 'Easy' : 'Medium'}</span><span class="cp-cat-t">${esc(p.cat)}</span>${solved(p.id) ? '<span class="cp-ok">✓ Solved</span>' : ''}</div>
+      <div class="cp-qh"><span class="lv ${p.lvl}">${LV[p.lvl]}</span><span class="cp-cat-t">${esc(p.cat)}</span>${solved(p.id) ? '<span class="cp-ok">✓ Solved</span>' : ''}</div>
       <h1>${esc(p.t)}</h1><p class="cp-desc">${esc(p.q)}</p>
       ${p.ex.map((e, k) => `<div class="cp-ex"><b>Example ${k + 1}</b><div><span>Input:</span> <code>${esc(e[0])}</code></div><div><span>Output:</span> <code>${esc(e[1])}</code></div></div>`).join('')}
       <div class="cp-hints">${p.hints.map((h, k) => `<details><summary>💡 Hint ${k + 1}</summary><p>${esc(h)}</p></details>`).join('')}</div>
