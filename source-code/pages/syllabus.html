@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/pages/syllabus.html"><meta property="og:image" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/assets/og.png">
 
-<script>(function(){var V="1796537506";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd")!==t){sessionStorage.setItem("atlas_upd",t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var V="1796538123";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd")!==t){sessionStorage.setItem("atlas_upd",t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
 <style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}</style><link rel="prefetch" href="../syllabus.html"><link rel="prefetch" href="../projects.html"><link rel="prefetch" href="../../index.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
@@ -104,13 +104,13 @@ mark{background:rgba(251,191,36,.25);color:#fff;border-radius:3px}
 </style>
 <link rel="stylesheet" href="../css/shell.css?v=34">
 <script>window.XS={tab:"syllabus",course:"Course: <b>Syllabus</b> · 385 topics",nav:[{group:'Syllabus',tag:'S',items:[{label:'GenAI syllabus',href:'#genai',id:'genai',on:!/agentic|python/.test(location.hash)},{label:'Agentic AI syllabus',href:'#agentic',id:'agentic',on:/agentic/.test(location.hash)},{label:'Python syllabus',href:'#python',id:'python',on:/python/.test(location.hash)}]}]};</script>
-<script>try{if(!localStorage.getItem("genai_atlas_ok")||Date.now()-(+localStorage.getItem("genai_atlas_last")||0)>36e5)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script><link rel="stylesheet" href="../css/gate.css?v=38"><script>try{var t=localStorage.getItem("genai_theme");if(t&&t!=="midnight")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../css/themes.css?v=50"><link rel="stylesheet" href="../css/landing.css?v=37"><script src="../js/landing.js?v=38"></script></head>
+<script>try{if(!localStorage.getItem("genai_atlas_ok")||Date.now()-(+localStorage.getItem("genai_atlas_last")||0)>36e5)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script><link rel="stylesheet" href="../css/gate.css?v=38"><script>try{var t=localStorage.getItem("genai_theme");if(t&&t!=="midnight")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../css/themes.css?v=52"><link rel="stylesheet" href="../css/landing.css?v=37"><script src="../js/landing.js?v=38"></script></head>
 <body><div id="gate"></div>
 <script src="../js/shell.js?v=36"></script>
 <script src="../js/progress.js?v=36"></script>
 <main>
   <div class="topbar"><div class="crumb">Syllabus › <b id="crumbT">GenAI</b></div>
-    <button class="tb pri" id="expxl">Download Excel</button></div>
+    </div>
   <section class="hero">
     <div><div class="kick">GenAI Atlas · Learning path</div><h1>Syllabus &amp; progress tracker</h1>
       <p class="sub" id="sub"></p>
@@ -190,7 +190,7 @@ document.getElementById('q').oninput=render;
 document.getElementById('tog').onclick=e=>{allOpen=!allOpen;open={};e.target.textContent=allOpen?'Collapse all':'Expand all';render();};
 {const rb=document.getElementById('reset');let armed=0,rt;rb.onclick=()=>{if(!armed){armed=1;rb.textContent='Click again to clear';rt=setTimeout(()=>{armed=0;rb.textContent='Reset';},4000);return;}clearTimeout(rt);armed=0;rb.textContent='Reset';S.done={};persist();render();};}
 function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();}
-document.getElementById('expxl').onclick=()=>dl('GenAI_Tracker_Progress.xlsx',buildXlsx());
+(document.getElementById('expxl')||{}).onclick=()=>dl('GenAI_Tracker_Progress.xlsx',buildXlsx());
 (document.getElementById('expx')||{}).onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const L=[['ID','Track','Module key','Module','No.','Topic','Lesson','Status'].map(q).join(',')];trackerRows().forEach(r=>L.push(r.map(q).join(',')));dl('genai-tracker-progress.csv',new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}));};
 document.getElementById('imp').onclick=()=>document.getElementById('file').click();
 function csvRows(t){const out=[];let row=[],cell='',qq=false;for(let i=0;i<t.length;i++){const c=t[i];if(qq){if(c==='"'){if(t[i+1]==='"'){cell+='"';i++;}else qq=false;}else cell+=c;}else if(c==='"')qq=true;else if(c===','){row.push(cell);cell='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(cell);out.push(row);row=[];cell='';}else cell+=c;}if(cell||row.length){row.push(cell);out.push(row);}return out;}
