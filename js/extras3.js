@@ -86,7 +86,9 @@
         if (!document.querySelector("#ivSlot .iv")) return;
         const f = document.createElement("button"); f.type = "button"; f.className = "ai-btn"; f.innerHTML = "📝 Summary";
         f.title = "Open the summary notes of this lesson";
-        f.onclick = () => { if (locked()) return; const t = document.querySelector('#ivSlot [data-v="s"]'); if (t) t.click(); const sl = document.getElementById("ivSlot"); if (sl) sl.scrollIntoView({ behavior: "smooth", block: "start" }); };
+        f.onclick = () => { if (locked()) return; const t = document.querySelector('#ivSlot [data-v="s"]'); if (t) t.click(); const sl = document.getElementById("ivSlot"); if (sl) { const bar = document.querySelector(".topbar"); const off = (bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0) + 16;
+          let sc = sl.parentElement; while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+          if (sc && sc !== document.body) sc.scrollBy({ top: sl.getBoundingClientRect().top - off, behavior: "smooth" }); else window.scrollBy({ top: sl.getBoundingClientRect().top - off, behavior: "smooth" }); } };
         const anchor = head.querySelector(".bm-btn") || head.lastElementChild; head.insertBefore(f, anchor); return;
       }
       const b = document.createElement("button"); b.type = "button"; b.className = "ai-btn"; b.innerHTML = "✨ Summarise";
