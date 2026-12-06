@@ -744,3 +744,5 @@ html:not([data-acc=full]) #fbBox,body.lockv #fbBox,body.lockv #aiBox,body.lockv 
 .iv-s dl{margin:0}.iv-s dt{font-weight:800;margin-top:8px}.iv-s dd{margin:2px 0 0 0}
 .iv-take{font-weight:600;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--c1,#7c3aed) 9%,transparent)}
 @media(max-width:700px){.iv-2{grid-template-columns:1fr}.iv-a{padding-left:16px}.iv-tag{display:none}}
+
+.iv-a ul.iv-pts{margin:4px 0 2px;padding-left:20px}.iv-a ul.iv-pts li{margin:1px 0!important;padding-top:3px!important;padding-bottom:3px!important;line-height:1.55}.iv-a ul.iv-pts li::marker{color:var(--c1,#7c3aed)}
