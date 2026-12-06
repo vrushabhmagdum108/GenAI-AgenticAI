@@ -69,7 +69,7 @@
     const el = document.getElementById('ivSlot'); if (!el) return;
     if (!t || !t.definition) { el.innerHTML = ''; return; }
     const cur = (window.IVQ || {})[t.title];
-    const Q = cur ? cur.map(x => ({ q: x[0], a: Array.isArray(x[1]) ? `<ul class="iv-pts">${x[1].map(p => `<li>${p}</li>`).join('')}</ul>` : `<p>${x[1]}</p>`, tag: 'Interview' })) : questions(t);
+    const Q = cur ? cur.map(x => ({ q: x[0], a: Array.isArray(x[1]) ? `<ol class="iv-pts">${x[1].map(p => `<li>${p}</li>`).join('')}</ol>` : `<p>${x[1]}</p>`, tag: 'Interview' })) : questions(t);
     el.innerHTML = `<div class="sec-title"><i>05</i> Summary &amp; interview prep</div>
       <div class="card iv"><div class="iv-tabs"><button data-v="s" class="on">📝 Summary notes</button><button data-v="q">🎯 Interview questions <small>${Q.length}</small></button><span></span><button class="iv-all" data-a="1" hidden>Show all answers</button></div>
         <div class="iv-q" hidden>${Q.map((x, i) => `<details class="iv-item"><summary><span class="iv-n">Q${i + 1}</span><span class="iv-qt">${x.q}</span><span class="iv-tag">${x.tag}</span></summary><div class="iv-a">${x.a}</div></details>`).join('')}
