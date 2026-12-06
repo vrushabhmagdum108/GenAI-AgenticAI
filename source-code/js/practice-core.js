@@ -5,20 +5,20 @@
   const pascal = s => { const c = camel(s); return c[0].toUpperCase() + c.slice(1); };
   const NAME = { py: s => s, java: camel, cs: pascal };
   const TY = {
-    py: { int: 'int', str: 'str', bool: 'bool', 'int[]': 'list[int]', 'str[]': 'list[str]', 'str[][]': 'list[list[str]]', 'int[][]': 'list[list[int]]' },
-    java: { int: 'int', str: 'String', bool: 'boolean', 'int[]': 'int[]', 'str[]': 'String[]', 'str[][]': 'List<List<String>>', 'int[][]': 'int[][]' },
-    cs: { int: 'int', str: 'string', bool: 'bool', 'int[]': 'int[]', 'str[]': 'string[]', 'str[][]': 'List<List<string>>', 'int[][]': 'int[][]' }
+    py: { float: 'float', int: 'int', str: 'str', bool: 'bool', 'int[]': 'list[int]', 'str[]': 'list[str]', 'str[][]': 'list[list[str]]', 'int[][]': 'list[list[int]]' },
+    java: { float: 'double', int: 'int', str: 'String', bool: 'boolean', 'int[]': 'int[]', 'str[]': 'String[]', 'str[][]': 'List<List<String>>', 'int[][]': 'int[][]' },
+    cs: { float: 'double', int: 'int', str: 'string', bool: 'bool', 'int[]': 'int[]', 'str[]': 'string[]', 'str[][]': 'List<List<string>>', 'int[][]': 'int[][]' }
   };
   const DEF = {
-    py: { int: '0', str: '""', bool: 'False', 'int[]': '[]', 'str[]': '[]', 'str[][]': '[]', 'int[][]': '[]' },
-    java: { int: '0', str: '""', bool: 'false', 'int[]': 'new int[0]', 'str[]': 'new String[0]', 'str[][]': 'new ArrayList<>()', 'int[][]': 'new int[0][]' },
-    cs: { int: '0', str: '""', bool: 'false', 'int[]': 'new int[0]', 'str[]': 'new string[0]', 'str[][]': 'new List<List<string>>()', 'int[][]': 'new int[0][]' }
+    py: { float: '0.0', int: '0', str: '""', bool: 'False', 'int[]': '[]', 'str[]': '[]', 'str[][]': '[]', 'int[][]': '[]' },
+    java: { float: '0.0', int: '0', str: '""', bool: 'false', 'int[]': 'new int[0]', 'str[]': 'new String[0]', 'str[][]': 'new ArrayList<>()', 'int[][]': 'new int[0][]' },
+    cs: { float: '0.0', int: '0', str: '""', bool: 'false', 'int[]': 'new int[0]', 'str[]': 'new string[0]', 'str[][]': 'new List<List<string>>()', 'int[][]': 'new int[0][]' }
   };
   const q = s => JSON.stringify(s);
   function lit(lang, type, v) {
     if (type === 'str') return q(v);
     if (type === 'bool') return lang === 'py' ? (v ? 'True' : 'False') : String(v);
-    if (type === 'int') return String(v);
+    if (type === 'int' || type === 'float') return String(v);
     if (type === 'int[]') return lang === 'py' ? '[' + v.join(', ') + ']' : 'new int[]{' + v.join(', ') + '}';
     if (type === 'str[]') return lang === 'py' ? '[' + v.map(q).join(', ') + ']' : (lang === 'java' ? 'new String[]{' : 'new string[]{') + v.map(q).join(', ') + '}';
     if (type === 'int[][]') return lang === 'py' ? '[' + v.map(r => '[' + r.join(', ') + ']').join(', ') + ']'
