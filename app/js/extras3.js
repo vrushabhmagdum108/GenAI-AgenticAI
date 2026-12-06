@@ -81,16 +81,16 @@
     const h0 = $("#topicHead .hero"); if (!h0 || h0.querySelector(".ai-btn")) return;
     aiCheck().then(a => {
       const head = $("#topicHead .hero");
-      if (!head || head.querySelector(".ai-btn")) return;
-      if (!(a.sum || a.lm)) { /* no browser AI: jump to the ready-made summary notes at the end of the lesson */
-        if (!document.querySelector("#ivSlot .iv")) return;
-        const f = document.createElement("button"); f.type = "button"; f.className = "ai-btn"; f.innerHTML = "📝 Summary";
+      if (!head || head.querySelector(".ai-btn:not(.sum-jump)")) return;
+      if (document.querySelector("#ivSlot .iv") && !head.querySelector(".sum-jump")) { /* always offer a jump to the ready-made summary notes */
+        const f = document.createElement("button"); f.type = "button"; f.className = "ai-btn sum-jump"; f.innerHTML = "📝 Summary";
         f.title = "Open the summary notes of this lesson";
         f.onclick = () => { if (locked()) return; const t = document.querySelector('#ivSlot [data-v="s"]'); if (t) t.click(); const sl = document.getElementById("ivSlot"); if (sl) { const bar = document.querySelector(".topbar"); const off = (bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0) + 16;
           let sc = sl.parentElement; while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
           if (sc && sc !== document.body) sc.scrollBy({ top: sl.getBoundingClientRect().top - off, behavior: "smooth" }); else window.scrollBy({ top: sl.getBoundingClientRect().top - off, behavior: "smooth" }); } };
-        const anchor = head.querySelector(".bm-btn") || head.lastElementChild; head.insertBefore(f, anchor); return;
+        const anchor = head.querySelector(".bm-btn") || head.lastElementChild; head.insertBefore(f, anchor);
       }
+      if (!(a.sum || a.lm)) return;
       const b = document.createElement("button"); b.type = "button"; b.className = "ai-btn"; b.innerHTML = "✨ Summarise";
       b.onclick = () => {
         if (locked()) return;
