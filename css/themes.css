@@ -1488,3 +1488,33 @@ html body .code-card .rn-note b{color:#fbbf24!important}html body .code-card .rn
 html[data-theme="breeze"] body .ptip b{color:#0369a1!important}
 html:not([data-theme]),html[data-theme="midnight"]{--dim:#7c87b2}
 html[data-theme="aurora"]{--dim:#8590c4}
+/* ===== UI audit fixes ===== */
+/* 1. phone: lesson title buttons wrap under the title instead of pushing off-screen */
+@media(max-width:700px){
+ html body #topicHead .hero{flex-wrap:wrap;gap:10px 12px}
+ html body #topicHead .hero>div:nth-child(2){flex:1 1 calc(100% - 70px);min-width:0}
+ html body #topicHead .hero .listen-btn{margin-left:0}
+ html body #topicHead .hero :is(.listen-btn,.ai-btn,.bm-btn){padding:7px 12px;font-size:13px}
+}
+/* 2/3. phone: crumb gets its own row so the profile buttons never cover it */
+@media(max-width:900px){
+ html body.has-uchip :is(main>.topbar,#ptop){flex-wrap:wrap;row-gap:8px}
+ html body.has-uchip :is(main>.topbar,#ptop) .crumb{order:9;flex:0 0 calc(100% + 150px);margin-right:-150px;max-width:none;display:block;padding-top:2px}
+ html body #ptop .tb{font-size:0;padding:0 12px}html body #pPrev::before{content:"←";font-size:15px}html body #pNext::before{content:"→";font-size:15px}
+}
+/* 4. Neon: advanced module tag readable */
+html[data-theme="neon"] body .mod.adv .mod-h>span{color:#a3ff12!important}
+/* 5. Neon: dark text on lime */
+html[data-theme="neon"] body :is(.rm-seg button.on,.xs-item.on .n,.lab-nav .xs-item.cur .n,.xs-tracks a.on){color:#061018!important}
+/* 9. admin course tags */
+html body .tk.agentic{background:#0369a1!important}html body .tk.python{background:#c2410c!important}html body .tk.genai{background:#6d28d9!important}
+/* 10. phone: bigger tap targets */
+@media(max-width:700px){
+ html body :is(.mod-ctl button,.xs-ctl button,.xs-colall button){min-height:34px;padding:6px 12px}
+ html body .mod-map{width:34px;height:32px}
+ html body .db-li em,html body a.open,html body .tbl a{min-height:32px;display:inline-flex;align-items:center}
+}
+/* 11. Midnight: deeper blue so white text passes contrast */
+html:not([data-theme]),html[data-theme="midnight"]{--grad:linear-gradient(135deg,#3d6ef0 0%,#7c4dff 100%);--xs-grad:linear-gradient(135deg,#3d6ef0 0%,#7c4dff 100%)}
+/* 12. Admin Publish button in light themes */
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .ann .ok{color:#065f46!important}
