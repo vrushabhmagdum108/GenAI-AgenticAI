@@ -1537,3 +1537,11 @@ html:not([data-theme]) .btn.pri,html[data-theme="midnight"] .btn.pri{background:
 }
 html body .xs-menu,html body .menu-btn{color:var(--xs-text,var(--text))!important}
 html body .xs-menu svg,html body .menu-btn svg{stroke:currentColor!important}
+/* phones: bars with only a page name put the name under the profile row */
+@media(max-width:900px){
+ html body.has-uchip :is(main>.topbar,#ltop):not(:has(.tb,#doneBtn,button:not(.menu-btn)))::before{content:"";flex:1 0 100%;height:40px}
+ html body :is(.nx a,.stat a,a[href*="index.html#"]):not(.ls):not(.xs-item){min-height:32px;display:inline-flex;align-items:center}
+ html body .dh .x{width:38px;height:38px}
+}
+@media(max-width:900px){html body.has-uchip :is(main>.topbar,#ptop,#ltop) .crumb{margin-left:-48px;padding-left:4px}}
+@media(max-width:380px){html body .stats .stat b,html body .stats .st b{font-size:22px!important;white-space:nowrap}}
