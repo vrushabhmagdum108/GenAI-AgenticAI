@@ -1527,3 +1527,13 @@ html:not([data-theme]) .btn.pri,html[data-theme="midnight"] .btn.pri{background:
 /* top bars tall enough for the profile chip (two-line name) on every page */
 @media(min-width:901px){html body :is(main>.topbar,#ptop,#ltop,.main>.topbar){min-height:76px!important;box-sizing:border-box}}
 @media(min-width:901px){html body .uchip{display:flex;align-items:center}html body .uchip .u-row{min-height:52px;box-sizing:border-box}}
+/* mobile polish */
+@media(max-width:900px){
+ html body.has-uchip :is(main>.topbar,#ptop,#ltop){min-height:64px!important;align-items:center}
+ html body .ls.cur .tt::after{display:inline-block;margin:3px 0 0;white-space:nowrap}
+ html body .act{flex-wrap:wrap!important;justify-content:flex-start!important;gap:8px!important}
+ html body .act button{white-space:nowrap!important;height:34px!important;min-width:0!important;width:auto!important;padding:0 12px!important;display:inline-flex!important;align-items:center;gap:4px;font-size:13px!important}
+ html body .act .va{order:9}
+}
+html body .xs-menu,html body .menu-btn{color:var(--xs-text,var(--text))!important}
+html body .xs-menu svg,html body .menu-btn svg{stroke:currentColor!important}
