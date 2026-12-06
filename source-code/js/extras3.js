@@ -99,7 +99,24 @@
     const c = cur(); if (!c || !txt) return;
     wr(o => { o.notes = o.notes || {}; o.notes[c.id] = ((o.notes[c.id] || "").trim() + "\n" + txt.trim()).trim(); });
     const ta = $("#myNotes textarea"); if (ta) ta.value = (rd().notes || {})[c.id] || "";
+    paintSaved();
   }
+  /* saved notes shown neatly under the notes box */
+  function paintSaved() {
+    const c = cur(), box = $("#myNotes"); if (!c || !box) return;
+    let v = box.querySelector(".mn-saved");
+    if (!v) { v = document.createElement("div"); v.className = "mn-saved"; const st = box.querySelector(".mn-st"); (st || box.lastChild).after(v); }
+    const txt = ((rd().notes || {})[c.id] || "").trim();
+    if (!txt) { v.hidden = true; v.innerHTML = ""; return; }
+    const lines = txt.split(/\n+/).map(x => x.trim()).filter(Boolean);
+    v.hidden = false;
+    v.innerHTML = `<div class="ms-h"><b>📌 Your saved notes</b><small>${lines.length} ${lines.length === 1 ? "point" : "points"} · saved to your account</small><button type="button" class="ms-copy">Copy</button><button type="button" class="ms-edit">Edit</button></div>
+      <ul>${lines.map(l => `<li>${esc(l.replace(/^[•\-*]\s*/, ""))}</li>`).join("")}</ul>`;
+    v.querySelector(".ms-copy").onclick = e => { navigator.clipboard && navigator.clipboard.writeText(txt); e.target.textContent = "Copied ✓"; };
+    v.querySelector(".ms-edit").onclick = () => { const ta = box.querySelector("textarea"); if (ta) { ta.focus(); ta.scrollIntoView({ block: "center", behavior: "smooth" }); } };
+  }
+  let psT = null;
+  document.addEventListener("input", e => { if (e.target.matches && e.target.matches("#myNotes textarea")) { clearTimeout(psT); psT = setTimeout(paintSaved, 700); } });
   function aiNotes() {
     const box = $("#myNotes"); if (!box || box.querySelector(".ai-bar")) return;
     aiCheck().then(a => {
@@ -144,7 +161,7 @@
   /* ---------- remember the last lesson per course (admin "where people stop") ---------- */
   function last() { const c = cur(); if (!c || !full()) return; const o = rd(); if ((o.last || {})[c.k] === c.n) return; wr(x => { x.last = x.last || {}; x.last[c.k] = c.n; }, true); }
 
-  function decorate() { if (!cur()) return; feedback(); aiNotes(); aiLesson(); last(); paintAnn(); }
+  function decorate() { if (!cur()) return; feedback(); aiNotes(); paintSaved(); aiLesson(); last(); paintAnn(); }
   new MutationObserver(() => setTimeout(decorate, 0)).observe($("#topicHead"), { childList: true });
   setTimeout(decorate, 50);
 
