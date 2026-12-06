@@ -52,9 +52,9 @@
     const t0 = Date.now(); let phase = label, got = false;
     out.className = "ai-out busy"; out.innerHTML = `<span class="ai-spin"></span><span class="ai-ph"></span>`;
     const ph = out.querySelector(".ai-ph");
-    const tick = () => { if (got) return; const sec = Math.round((Date.now() - t0) / 1000); ph.textContent = phase + (sec > 1 ? ` · ${sec}s` : "") + (sec > 25 ? " — the first run can take a minute" : ""); };
+    const tick = () => { if (got) return; const sec = Math.round((Date.now() - t0) / 1000); ph.textContent = phase + (sec > 1 ? ` · ${sec}s` : "") + (sec > 25 ? " — almost there, the first time takes a little longer" : ""); };
     tick(); const iv = setInterval(tick, 1000);
-    return { on(k, v) { if (k === "dl") { phase = `Downloading the AI model to your browser (one time) … ${v}%`; tick(); }
+    return { on(k, v) { if (k === "dl") { phase = `Getting your AI assistant ready … ${v}%`; tick(); }
                        else if (k === "think") { phase = "Writing the summary"; tick(); }
                        else if (k === "text" && v) { got = true; out.className = "ai-out typing"; out.textContent = v; } },
              end() { clearInterval(iv); out.classList.remove("typing"); } };
@@ -82,7 +82,7 @@
           tabs.forEach(x => { x.classList.toggle("on", x.dataset.m === m); x.disabled = true; }); acts.hidden = true;
           const ui = runUI(out, "Reading this lesson");
           try { const r = await aiRun(m, lessonText(), ui.on); ui.end(); out.className = "ai-out"; out.textContent = r.trim(); acts.hidden = false; }
-          catch (e) { ui.end(); out.className = "ai-out err"; out.textContent = "Your browser's AI could not finish. If it is still downloading the model, try again in a minute."; }
+          catch (e) { ui.end(); out.className = "ai-out err"; out.textContent = "Your AI assistant is still getting ready. Please try again in a minute."; }
           busy = false; tabs.forEach(x => x.disabled = false); };
         box.querySelectorAll(".ai-tabs button").forEach(x => x.onclick = () => go(x.dataset.m));
         box.querySelector(".ai-x").onclick = () => box.remove();
