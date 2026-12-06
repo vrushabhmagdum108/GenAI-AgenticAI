@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin — GenAI Atlas</title>
-<script>(function(){var V="1796535729";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd")!==t){sessionStorage.setItem("atlas_upd",t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var V="1796536132";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd")!==t){sessionStorage.setItem("atlas_upd",t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
 <style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}</style><link rel="prefetch" href="../syllabus.html"><link rel="prefetch" href="../projects.html"><link rel="prefetch" href="../../index.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <script>try{if(!localStorage.getItem("genai_atlas_ok")||Date.now()-(+localStorage.getItem("genai_atlas_last")||0)>36e5)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
@@ -72,6 +72,10 @@ h1{font-size:32px;line-height:1.1;margin:6px 0 8px;letter-spacing:-.3px}
 .strip-c{margin-top:14px}.strip{display:flex;gap:4px;flex-wrap:wrap}.strip i{width:16px;height:16px;border-radius:4px;background:color-mix(in srgb,var(--muted) 18%,transparent)}.strip i.on{background:#16a34a}
 .ins-l.sc{max-height:260px;overflow:auto}.ins-c h3 small{font-size:12px;color:var(--muted);font-weight:600;margin-left:6px}.va{margin-right:6px;font-size:12.5px!important}
 @media(max-width:800px){.ucs{grid-template-columns:1fr}}
+.act .bk{border-color:#7f1d1d!important}.act .del{opacity:.85}
+.st.blocked{background:rgba(127,29,29,.18)!important;color:#ef4444!important}
+.logl{display:flex;flex-direction:column;gap:6px}.lg{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line,#2b3a68);border-radius:10px;font-size:13.5px}
+.lg b{min-width:110px}.lg span{flex:1}.lg small{color:var(--muted);font-size:12px}.lg.block b,.lg.delete b{color:#ef4444}.lg.approved b{color:#16a34a}
 </style>
 <script>window.XS={tab:"",course:"Course: <b>Admin</b> · access requests",nav:[{group:'Admin',tag:'A',items:[{label:'Access requests',href:'admin.html',on:true}]}]};</script>
 <script>try{var t=localStorage.getItem("genai_theme");if(t&&t!=="midnight")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../css/themes.css?v=50"><script src="../js/theme.js?v=40"></script>
@@ -85,14 +89,14 @@ h1{font-size:32px;line-height:1.1;margin:6px 0 8px;letter-spacing:-.3px}
 </main>
 <script src="../js/genai.js?v=33"></script><script src="../js/workflows.js?v=28"></script><script src="../js/agentic2.js?v=2"></script><script src="../js/py.js?v=3"></script>
 <script type="module">
-import { db } from "../js/auth.js?v=50";
-import { collection, onSnapshot, doc, updateDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { db } from "../js/auth.js?v=51";
+import { collection, onSnapshot, doc, updateDoc, setDoc, deleteDoc, addDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const TR = window.TRACKS || {}, PREF = { t: "genai", lg: "agentic", py: "python" }, LB = { genai: "GenAI", agentic: "Agentic AI", python: "Python" };
 const TOTAL = ["genai", "agentic", "python"].reduce((s, k) => s + ((TR[k] && TR[k].topics.length) || 0), 0) || 385;
 const title = id => { const m = String(id).match(/^(lg|py|t)(\d+)$/); if (!m) return esc(id); const k = PREF[m[1]], t = TR[k] && TR[k].topics[+m[2] - 1]; return `<i class="tk ${k}">${LB[k]}</i> ${t ? esc((t.badge ? t.badge + " " : "") + t.title) : esc(id)}`; };
 const dkey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const streak = days => { const s = new Set(days || []); let n = 0; const d = new Date(); if (!s.has(dkey(d))) d.setDate(d.getDate() - 1); while (s.has(dkey(d))) { n++; d.setDate(d.getDate() - 1); } return n; };
-let progD = {}, ann = null, annMsg = "", selUid = "";
+let progD = {}, ann = null, annMsg = "", selUid = "", logs = [];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = t => t && t.toDate ? t.toDate().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "—";
 let users = [], prog = {}, filter = "pending", me = null;
@@ -137,6 +141,8 @@ function insights() {
   <div class="ins"><div class="ins-c"><h3>Most completed lessons</h3>${li(top, "users")}</div><div class="ins-c"><h3>Where people stop</h3><p class="ins-n">The lesson each user last opened in a course</p>${li(stops, "users")}</div></div>`}
   <h2 class="sec">Lesson feedback <small>👍 ${up} · 👎 ${down} · ${fb.filter(f => f.m).length} reports</small></h2>
   ${fb.length ? `<div class="fbl">${fb.slice(0, 30).map(f => `<div class="fbr"><span class="fv">${f.v === 1 ? "👍" : f.v === -1 ? "👎" : "⚑"}</span><div><div>${title(f.id)}</div>${f.m ? `<p>${esc(f.m)}</p>` : ""}<small>${esc(em[f.uid] || "User")} · ${f.ts ? new Date(f.ts).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : ""}</small></div></div>`).join("")}</div>` : '<p class="ins-e">No feedback yet.</p>'}
+  <h2 class="sec">Activity log <small>last ${Math.min(logs.length, 25)} actions</small></h2>
+  ${logs.length ? `<div class="logl">${logs.slice(0, 25).map(l => `<div class="lg ${l.act}"><b>${{ approved: "✓ Approved", revoke: "Revoked", rejected: "✕ Rejected", block: "🚫 Blocked", unblock: "Unblocked", delete: "🗑 Deleted" }[l.act] || esc(l.act)}</b><span>${esc(l.who || l.email || l.uid)}${l.email && l.who ? ` · ${esc(l.email)}` : ""}</span><small>${new Date(l.at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}</small></div>`).join("")}</div>` : '<p class="ins-e">No actions yet.</p>'}
   <h2 class="sec">Users</h2>`;
 }
 function render() {
@@ -150,16 +156,16 @@ function renderX() {
     .sort((a, b) => (b.requestedAt?.seconds || 0) - (a.requestedAt?.seconds || 0));
   app.innerHTML = banner + `<div class="kick">GenAI Atlas · Owner</div><h1>Access requests</h1><p class="sub">Approve or reject people who signed in, and revoke access at any time. Changes apply to the user's screen at once.</p>
   <div class="stats"><div class="stat p"><small>Awaiting approval</small><b>${c("pending")}</b></div><div class="stat a"><small>Approved</small><b>${c("approved")}</b></div>
-   <div class="stat r"><small>Rejected / revoked</small><b>${c("rejected")}</b></div><div class="stat"><small>All users</small><b>${users.length}</b></div></div>
+   <div class="stat r"><small>Rejected / revoked / blocked</small><b>${c("rejected") + c("blocked")}</b></div><div class="stat"><small>All users</small><b>${users.length}</b></div></div>
   ${insights()}
-  <div class="fl">${[["pending", "Awaiting"], ["approved", "Approved"], ["rejected", "Rejected / revoked"], ["all", "All"]].map(([k, t]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${t}</button>`).join("")}</div>
+  <div class="fl">${[["pending", "Awaiting"], ["approved", "Approved"], ["rejected", "Rejected / revoked"], ["blocked", "🚫 Blocked"], ["all", "All"]].map(([k, t]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${t}</button>`).join("")}</div>
   <div class="tbl"><div class="row h"><span>User</span><span>Status</span><span>Requested</span><span>Progress</span><span></span></div>
   ${list.map(u => { const n = prog[u.id] || 0, self = u.id === me;
     return `<div class="row"><div class="who">${u.photo ? `<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">` : `<span class="ua">${esc((u.name || u.email || "?")[0].toUpperCase())}</span>`}<div><b>${esc(u.name || "—")}</b><span>${esc(u.email)}</span></div></div>
-    <span class="st ${esc(u.status)}">${u.status === "pending" ? "Awaiting" : u.status === "rejected" && u.revoked ? "Revoked" : esc(u.status)}</span>
+    <span class="st ${esc(u.status)}">${u.status === "pending" ? "Awaiting" : u.status === "blocked" ? "🚫 Blocked" : u.status === "rejected" && u.revoked ? "Revoked" : esc(u.status)}</span>
     <span class="dt">${fmt(u.requestedAt)}<br>Last seen: ${fmt(u.lastSeen)}</span>
     <div class="pg"><b>${Math.round(n / TOTAL * 100)}%</b> · ${n} / ${TOTAL} lessons<div class="bar"><i style="width:${Math.round(n / TOTAL * 100)}%"></i></div><small>🔥 ${streak((progD[u.id] || {}).days)}-day streak · active ${fmt((progD[u.id] || {}).updatedAt || u.lastSeen)}</small></div>
-    <div class="act">${progD[u.id] ? `<button class="tb va" data-va="${u.id}">View analytics</button>` : ""}${self ? '<span class="you">You (owner)</span>' : (u.status !== "approved" ? `<button class="ok" data-a="approved" data-id="${u.id}">${u.status === "rejected" ? (u.revoked ? "Restore access" : "Approve now") : "Approve"}</button>` : "") + (u.status === "approved" ? `<button class="no" data-a="revoke" data-id="${u.id}">Revoke access</button>` : u.status === "pending" ? `<button class="no" data-a="rejected" data-id="${u.id}">Reject</button>` : "")}</div></div>`; }).join("") || `<div class="empty">No users here.</div>`}</div>`;
+    <div class="act">${progD[u.id] ? `<button class="tb va" data-va="${u.id}">View analytics</button>` : ""}${self ? '<span class="you">You (owner)</span>' : (u.status === "blocked" ? `<button class="ok" data-a="unblock" data-id="${u.id}">Unblock</button>` : (u.status !== "approved" ? `<button class="ok" data-a="approved" data-id="${u.id}">${u.status === "rejected" ? (u.revoked ? "Restore access" : "Approve now") : "Approve"}</button>` : "") + (u.status === "approved" ? `<button class="no" data-a="revoke" data-id="${u.id}">Revoke access</button>` : u.status === "pending" ? `<button class="no" data-a="rejected" data-id="${u.id}">Reject</button>` : "") + `<button class="no bk" data-a="block" data-id="${u.id}">🚫 Block</button>`) + `<button class="no del" data-a="delete" data-id="${u.id}">🗑 Delete</button>`}</div></div>`; }).join("") || `<div class="empty">No users here.</div>`}</div>`;
   app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
   const pub = async on => { const t = (document.getElementById("annT").value || "").trim(); if (on && !t) { annMsg = "Write a message first."; return render(); }
     annMsg = "Saving…"; render(); try { await setDoc(doc(db, "config", "announce"), { text: on ? t : "", on, ts: Date.now() }); annMsg = on ? "Published ✓" : "Removed ✓"; } catch (e) { annMsg = "Could not save — paste the new Firestore rules (see SETUP.txt)."; } render(); };
@@ -169,11 +175,17 @@ function renderX() {
   document.getElementById("annPub").onclick = () => pub(true); document.getElementById("annOff").onclick = () => pub(false);
   app.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => {
     const act = b.dataset.a;
-    if ((act === "revoke" || act === "rejected") && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Click again to confirm"; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = act === "revoke" ? "Revoke access" : "Reject"; } }, 4000); return; }
+    const lab0 = b.textContent, uid = b.dataset.id, uu = users.find(x => x.id === uid) || {};
+    const ask = { revoke: "Click again to confirm", rejected: "Click again to confirm", block: "Click again to block", delete: "Click again — erases everything" }[act];
+    if (ask && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = ask; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = lab0; } }, 4000); return; }
+    if (act === "delete" && !confirm(`Delete ${uu.name || uu.email}?\n\nThis erases their account record, progress, notes, bookmarks and feedback. It cannot be undone.\nIf they sign in again they will appear as a new request.`)) { delete b.dataset.sure; b.textContent = lab0; return; }
     b.disabled = true; b.textContent = "Saving…";
-    const data = act === "revoke" ? { status: "rejected", revoked: true } : act === "approved" ? { status: "approved", revoked: false } : { status: "rejected", revoked: false };
-    try { await updateDoc(doc(db, "users", b.dataset.id), { ...data, decidedAt: serverTimestamp() }); }
-    catch (e) { b.disabled = false; b.textContent = "Try again"; }
+    try {
+      if (act === "delete") { await deleteDoc(doc(db, "progress", uid)).catch(() => {}); await deleteDoc(doc(db, "users", uid)); if (selUid === uid) selUid = ""; }
+      else { const data = act === "revoke" ? { status: "rejected", revoked: true } : act === "approved" ? { status: "approved", revoked: false } : act === "block" ? { status: "blocked", revoked: false } : act === "unblock" ? { status: "rejected", revoked: true } : { status: "rejected", revoked: false };
+        await updateDoc(doc(db, "users", uid), { ...data, decidedAt: serverTimestamp() }); }
+      addDoc(collection(db, "adminlog"), { act, uid, who: uu.name || "", email: uu.email || "", at: Date.now() }).catch(() => {});
+    } catch (e) { b.disabled = false; b.textContent = act === "delete" ? "Could not delete — update rules" : "Try again"; }
   });
 }
 document.getElementById("csv").onclick = () => {
@@ -189,6 +201,7 @@ function listen() {
   unsubs.push(onSnapshot(collection(db, "users"), s => { users = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); },
     () => { app.innerHTML = '<div class="empty">Reconnecting…</div>'; setTimeout(() => { if (curUid) listen(); }, 2500); }));
   unsubs.push(onSnapshot(collection(db, "progress"), s => { prog = {}; progD = {}; s.docs.forEach(d => { progD[d.id] = d.data(); prog[d.id] = Object.keys(d.data().done || {}).length; }); render(); }, () => {}));
+  unsubs.push(onSnapshot(query(collection(db, "adminlog"), orderBy("at", "desc"), limit(25)), s => { logs = s.docs.map(d => d.data()); render(); }, () => {}));
   unsubs.push(onSnapshot(doc(db, "config", "announce"), s => { ann = s.exists() ? s.data() : null; render(); }, () => {}));
 }
 /* one-click links from the request email: admin.html#approve=<uid> or #reject=<uid> */

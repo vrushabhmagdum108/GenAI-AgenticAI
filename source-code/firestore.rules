@@ -27,6 +27,12 @@ service cloud.firestore {
     match /progress/{uid} {
       allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
       allow write: if signedIn() && request.auth.uid == uid && (approved() || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // Owner-only log of approve / revoke / block / delete actions
+    match /adminlog/{id} {
+      allow read, write: if isAdmin();
     }
 
     // Site-wide announcement: every signed-in user can read it, only the owner can change it
