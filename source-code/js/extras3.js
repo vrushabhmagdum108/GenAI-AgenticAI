@@ -59,13 +59,20 @@
                        else if (k === "text" && v) { got = true; out.className = "ai-out typing"; out.textContent = v; } },
              end() { clearInterval(iv); out.classList.remove("typing"); } };
   }
-  const lessonText = () => { const c = $("#content").cloneNode(true); c.querySelectorAll("#accBar,#annBar,#lockWall,#myNotes,#fbBox,#aiBox,#doneSlot,.anim-card,button,.ai-bar,script,style").forEach(e => e.remove()); return c.innerText.replace(/\n{3,}/g, "\n\n").trim(); };
+  const lessonText = () => { const c = $("#content").cloneNode(true); c.querySelectorAll("#accBar,#annBar,#lockWall,#myNotes,#fbBox,#aiBox,#doneSlot,#ivSlot,.anim-card,button,.ai-bar,script,style").forEach(e => e.remove()); return c.innerText.replace(/\n{3,}/g, "\n\n").trim(); };
 
   function aiLesson() {
     const h0 = $("#topicHead .hero"); if (!h0 || h0.querySelector(".ai-btn")) return;
     aiCheck().then(a => {
       const head = $("#topicHead .hero");
-      if (!head || !(a.sum || a.lm) || head.querySelector(".ai-btn")) return;
+      if (!head || head.querySelector(".ai-btn")) return;
+      if (!(a.sum || a.lm)) { /* no browser AI: jump to the ready-made summary notes at the end of the lesson */
+        if (!document.querySelector("#ivSlot .iv")) return;
+        const f = document.createElement("button"); f.type = "button"; f.className = "ai-btn"; f.innerHTML = "📝 Summary";
+        f.title = "Open the summary notes of this lesson";
+        f.onclick = () => { if (locked()) return; const t = document.querySelector('#ivSlot [data-v="s"]'); if (t) t.click(); const sl = document.getElementById("ivSlot"); if (sl) sl.scrollIntoView({ behavior: "smooth", block: "start" }); };
+        const anchor = head.querySelector(".bm-btn") || head.lastElementChild; head.insertBefore(f, anchor); return;
+      }
       const b = document.createElement("button"); b.type = "button"; b.className = "ai-btn"; b.innerHTML = "✨ Summarise";
       b.onclick = () => {
         if (locked()) return;
