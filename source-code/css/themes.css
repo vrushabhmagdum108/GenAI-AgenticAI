@@ -1515,6 +1515,12 @@ html body .tk.agentic{background:#0369a1!important}html body .tk.python{backgrou
  html body .db-li em,html body a.open,html body .tbl a{min-height:32px;display:inline-flex;align-items:center}
 }
 /* 11. Midnight: deeper blue so white text passes contrast */
-html:not([data-theme]),html[data-theme="midnight"]{--grad:linear-gradient(135deg,#3d6ef0 0%,#7c4dff 100%);--xs-grad:linear-gradient(135deg,#3d6ef0 0%,#7c4dff 100%)}
+html:not([data-theme]),html[data-theme="midnight"]{--grad:linear-gradient(135deg,#3563e6 0%,#7c4dff 100%);--xs-grad:linear-gradient(135deg,#3563e6 0%,#7c4dff 100%)}
 /* 12. Admin Publish button in light themes */
 :is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .ann .ok{color:#065f46!important}
+/* remaining contrast + tap fixes */
+html body .uchip .ua{background:linear-gradient(135deg,#3563e6,#7c4dff)!important}
+html body .num{background:linear-gradient(135deg,#3563e6,#7c4dff)}
+html:not([data-theme]) .xs-course,html[data-theme="midnight"] .xs-course{color:#8f9acb!important}
+html:not([data-theme]) .btn.pri,html[data-theme="midnight"] .btn.pri{background:linear-gradient(135deg,#3563e6,#7c4dff)!important}
+@media(max-width:700px){html body a.open-l{display:inline-flex!important;align-items:center!important;min-height:34px!important;padding:0 8px!important}}

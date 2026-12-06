@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/pages/roadmap.html"><meta property="og:image" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/assets/og.png">
 
-<script>(function(){var V="1796538123";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd")!==t){sessionStorage.setItem("atlas_upd",t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var V="1796538303";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd")!==t){sessionStorage.setItem("atlas_upd",t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
 <style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}</style><link rel="prefetch" href="../syllabus.html"><link rel="prefetch" href="../projects.html"><link rel="prefetch" href="../../index.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
@@ -145,7 +145,7 @@ mark{background:rgba(251,191,36,.25);color:#fff;border-radius:3px}
 </style>
 
 <script>window.XS={tab:"roadmap",course:"Course: <b>Roadmap</b> · 385 lessons",nav:[{group:'Roadmap',tag:'R',items:[{label:'GenAI roadmap',href:'#genai',id:'genai',on:!/agentic|python/.test(location.hash)},{label:'Agentic AI roadmap',href:'#agentic',id:'agentic',on:/agentic/.test(location.hash)},{label:'Python roadmap',href:'#python',id:'python',on:/python/.test(location.hash)}]}]};</script>
-<script>try{if(!localStorage.getItem("genai_atlas_ok")||Date.now()-(+localStorage.getItem("genai_atlas_last")||0)>36e5)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script><link rel="stylesheet" href="../css/gate.css?v=38"><script>try{var t=localStorage.getItem("genai_theme");if(t&&t!=="midnight")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../css/themes.css?v=52"><link rel="stylesheet" href="../css/landing.css?v=37"><script src="../js/landing.js?v=38"></script></head>
+<script>try{if(!localStorage.getItem("genai_atlas_ok")||Date.now()-(+localStorage.getItem("genai_atlas_last")||0)>36e5)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script><link rel="stylesheet" href="../css/gate.css?v=38"><script>try{var t=localStorage.getItem("genai_theme");if(t&&t!=="midnight")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../css/themes.css?v=54"><link rel="stylesheet" href="../css/landing.css?v=37"><script src="../js/landing.js?v=38"></script></head>
 <body><div id="gate"></div>
 <script src="../js/shell.js?v=36"></script>
 <main>
@@ -187,8 +187,8 @@ function draw(){
   const R=document.getElementById('rm'); R.innerHTML=h;
   R.querySelectorAll('.st-h').forEach(x=>x.onclick=()=>{const a=document.createElement('a');a.href=`../index.html#${K}/t${x.dataset.n}`;document.body.appendChild(a);a.click();a.remove();});
 }
-function fromHash(){const m=location.hash.match(/^#(genai|agentic|python)/);K=m?m[1]:'genai';draw();}
-document.getElementById('rmSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{history.replaceState(null,'','#'+b.dataset.k)}catch(x){}K=b.dataset.k;draw();document.querySelectorAll('.xs-item').forEach(a=>a.classList.toggle('on',(a.getAttribute('href')||'')==='#'+K));};
+function fromHash(){const m=location.hash.match(/^#(genai|agentic|python)/);K=m?m[1]:'genai';draw();document.querySelectorAll('.xs-item[data-id]').forEach(x=>x.classList.toggle('on',x.dataset.id===K));const xs=document.querySelector('.xs');if(xs)xs.classList.remove('open');const sc=document.querySelector('.xs-scrim');if(sc)sc.classList.remove('show');window.scrollTo({top:0});}
+document.getElementById('rmSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{history.replaceState(null,'','#'+b.dataset.k)}catch(x){}K=b.dataset.k;draw();document.querySelectorAll('.xs-item[data-id]').forEach(a=>a.classList.toggle('on',a.dataset.id===K));};
 window.addEventListener('hashchange',fromHash);window.addEventListener('storage',draw);window.addEventListener('atlas-access',draw);window.addEventListener('progress-remote',draw);
 window.addEventListener('focus',draw);let mq=matchMedia('(max-width:900px)');mq.addEventListener&&mq.addEventListener('change',draw);
 fromHash();
