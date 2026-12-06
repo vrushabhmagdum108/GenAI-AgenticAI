@@ -141,12 +141,15 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
       <div class="cp-list" id="cpL"></div>`;
     let fc = '', fl = '';
     const draw = () => { $('#cpL').innerHTML = CATS.filter(c => !fc || c === fc).map(c => { const ps = ALL.filter(p => p.cat === c && (!fl || p.lvl === fl)); if (!ps.length) return '';
-      return `<div class="cp-cat"><h3>${esc(c)} <small>${ps.filter(p => solved(p.id)).length}/${ps.length} solved</small></h3><div class="cp-grid">${ps.map(p => `<a class="cp-item${solved(p.id) ? ' done' : ''}" href="#${p.id}"><span class="cp-st"></span><span class="cp-t">${esc(p.t)}</span><span class="lv ${p.lvl}">${LV[p.lvl]}</span></a>`).join('')}</div></div>`; }).join(''); };
+      return `<div class="cp-cat"><h3>${esc(c)} <small>${ps.filter(p => solved(p.id)).length}/${ps.length} solved</small></h3><div class="cp-grid">${ps.map(p => `<a class="cp-item${solved(p.id) ? ' done' : ''}" href="#${p.id}"><span class="cp-st"></span><span class="cp-t">${esc(p.t)}</span>${lockedP(p) ? '<span title="Sign in to unlock">🔒</span>' : ''}<span class="lv ${p.lvl}">${LV[p.lvl]}</span></a>`).join('')}</div></div>`; }).join(''); };
     $('#cpF').onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('c' in b.dataset) { fc = b.dataset.c; $('#cpF').querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b)); } else { fl = fl === b.dataset.l ? '' : b.dataset.l; $('#cpF').querySelectorAll('[data-l]').forEach(x => x.classList.toggle('on', x.dataset.l === fl)); } draw(); };
     draw(); window.scrollTo({ top: 0 });
   }
 
+  const freeP = p => ALL.find(x => x.cat === p.cat) === p;
+  const lockedP = p => !(window.ATLAS_FULL && window.ATLAS_FULL()) && !freeP(p);
   function probView(p) {
+    if (lockedP(p)) { document.getElementById('crumbT').textContent = p.cat + ' › ' + p.t; $('#pv').innerHTML = '<div class="cp-nav"><a href="#" class="tb">← All problems</a></div>' + window.lockBox('Sign in to open this problem', 'The first problem of every category is free. Sign in with Google to unlock all ' + ALL.length + ' problems with the runnable editor, hidden tests and solutions.'); window.scrollTo({ top: 0 }); return; }
     const i = ALL.indexOf(p), prev = ALL[i - 1], next = ALL[i + 1];
     document.getElementById('crumbT').textContent = p.cat + ' › ' + p.t;
     const MX = '<button class="lc-ib lc-mx" title="Maximize (Esc to restore)">⛶</button>';
