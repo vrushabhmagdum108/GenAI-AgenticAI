@@ -71,6 +71,10 @@ document.querySelectorAll('#tracks button').forEach(b=>b.onclick=()=>window.atla
 
 /* ---------- access: full (approved) / guest / pending — some lessons stay free ---------- */
 const ACC=()=>{const h=document.documentElement; if(!h.dataset.acc){let ok=null; try{ok=localStorage.getItem('genai_atlas_ok');}catch(e){} h.dataset.acc=ok?'full':'guest';} return h.dataset.acc;};
+function ORD(){const o=MODULES.flatMap(m=>m.topics);return o.length===TOPICS.length?o:TOPICS.map((_,i)=>i+1);}
+function pos(n){const i=ORD().indexOf(n);return i<0?n:i+1;}
+function stepN(n,d){const o=ORD(),i=o.indexOf(n);const j=i<0?n-1+d:i+d;return j>=0&&j<o.length?(i<0?j+1:o[j]):null;}
+window.__pos=n=>pos(n);
 function isFree(n){const t=TOPICS[n-1]; if(!t||t.capstone) return false; const m=MODULES[t.module]; const i=m.topics.indexOf(n), L=m.topics.length; return i<2||(L>=5&&i===Math.floor(L/2));}
 function isLocked(n){return ACC()!=='full'&&!isFree(n);}
 function nextFree(n){for(let k=n+1;k<=TOPICS.length;k++) if(isFree(k)) return k; for(let k=1;k<n;k++) if(isFree(k)) return k; return 1;}
@@ -114,7 +118,7 @@ function buildNav(){
     m.topics.forEach(n=>{
       const t=TOPICS[n-1], b=document.createElement('button');
       b.className='nav-item'+(isLocked(n)?' locked':(ACC()!=='full'&&isFree(n)?' free':'')); b.dataset.n=n;
-      b.innerHTML=`<span class="n${t.badge?' nb':''}">${t.badge||String(n).padStart(2,'0')}</span><span class="tt">${esc(t.title)}${t.capstone?'<i class="cap-tag">FINAL</i>':''}</span>${isLocked(n)?'<span class="lk" title="Locked"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>':''}<span class="dk" role="checkbox" tabindex="0" title="Mark as done" aria-label="Mark ${esc(t.title)} as done"></span>`;
+      b.innerHTML=`<span class="n${t.badge?' nb':''}">${t.badge||String(pos(n)).padStart(2,'0')}</span><span class="tt">${esc(t.title)}${t.capstone?'<i class="cap-tag">FINAL</i>':''}</span>${isLocked(n)?'<span class="lk" title="Locked"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>':''}<span class="dk" role="checkbox" tabindex="0" title="Mark as done" aria-label="Mark ${esc(t.title)} as done"></span>`;
       b.onclick=e=>{if(e.target.closest('.dk')){e.stopPropagation();setDone(n,!isDone(n));return;}go(n);closeMenu();window.scrollTo({top:0});};
       b.querySelector('.dk').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();setDone(n,!isDone(n));}};
       d.appendChild(b);
@@ -155,10 +159,10 @@ function go(n){
   visited.add(n); store.set(TRACKS[track].store,[...visited]); store.set('ai_last_'+track,n);
   const hh='#'+track+'/t'+n; if(location.hash!==hh){ try{ history.replaceState(null,'',hh); }catch(e){ location.hash=hh.slice(1); } }
   document.body.classList.toggle('cap',!!t.capstone);
-  $('#crumb').innerHTML=`${esc(TRACKS[track].name)} &nbsp;›&nbsp; ${esc(TRACKS[track].course)} &nbsp;›&nbsp; <b>Topic ${n} of ${TOPICS.length}</b>`;
+  $('#crumb').innerHTML=`${esc(TRACKS[track].name)} &nbsp;›&nbsp; ${esc(TRACKS[track].course)} &nbsp;›&nbsp; <b>Topic ${pos(n)} of ${TOPICS.length}</b>`;
   const flag=t.capstone?'<span class="flag cap">Final project</span>':mod.advanced?'<span class="flag adv">Advanced</span>':'';
   const NOTES=!!TRACKS[track].notes;
-  $('#topicHead').innerHTML=`<div class="hero fade"><div class="badge${NOTES?' nb':''}">${t.badge||String(n).padStart(2,'0')}</div><div><div class="kicker">${NOTES?esc(mod.tag.replace('T','Topic ')):'Module '+(t.module+1)} · ${esc(mod.name)}${flag}</div><h1>${esc(t.title)}</h1></div></div>`;
+  $('#topicHead').innerHTML=`<div class="hero fade"><div class="badge${NOTES?' nb':''}">${t.badge||String(pos(n)).padStart(2,'0')}</div><div><div class="kicker">${NOTES?esc(mod.tag.replace('T','Topic ')):'Module '+(t.module+1)} · ${esc(mod.name)}${flag}</div><h1>${esc(t.title)}</h1></div></div>`;
   if(NOTES){ const pn=$('#pyNotes'); pn.innerHTML=t.html; pn.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic)); if(window.PyRun) window.PyRun.mount(pn,t.codes); }
   else {
   const li=a=>a.map(x=>`<li>${x}</li>`).join('');
@@ -181,11 +185,11 @@ function go(n){
   $('#takeaway').textContent=t.takeaway;
   }
   if(window.IVPrep) window.IVPrep(NOTES?null:t);
-  const prev=TOPICS[n-2], next=TOPICS[n];
+  const pN=stepN(n,-1), nN=stepN(n,1), prev=pN?TOPICS[pN-1]:null, next=nN?TOPICS[nN-1]:null;
   $('#doneSlot').innerHTML=`<div class="donecard" id="doneCard"><span class="dci"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div><b></b><p></p></div><button class="dcb"><span></span></button></div>`;
   $('#doneCard').querySelector('.dcb').onclick=()=>setDone(current,!isDone(current));
-  $('#pager').innerHTML=(prev?`<button class="pg" data-go="${n-1}"><small>← Previous topic</small><span>${esc(prev.title)}</span></button>`:'')+
-                        (next?`<button class="pg next" data-go="${n+1}"><small>Next topic →</small><span>${esc(next.title)}</span></button>`:'');
+  $('#pager').innerHTML=(prev?`<button class="pg" data-go="${pN}"><small>← Previous topic</small><span>${esc(prev.title)}</span></button>`:'')+
+                        (next?`<button class="pg next" data-go="${nN}"><small>Next topic →</small><span>${esc(next.title)}</span></button>`:'');
   document.querySelectorAll('.pg').forEach(b=>b.onclick=()=>{go(+b.dataset.go);window.scrollTo({top:0,behavior:'smooth'});});
   $('#tbPrev').disabled=!prev; $('#tbNext').disabled=!next;
   updateNav(n);
@@ -193,8 +197,8 @@ function go(n){
   if(!NOTES) Player.load(t); else if(Player.pause) Player.pause();
 }
 $('#doneBtn').onclick=()=>setDone(current,!isDone(current));
-$('#tbPrev').onclick=()=>{go(current-1);window.scrollTo({top:0});};
-$('#tbNext').onclick=()=>{go(current+1);window.scrollTo({top:0});};
+$('#tbPrev').onclick=()=>{const x=stepN(current,-1);if(x)go(x);window.scrollTo({top:0});};
+$('#tbNext').onclick=()=>{const x=stepN(current,1);if(x)go(x);window.scrollTo({top:0});};
 $('#copyBtn').onclick=()=>{
   const txt=TOPICS[current-1].code, b=$('#copyBtn');
   const done=()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1400);};
@@ -215,8 +219,8 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='ArrowRight'){Player.pause();Player.next();}
   else if(e.key==='ArrowLeft') Player.prev();
   else if(e.key==='r'||e.key==='R') Player.reset(false);
-  else if(e.key===']'){go(current+1);window.scrollTo({top:0});}
-  else if(e.key==='['){go(current-1);window.scrollTo({top:0});}
+  else if(e.key===']'){const x=stepN(current,1);if(x)go(x);window.scrollTo({top:0});}
+  else if(e.key==='['){const x=stepN(current,-1);if(x)go(x);window.scrollTo({top:0});}
 });
 function parseHash(){ let m=location.hash.match(/^#(genai|agentic|python)\/t(\d+)$/); if(m) return [m[1],+m[2]]; m=location.hash.match(/^#(genai|agentic|python)$/); if(m) return [m[1],store.get('ai_last_'+m[1],1)]; m=location.hash.match(/^#t(\d+)$/); return m?['agentic',+m[1]]:null; }
 window.addEventListener('hashchange',()=>{const pg=location.hash.slice(1); if(PAGES[pg]){showPage(pg);return;} if(page) hidePage(); const h=parseHash(); if(!h) return; if(h[0]!==track) setTrack(h[0]); if(h[1]!==current||h[0]!==track) go(h[1]); else go(h[1]);});
