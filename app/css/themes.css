@@ -1524,3 +1524,6 @@ html body .num{background:linear-gradient(135deg,#3563e6,#7c4dff)}
 html:not([data-theme]) .xs-course,html[data-theme="midnight"] .xs-course{color:#8f9acb!important}
 html:not([data-theme]) .btn.pri,html[data-theme="midnight"] .btn.pri{background:linear-gradient(135deg,#3563e6,#7c4dff)!important}
 @media(max-width:700px){html body a.open-l{display:inline-flex!important;align-items:center!important;min-height:34px!important;padding:0 8px!important}}
+/* top bars tall enough for the profile chip (two-line name) on every page */
+@media(min-width:901px){html body :is(main>.topbar,#ptop,#ltop,.main>.topbar){min-height:76px!important;box-sizing:border-box}}
+@media(min-width:901px){html body .uchip{display:flex;align-items:center}html body .uchip .u-row{min-height:52px;box-sizing:border-box}}
