@@ -342,10 +342,17 @@ function chip(u, isAdmin, since) {
   c.innerHTML = `<button class="u-row" aria-expanded="false" aria-label="Open profile">${av}<div class="ut"><b>${esc(u.displayName || "Signed in")}</b><span class="role ${isAdmin ? "adm" : ""}">${isAdmin ? "Admin" : "User"}</span></div><svg class="u-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
   <div class="u-pop" hidden><div class="u-head">${av}<div><b>${esc(u.displayName || "")}</b><span>${esc(u.email)}</span></div></div>
    <dl><dt>Role</dt><dd><span class="role ${isAdmin ? "adm" : ""}">${isAdmin ? "Admin (owner)" : "User"}</span></dd>
-   <dt>Access</dt><dd class="u-ok">Approved</dd><dt>Member since</dt><dd>${since ? esc(since) : "—"}</dd>
-   <dt>Topics completed</dt><dd><b class="u-done">${doneCount()}</b> / 164</dd><dt>Auto sign-out</dt><dd>After 60 min of inactivity</dd></dl>
+   <dt>Access</dt><dd class="u-ok">${document.documentElement.dataset.acc === "pending" ? "Waiting for approval" : "Approved"}</dd><dt>Member since</dt><dd>${since ? esc(since) : "—"}</dd>
+   <dt>Topics completed</dt><dd><b class="u-done">${doneCount()}</b> / 385</dd><dt>Auto sign-out</dt><dd>After 60 min of inactivity</dd></dl>
    <div class="u-acts">${isAdmin ? `<a class="ub" href="${ROOT}pages/admin.html">Admin page</a>` : ""}<a class="ub" href="${ROOT}pages/syllabus.html">My progress</a><button class="ub out" id="uOut">Sign out</button></div></div>`;
   if (window.themeButton) c.prepend(window.themeButton());
+  const bl = document.createElement("button"); bl.type = "button"; bl.className = "nbell"; bl.setAttribute("aria-label", "Notifications"); bl.title = "Notifications";
+  bl.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="nb-dot"></i>`;
+  const np = document.createElement("div"); np.className = "nb-pop"; np.hidden = true;
+  c.appendChild(bl); c.appendChild(np);
+  bl.onclick = e => { e.stopPropagation(); np.hidden = !np.hidden; c.querySelectorAll(".u-pop,.th-pop").forEach(p => p.hidden = true); if (!np.hidden) { const a = window.__announce; if (a && a.on && a.ts) try { localStorage.setItem("atlas_bell_seen", String(a.ts)); } catch (x) {} paintBell(); } };
+  document.addEventListener("click", e => { if (!c.contains(e.target)) np.hidden = true; });
+  paintBell();
   host.appendChild(c);
   const row = c.querySelector(".u-row"), pop = c.querySelector(".u-pop");
   row.onclick = e => { e.stopPropagation(); const o = pop.hidden; pop.hidden = !o; c.querySelectorAll(".th-pop").forEach(p => p.hidden = true); row.setAttribute("aria-expanded", o); if (o) c.querySelector(".u-done").textContent = doneCount(); };
@@ -354,6 +361,15 @@ function chip(u, isAdmin, since) {
   c.querySelector("#uOut").onclick = () => signOut(auth);
 }
 window.addEventListener("progress-remote", () => { const d = document.querySelector(".uchip .u-done"); if (d) d.textContent = doneCount(); });
+/* notification bell: rings when the owner publishes an announcement the user has not opened yet */
+function paintBell() {
+  const bl = document.querySelector(".uchip .nbell"), np = document.querySelector(".uchip .nb-pop"); if (!bl || !np) return;
+  const a = window.__announce, live = !!(a && a.on && a.text); let seen = "";
+  try { seen = localStorage.getItem("atlas_bell_seen") || ""; } catch (e) {}
+  bl.classList.toggle("new", live && String(a.ts) !== seen);
+  np.innerHTML = `<div class="nb-h">Notifications</div>` + (live ? `<div class="nb-i"><span>📢</span><div><p>${esc(a.text)}</p><small>${new Date(a.ts).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}</small></div></div>` : `<div class="nb-e">You're all caught up. New announcements will appear here.</div>`);
+}
+window.addEventListener("atlas-announce", paintBell);
 // the Projects Lab redraws its sidebar: put the card back when that happens
 new MutationObserver(() => { if (profUser && !document.querySelector(".uchip")) chip(profUser, profAdmin, profSince); }).observe(document.body, { childList: true, subtree: true });
 
