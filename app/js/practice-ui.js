@@ -41,6 +41,10 @@
   function paintSide() {
     document.querySelectorAll('.xs-item[data-id]').forEach(a => {
       if (a.dataset.id === 'all') return; const d = solved(a.dataset.id);
+      const pr = ALL.find(x => x.id === a.dataset.id), lk = !!pr && lockedP(pr);
+      a.classList.toggle('is-lk', lk); let L = a.querySelector('.xs-lk');
+      if (lk && !L) { L = document.createElement('span'); L.className = 'xs-lk'; L.title = 'Sign in to unlock'; L.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'; a.appendChild(L); }
+      if (!lk && L) L.remove();
       a.classList.toggle('cp-done', d);
       let k = a.querySelector('.cp-dk');
       if (!k && canSave()) { k = document.createElement('span'); k.className = 'cp-dk'; k.setAttribute('role', 'checkbox'); k.tabIndex = 0; a.appendChild(k); }
@@ -161,10 +165,10 @@ self.onmessage=async e=>{const send=(t,v)=>self.postMessage({t,v});
     draw(); window.scrollTo({ top: 0 });
   }
 
-  const freeP = p => ALL.find(x => x.cat === p.cat) === p;
+  const freeP = p => ALL.filter(x => x.cat === p.cat).indexOf(p) < 3;
   const lockedP = p => !(window.ATLAS_FULL && window.ATLAS_FULL()) && !freeP(p);
   function probView(p) {
-    if (lockedP(p)) { document.getElementById('crumbT').textContent = p.cat + ' › ' + p.t; $('#pv').innerHTML = '<div class="cp-nav"><a href="#" class="tb">← All problems</a></div>' + window.lockBox('Sign in to open this problem', 'The first problem of every category is free. Sign in with Google to unlock all ' + ALL.length + ' problems with the runnable editor, hidden tests and solutions.'); window.scrollTo({ top: 0 }); return; }
+    if (lockedP(p)) { document.getElementById('crumbT').textContent = p.cat + ' › ' + p.t; $('#pv').innerHTML = '<div class="cp-nav"><a href="#" class="tb">← All problems</a></div>' + window.lockBox('Sign in to open this problem', 'The first 3 problems of every category are free. Sign in with Google to unlock all ' + ALL.length + ' problems with the runnable editor, hidden tests and solutions.'); window.scrollTo({ top: 0 }); return; }
     const i = ALL.indexOf(p), prev = ALL[i - 1], next = ALL[i + 1];
     document.getElementById('crumbT').textContent = p.cat + ' › ' + p.t;
     const MX = '<button class="lc-ib lc-mx" title="Maximize (Esc to restore)">⛶</button>';
