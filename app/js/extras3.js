@@ -22,7 +22,7 @@
   window.addEventListener("atlas-announce", paintAnn);
 
   /* ---------- browser AI (Chrome / Edge built-in model) ---------- */
-  let AI = null;
+  let AI = null; const AIC = {};   /* summaries cached per lesson + mode */
   async function aiCheck() {
     if (AI) return AI;
     AI = { sum: false, lm: false };
@@ -70,7 +70,7 @@
       b.onclick = () => {
         if (locked()) return;
         let box = $("#aiBox"); if (box) { box.remove(); return; }
-        box = document.createElement("div"); box.id = "aiBox"; box.className = "card ai-box";
+        box = document.createElement("div"); box.id = "aiBox"; box.className = "card ai-box"; const lid = (cur() || {}).id || ""; box.dataset.id = lid;
         const modes = [["points", "Summary"], ["line", "One line"]].concat(a.lm ? [["simple", "Explain like I'm new"]] : []);
         box.innerHTML = `<div class="ai-h"><b>✨ Lesson summary</b><small>made by your browser's built-in AI, only from this page</small><button type="button" class="ai-x" aria-label="Close">✕</button></div>
           <div class="ai-tabs">${modes.map(([k, t]) => `<button type="button" data-m="${k}">${t}</button>`).join("")}</div><div class="ai-out"></div>
@@ -80,8 +80,10 @@
         let busy = false;
         const go = async m => { if (busy) return; busy = true; const tabs = box.querySelectorAll(".ai-tabs button");
           tabs.forEach(x => { x.classList.toggle("on", x.dataset.m === m); x.disabled = true; }); acts.hidden = true;
+          const key = lid + "|" + m;
+          if (AIC[key]) { out.className = "ai-out"; out.textContent = AIC[key]; acts.hidden = false; busy = false; tabs.forEach(x => x.disabled = false); return; }
           const ui = runUI(out, "Reading this lesson");
-          try { const r = await aiRun(m, lessonText(), ui.on); ui.end(); out.className = "ai-out"; out.textContent = r.trim(); acts.hidden = false; }
+          try { const r = (await aiRun(m, lessonText(), ui.on)).trim(); ui.end(); if (!box.isConnected) { busy = false; return; } AIC[key] = r; out.className = "ai-out"; out.textContent = r; acts.hidden = false; }
           catch (e) { ui.end(); out.className = "ai-out err"; out.textContent = "Your AI assistant is still getting ready. Please try again in a minute."; }
           busy = false; tabs.forEach(x => x.disabled = false); };
         box.querySelectorAll(".ai-tabs button").forEach(x => x.onclick = () => go(x.dataset.m));
@@ -161,7 +163,7 @@
   /* ---------- remember the last lesson per course (admin "where people stop") ---------- */
   function last() { const c = cur(); if (!c || !full()) return; const o = rd(); if ((o.last || {})[c.k] === c.n) return; wr(x => { x.last = x.last || {}; x.last[c.k] = c.n; }, true); }
 
-  function decorate() { if (!cur()) return; feedback(); aiNotes(); paintSaved(); aiLesson(); last(); paintAnn(); }
+  function decorate() { if (!cur()) return; const ab = $("#aiBox"); if (ab && ab.dataset.id !== cur().id) ab.remove(); feedback(); aiNotes(); paintSaved(); aiLesson(); last(); paintAnn(); }
   new MutationObserver(() => setTimeout(decorate, 0)).observe($("#topicHead"), { childList: true });
   setTimeout(decorate, 50);
 

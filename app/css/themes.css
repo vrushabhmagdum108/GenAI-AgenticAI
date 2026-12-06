@@ -1478,3 +1478,13 @@ html:is([data-theme="breeze"],[data-theme="mint"],[data-theme="cream"],[data-the
 .th-opt b{font-size:13px!important}.th-opt small{display:none!important}
 .th-warm{margin:6px 2px 0!important;padding:8px 6px 2px!important}
 .th-wh{font-size:12px!important;margin-bottom:2px!important}.th-wl{font-size:10.5px}
+/* ---- readability fixes (all themes) ---- */
+html body .dsteps li::before,html[data-theme] body .dsteps li::before{color:#fff!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .mod.adv .mod-h>span{color:#fff!important}
+html body .code-card .rn-note{color:#cbd5e1!important;background:#0f1629!important}
+html body .code-card .rn-note b{color:#fbbf24!important}html body .code-card .rn-note code{color:#fde68a!important;background:rgba(255,255,255,.08)!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .dsteps code{color:#0e7490!important;background:rgba(14,116,144,.1)!important}
+:is(html[data-theme="cream"],html[data-theme="lavender"],html[data-theme="mint"],html[data-theme="breeze"]) body .sv .num{color:#92400e!important}
+html[data-theme="breeze"] body .ptip b{color:#0369a1!important}
+html:not([data-theme]),html[data-theme="midnight"]{--dim:#7c87b2}
+html[data-theme="aurora"]{--dim:#8590c4}
