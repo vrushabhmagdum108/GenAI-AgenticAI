@@ -104,6 +104,7 @@
   const prog = $(".prog");
   if (prog) { const bar = document.createElement("div"); bar.className = "xbtns";
     bar.innerHTML = '<button type="button" data-x="d">📊 Dashboard</button><button type="button" data-x="g">📖 Glossary</button>';
-    bar.onclick = e => { const b = e.target.closest("button"); if (!b) return; if (typeof window.closeMenuX === "function") window.closeMenuX(); b.dataset.x === "d" ? dashboard() : glossary(); };
+    bar.onclick = e => { const b = e.target.closest("button"); if (!b) return; if (typeof window.closeMenuX === "function") window.closeMenuX(); if (b.dataset.x === "d" && document.documentElement.dataset.acc !== "full") { const pend = document.documentElement.dataset.acc === "pending"; open(`<div class="lockpanel"><div class="lw-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h2>${pend ? "Dashboard unlocks after approval" : "Sign in to use your dashboard"}</h2><p>${pend ? "Your account is waiting for the admin to approve it." : "Track your progress, streak, bookmarks and notes across all three courses."}</p>${pend ? "" : '<button type="button" class="lw-btn">Sign in with Google</button>'}</div>`); const lb = document.querySelector(".lockpanel .lw-btn"); if (lb) lb.onclick = () => window.atlasSignIn && window.atlasSignIn(); return; }
+    b.dataset.x === "d" ? dashboard() : glossary(); };
     prog.after(bar); }
 })();
