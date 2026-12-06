@@ -141,12 +141,16 @@ T.push({
 T.push({
   title:'Tokenization',
   definition:[
-    {term:'Tokenization',text:'Tokenization is the process of splitting text into smaller units called tokens. A token can be a sentence, a word or a punctuation mark, and it is the basic unit that every NLP model works with.'},
+    {term:'Tokenization',text:'Tokenization is the process of splitting text into smaller units called tokens. Text can be split at different levels: paragraph → sentence → word → subword → character. In NLP, a token usually means a word, a subword or a punctuation mark, and it is the basic unit that every NLP model works with.'},
+    {term:'Paragraph Tokenization (Segmentation)',text:'Paragraph tokenization splits a long document into separate paragraphs, usually wherever there is a blank line. It is the first, biggest split, and it is useful for long files such as loan agreements or for cutting documents into chunks for RAG.'},
     {term:'Sentence Tokenization',text:'Sentence tokenization splits a paragraph into separate sentences. It uses rules for full stops, question marks and exclamation marks, and it knows that "Mr." is not the end of a sentence.'},
     {term:'Word Tokenization',text:'Word tokenization splits a sentence into separate words and punctuation marks. For example, "Can I get 40 lakh?" becomes ["Can", "I", "get", "40", "lakh", "?"].'}
   ],
-  explain:'A model cannot understand a full paragraph at once; it needs the text broken into pieces. Tokenization first splits a customer message into sentences and then splits each sentence into words. These tokens are what we later count, stem, tag and convert into numbers. Simple split(" ") is not enough, because tokenizers also handle punctuation, numbers like "85,000" and short forms like "can\'t".',
+  explain:'A model cannot understand a full paragraph at once; it needs the text broken into pieces. The levels go from big to small: paragraph → sentence → word → subword → character. Splitting into paragraphs and sentences is often called segmentation. Tokenization first splits a customer message into sentences and then splits each sentence into words. These tokens are what we later count, stem, tag and convert into numbers. Simple split(" ") is not enough, because tokenizers also handle punctuation, numbers like "85,000" and short forms like "can\'t".',
   traits:[
+    {group:'Paragraph Tokenization',items:[
+      'It splits a document at blank lines, so each paragraph can be read, searched or summarised on its own.',
+      'It is mainly used for long documents and for RAG chunking; a paragraph is too big to be a token for a model.']},
     {group:'Sentence Tokenization',items:[
       'It splits text at sentence boundaries, so each question or statement from the customer can be handled separately.',
       'It is smarter than splitting at every full stop, because it understands abbreviations such as "Mr." and "Dr.".']},
