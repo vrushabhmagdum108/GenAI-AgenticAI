@@ -46,7 +46,7 @@ window.SUMQ = Object.assign(window.SUMQ || {}, {
  ['State is defined as a TypedDict or Pydantic model.', 'Each node returns only the fields it changed, and LangGraph merges them using reducers.'],
  ['Its biggest advantage is a single, clear source of truth for the whole workflow.'],
  ['The risk is that a large or messy state makes debugging hard and checkpoints expensive.'],
- ['State is the data of one run, memory is what is kept across turns, and persistence saves state to survive restarts.'] ],
+ ['State is the data of one run, memory is what is kept across turns, and persistence saves state to survive restarts.', '<b>Persistence:</b> The ability to save workflow data so it survives after execution ends.', '<b>Checkpoint:</b> A saved snapshot of the workflow\'s state at a particular point in execution.'] ],
  ex: 'class State(TypedDict): messages: list; amount: int; decision: str' },
 'Nodes, Edges, START & END': { p: [
  ['Nodes are the steps of a LangGraph graph, edges are the connections between them, and START and END mark the beginning and the finish.'],
