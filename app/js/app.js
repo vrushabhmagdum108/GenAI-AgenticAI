@@ -169,7 +169,7 @@ function go(n){
   const nli=a=>a.map(x=>{const n=(t.notes||[]).find(k=>x.startsWith(k[0]));return `<li>${x}${n?`<span class="pnote">${n[1]}</span>`:''}</li>`;}).join('');
   $('#cards').innerHTML=(t.bigpic?`<div class="card bigpic wide"><div class="ch"><span class="ic">${ic('target')}</span>${t.bigpic.k||'Big picture'} <small>${t.bigpic.title}</small></div><ul>${t.bigpic.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'')+
     `<div class="card what wide"><div class="ch"><span class="ic">${ic('help')}</span>What is it?</div>`+
-      `<div class="defs-wrap"><span class="lab">Definition${t.definition.length>1?'s':''}</span>${t.definition.map(d=>`<div class="defn"><b class="term">${d.term}</b><p>${d.text}</p></div>`).join('')}</div>`+
+      `<div class="defs-wrap"><span class="lab">Definition${t.definition.length>1?'s':''}</span>${t.definition.map(d=>`<div class="defn"><b class="term">${d.term}</b><p>${d.text}</p>${Array.isArray(d.pts)&&d.pts.length?`<ul class="dpts">${d.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`+
       `<div class="simple"><span>In simple words</span>${Array.isArray(t.explain)?`<ul class="spts">${li(t.explain)}</ul>`:`<p>${t.explain}</p>`}</div></div>`+
     `<div class="card traits"><div class="ch"><span class="ic">${ic('list')}</span>Key characteristics</div>${t.traits.map(g=>(g.group?`<div class="tgroup">${g.group}</div>`:'')+`<ul>${nli(g.items)}</ul>`).join('')}</div>`+
     `<div class="card why"><div class="ch"><span class="ic">${ic('target')}</span>Why is it used?</div><ul>${nli(t.why)}</ul></div>`+
