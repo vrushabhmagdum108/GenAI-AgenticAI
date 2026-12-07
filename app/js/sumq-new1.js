@@ -15,7 +15,23 @@ window.SUMQ = Object.assign(window.SUMQ || {}, {
  ['The key metric is time to first token (TTFT), which is the delay before the first word appears.', 'The total time stays about the same, but the app feels much faster.'],
  ['The last chunk carries a finish reason such as stop, length or tool_calls.', 'JSON validation, guardrails and saving must wait until the stream has finished.'],
  ['In a web app, FastAPI StreamingResponse forwards chunks to the browser.', 'LangChain .stream() and LangGraph stream modes use the same idea.'] ],
- ex: 'First word at 400 ms instead of a blank screen for 920 ms · finish_reason = "stop" after the last chunk' }
+ ex: 'First word at 400 ms instead of a blank screen for 920 ms · finish_reason = "stop" after the last chunk' } ,
+'Prompts and Instructions (Role, Task, Context, Rules, Format)': { p: [
+ ['A prompt is the complete input sent to an LLM for one request: the instructions, the context data and the question.'],
+ ['A clear prompt has five parts: role, task, context, rules and output format.', 'A vague one-line prompt has none of them, so the model has to guess.'],
+ ['Rules and role go in the system message, while the task and data go in the user message.', 'Pasted data is wrapped in delimiters such as &lt;&lt;&lt; &gt;&gt;&gt; so the model treats it as data, not instructions.'],
+ ['Instructions should be specific and measurable, such as "answer in 2 sentences", instead of vague, such as "keep it short".'],
+ ['A good prompt also says what to do when information is missing, for example "say you don\'t know".'],
+ ['Prompts are usually written as templates with placeholders and tested on real examples before use.'] ],
+ ex: 'Role: bank assistant · Task: explain the review in 2 sentences · Context: CIBIL 690, ratio 48% · Rules: use only the context · Format: plain text' },
+'Memory Management (Chat History, Window, Summary, Long-Term)': { p: [
+ ['Memory management is the way an AI application decides which past information to send to the LLM with each new request.'],
+ ['It is needed because LLM APIs are stateless, so the app must store the conversation and resend what the model needs.'],
+ ['Short-term memory is the current chat history, and long-term memory is facts saved across chats, such as name and language.'],
+ ['A sliding window keeps only the last few messages, and summary memory replaces older messages with a short summary.'],
+ ['Production chatbots use a hybrid: long-term facts + a summary of older turns + the last few messages.', 'This keeps the meaning while cutting tokens and cost.'],
+ ['Sensitive data must be masked before it is stored, and each conversation needs its own id.', 'LangChain and LangGraph automate this later with memory classes and checkpointers.'] ],
+ ex: '7 messages (70 tokens) → facts + summary + last 3 messages (43 tokens), 38% fewer tokens' }
 });
 window.IVQ = Object.assign(window.IVQ || {}, {
 'Message Roles (System, Developer, User, Assistant, Tool)': [
@@ -25,5 +41,13 @@ window.IVQ = Object.assign(window.IVQ || {}, {
 'LLM Streaming (Server-Sent Events, Time to First Token)': [
 ['What is LLM streaming, and why is it used?', ['LLM streaming is a way of receiving the model\'s answer in small pieces as soon as each piece is generated.', 'Streaming is used because users see the first words almost immediately instead of waiting for the full answer.', 'For example, the first word can appear after 400 ms instead of a blank screen for 920 ms.']],
 ['What is time to first token (TTFT)?', ['Time to first token is the time between sending the request and receiving the first piece of the answer.', 'Time to first token is the delay the user actually feels, so it is the most important speed metric for chat apps.', 'Streaming lowers the time to first token, even though the total time to finish stays about the same.']],
-['How do you handle a streamed response in an application?', ['The app turns on streaming with stream=True and reads each chunk as it arrives over Server-Sent Events.', 'The app adds each chunk\'s delta to the screen and joins all the deltas to build the full answer.', 'After the last chunk arrives with a finish reason such as "stop", the app validates, saves and logs the complete answer.']]]
+['How do you handle a streamed response in an application?', ['The app turns on streaming with stream=True and reads each chunk as it arrives over Server-Sent Events.', 'The app adds each chunk\'s delta to the screen and joins all the deltas to build the full answer.', 'After the last chunk arrives with a finish reason such as "stop", the app validates, saves and logs the complete answer.']]] ,
+'Prompts and Instructions (Role, Task, Context, Rules, Format)': [
+['What are the main parts of a good prompt?', ['A good prompt has five parts: role, task, context, rules and output format.', 'The role and rules usually go in the system message, while the task and the data go in the user message.', 'For example, "You are a bank assistant" is the role and "Explain the decision in two sentences" is the task.']],
+['Why should instructions be separated from data in a prompt?', ['Separating instructions from data helps the model understand which text it must follow and which text it must only read.', 'Data such as emails or documents is wrapped in delimiters like &lt;&lt;&lt; &gt;&gt;&gt; or XML tags.', 'This also reduces prompt injection, because hidden commands inside the data are treated as plain text.']],
+['What makes an instruction clear and effective?', ['A clear instruction is specific and measurable, such as "answer in 2 sentences" instead of "keep it short".', 'A clear instruction says what to do, not only what to avoid.', 'A clear prompt also tells the model what to do when the answer is not in the context, such as saying "I don\'t know".']]],
+'Memory Management (Chat History, Window, Summary, Long-Term)': [
+['Why do LLM applications need memory management?', ['LLM APIs are stateless, which means they do not remember earlier messages on their own.', 'The application must store the conversation and send the important parts with every new request.', 'Because the context window and token budget are limited, the app must decide what to keep and what to drop.']],
+['What is the difference between a sliding window and summary memory?', ['A sliding window keeps only the last few messages and drops the older ones, so it is simple but can forget early details.', 'Summary memory replaces older messages with a short summary written by an LLM, so important facts are kept with few tokens.', 'Many apps combine both: a summary of older turns plus the last few messages word for word.']],
+['What is the difference between short-term and long-term memory?', ['Short-term memory is the chat history of the current conversation.', 'Long-term memory is information saved outside the conversation, such as a user\'s name or preferred language, and loaded in future chats.', 'Long-term memory is usually stored in a database or vector store and must follow privacy rules.']]]
 });

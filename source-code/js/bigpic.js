@@ -29,20 +29,28 @@
       "Training huge Transformers on internet-scale text produced <b>LLMs</b> such as GPT, Claude, Gemini and Llama.",
       "Here you learn what happens inside an LLM: tokens, attention, training stages, sampling settings and evaluation.",
       "<b>Why it matters:</b> understanding the engine helps you choose models, control cost and fix bad outputs." ] },
-    62: { title: "From understanding LLMs to using them", pts: [
-      "Most companies do not train LLMs — they <b>use</b> them through APIs and open models.",
-      "This module is the practical toolkit: choosing a model, calling APIs, prompting, structured output and tool calling.",
-      "It also covers what keeps real apps safe: hallucination checks, prompt-injection defence, PII masking and responsible AI.",
-      "<b>Link to the next modules:</b> these skills are the base for RAG, frameworks and agents." ] },
+    62: { title: "Using LLMs in real applications", pts: [
+      "You now know the core building blocks of every LLM app. This module applies them to real-world decisions.",
+      "<b>What you learn:</b> choosing the right model (closed vs open, cost, speed, privacy), switching providers with OpenAI-compatible APIs, and multi-step prompting with ReAct and prompt chaining.",
+      "<b>Keeping it safe and affordable:</b> PII masking, responsible AI, caching and cost optimisation.",
+      "<b>Beyond text:</b> multimodal models that read images and understand speech.",
+      "<b>Link to the next modules:</b> these skills feed directly into RAG, frameworks and agents." ] },
+    63: { title: "LLM Core Concepts and Components", pts: [
+      "Before learning LangChain, LangGraph, RAG and Agentic AI, we need to understand how an LLM <b>communicates</b>, <b>receives instructions</b>, <b>processes information</b> and <b>generates responses</b>. This module covers these fundamentals in 13 topics, in order.",
+      "<b>1–3. Talking to the LLM:</b> Message Roles (system, developer, user, assistant, tool) → Prompts and Instructions (how we tell the model what to do and which rules to follow) → Prompt Engineering (how to write prompts that give accurate, useful answers).",
+      "<b>4–5. What the model knows:</b> Context Management (giving the relevant information for the current task) → Memory Management (keeping and reusing information from earlier messages).",
+      "<b>6–9. Controlling the output:</b> LLM Parameters (temperature, top-p, max tokens) → Structured Outputs (JSON) → Function / Tool Calling (using external functions and APIs) → Guardrails and Safety (blocking unwanted answers and validating inputs).",
+      "<b>10–13. How it works underneath and how we measure it:</b> Tokenization and Context Window → Embeddings (text as numbers for semantic search) → LLM Streaming (showing the answer as it is generated) → LLM Evaluation (measuring quality, accuracy and reliability).",
+      "<b>Where it leads:</b> every LangChain chain, RAG system and LangGraph agent is built from exactly these components." ] },
     77: { title: "Generative AI beyond text", pts: [
       "GenAI is not only chatbots — models also <b>create images, audio and synthetic data</b>.",
       "Autoencoders, GANs and diffusion models are the three main families for generating new data.",
       "<b>Why it matters:</b> diffusion powers image tools like Stable Diffusion, and GANs/VAEs help create synthetic data for testing fraud models without exposing real customers." ] },
-    80: { title: "Why RAG is needed", pts: [
+    81: { title: "Why RAG is needed", pts: [
       "LLMs do not know your company's private or latest documents, and they may <b>make up answers</b> (hallucinate).",
       "<b>RAG (Retrieval-Augmented Generation)</b> first searches your documents, then gives the relevant parts to the LLM so it answers from real facts with citations.",
       "It is the most common way companies use GenAI on their own data — policy chatbots, document Q&A, support assistants.",
-      "This module covers the full pipeline: chunking, embeddings, vector databases, retrieval, advanced RAG and evaluation." ] },
+      "This module builds on the embeddings you learned in Module 6 and covers the full pipeline: chunking, production vector databases, retrieval, advanced RAG and evaluation." ] },
     95: { title: "Why use frameworks", pts: [
       "Calling an LLM is easy, but real apps need prompts, memory, retrieval, tools and parsing — a lot of repeated code.",
       "<b>LangChain</b> and <b>LlamaIndex</b> give ready building blocks for these, so you build faster and can swap models easily.",
@@ -106,7 +114,11 @@
     59: { k: "How we got here", title: 'Why open-source and local LLMs', pts: ['<b>Before this:</b> Many top models are only available through paid cloud APIs.', '<b>The problem:</b> Cost, data privacy and offline needs make that unsuitable for some cases.', '<b>What this lesson adds:</b> Open models (Llama, Mistral, Qwen) run on your own machines with tools like Ollama.'] },
     60: { k: "How we got here", title: 'Why quantization', pts: ['<b>Before this:</b> Local LLMs are attractive.', '<b>The problem:</b> Full-precision models need more memory than most GPUs or laptops have.', '<b>What this lesson adds:</b> Quantization stores weights in fewer bits, so large models fit and run faster with little quality loss.'] },
     61: { k: "How we got here", title: 'Why reasoning models', pts: ['<b>Before this:</b> Standard LLMs answer in one pass.', '<b>The problem:</b> They make mistakes on multi-step maths, logic and planning.', '<b>What this lesson adds:</b> Reasoning models spend extra compute “thinking” step by step before answering.'] },
-    65: { k: "How we got here", title: 'From calling a model to steering it', pts: ['<b>Before this:</b> You can now call an LLM API.', '<b>The problem:</b> The same model gives very different quality depending on how you ask.', '<b>What this lesson adds:</b> Prompt engineering controls the output without any training.'] },
+    65: { k: "How we got here", title: 'From clear instructions to proven techniques', pts: ['<b>Before this:</b> You can write a clear five-part prompt — role, task, context, rules and format.', '<b>The problem:</b> Some tasks still fail: the model guesses the format, skips steps or gets the logic wrong.', '<b>What this lesson adds:</b> Proven techniques — zero-shot, few-shot and chain-of-thought — that improve answers without any training.'] },
+    54: { k: "How we got here", title: 'Why LLM parameters', pts: ['<b>Before this:</b> You decide what the model sees — prompt, context and memory.', '<b>The problem:</b> The same prompt can give creative or strict, short or long answers depending on how the model picks each token.', '<b>What this lesson adds:</b> Temperature, top-k, top-p and the context window — the settings that control how the answer is generated.'] },
+    51: { k: "How we got here", title: 'Why count tokens', pts: ['<b>Before this:</b> You can build a full request with prompts, tools and guardrails.', '<b>The problem:</b> Every word of it costs money and must fit inside the context window — and models count tokens, not words.', '<b>What this lesson adds:</b> How text becomes tokens, how to count them with tiktoken and how to estimate cost.'] },
+    80: { k: "How we got here", title: 'Why embeddings', pts: ['<b>Before this:</b> You know how LLMs read text as tokens.', '<b>The problem:</b> To find information by meaning (not exact words), text must become numbers that capture meaning.', '<b>What this lesson adds:</b> Embeddings and vector databases — the base of semantic search and RAG in Module 9.'] },
+    58: { k: "How we got here", title: 'Why evaluate LLMs', pts: ['<b>Before this:</b> You can build and stream complete LLM answers.', '<b>The problem:</b> You must prove the answers are good — and compare prompts or models with numbers, not opinions.', '<b>What this lesson adds:</b> Classic metrics: BLEU, ROUGE and perplexity — and where they fall short.'] },
     67: { k: "How we got here", title: 'Why context engineering', pts: ['<b>Before this:</b> Good prompts help.', '<b>The problem:</b> Real apps must also choose what documents, history and instructions go into a limited context window.', '<b>What this lesson adds:</b> Context engineering decides what the model sees — the base for RAG and agents.'] },
     68: { k: "How we got here", title: 'Why structured output', pts: ['<b>Before this:</b> LLMs reply in free text.', '<b>The problem:</b> Programs cannot reliably read free text — one changed sentence breaks your code.', '<b>What this lesson adds:</b> JSON/Pydantic outputs give data your application can trust.'] },
     69: { k: "How we got here", title: 'Why tool calling — the step towards agents', pts: ['<b>Before this:</b> LLMs only know their training data and can only write text.', '<b>The problem:</b> They cannot check live data, run calculations or take actions.', '<b>What this lesson adds:</b> Tool calling lets the model ask your code to run a function — this is the seed of Agentic AI.'] },
