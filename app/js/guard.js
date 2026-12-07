@@ -117,19 +117,3 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tick); else tick();
 })();
 
-/* Auto-hide top bar: reading down (page moves up) hides the bar with the profile; scrolling back up shows it again. */
-(function () {
-  const st = document.createElement("style");
-  st.textContent = ".topbar{transition:transform .25s ease}html.tb-hide .topbar{transform:translateY(-110%)}";
-  (document.head || document.documentElement).appendChild(st);
-  let last = window.scrollY || 0, ticking = false;
-  const upd = () => {
-    ticking = false;
-    const y = window.scrollY || 0, d = y - last;
-    if (Math.abs(d) < 6) return;
-    const open = document.querySelector(".umenu.on,.um.on,#bellPanel.on,.nb-panel.on");
-    document.documentElement.classList.toggle("tb-hide", d > 0 && y > 90 && !open);
-    last = y;
-  };
-  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
-})();

@@ -355,11 +355,11 @@ function chip(u, isAdmin, since) {
   document.querySelectorAll(".uchip").forEach(c => c.remove());
   const av = u.photoURL ? `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : `<span class="ua">${esc((u.displayName || u.email)[0].toUpperCase())}</span>`;
   const c = document.createElement("div"); c.className = "uchip";
-  c.innerHTML = `<button class="u-row" aria-expanded="false" aria-label="Open profile">${av}<div class="ut"><b>${esc(u.displayName || "Signed in")}</b><span class="role ${isAdmin ? "adm" : ""}">${isAdmin ? "Admin" : "User"}</span></div><svg class="u-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  c.innerHTML = `<button class="u-row" aria-expanded="false" aria-label="Open profile" title="${esc(u.displayName || u.email)}">${av}<div class="ut"><b>${esc(u.displayName || "Signed in")}</b><span class="role ${isAdmin ? "adm" : ""}">${isAdmin ? "Admin" : "User"}</span></div><svg class="u-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
   <div class="u-pop" hidden><div class="u-head">${av}<div><b>${esc(u.displayName || "")}</b><span>${esc(u.email)}</span></div></div>
    <dl><dt>Role</dt><dd><span class="role ${isAdmin ? "adm" : ""}">${isAdmin ? "Admin (owner)" : "User"}</span></dd>
    <dt>Access</dt><dd class="u-ok">${document.documentElement.dataset.acc === "pending" ? "Waiting for approval" : "Approved"}</dd><dt>Member since</dt><dd>${since ? esc(since) : "—"}</dd>
-   <dt>Topics completed</dt><dd><b class="u-done">${doneCount()}</b> / 385</dd><dt>Auto sign-out</dt><dd>After 60 min of inactivity</dd></dl>
+   <dt>Topics completed</dt><dd><b class="u-done">${doneCount()}</b> / 389</dd><dt>Auto sign-out</dt><dd>After 60 min of inactivity</dd></dl>
    <div class="u-acts">${isAdmin ? `<a class="ub" href="${ROOT}pages/admin.html">Admin page</a>` : ""}<a class="ub" href="${ROOT}pages/syllabus.html">My progress</a><button class="ub out" id="uOut">Sign out</button></div></div>`;
   if (window.themeButton) c.prepend(window.themeButton());
   const bl = document.createElement("button"); bl.type = "button"; bl.className = "nbell"; bl.setAttribute("aria-label", "Notifications"); bl.title = "Notifications";
