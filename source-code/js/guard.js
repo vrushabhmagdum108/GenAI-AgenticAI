@@ -64,3 +64,62 @@
     if (t >= (get('atlas_gnext') || FIRST)) show();
   }, 15e3);
 })();
+
+/* Screenshot shield (every page, admin exempt).
+   Websites cannot fully block screenshots, so this makes them hard and traceable:
+   1) the page is hidden whenever the site loses focus (Snipping Tool, Win+Shift+S, another app, DevTools, phone app switcher);
+   2) PrintScreen blanks the screen and clears the clipboard; Ctrl+Shift+S (Edge/Firefox page capture) is blocked;
+   3) a faint watermark with the signed-in user's email (or "Guest") covers every page.
+   The overlay and watermark live in the top window, so they also cover the embedded pages (practice, projects …). */
+(function () {
+  const h = location.hostname;
+  if (!(/(^|\.)vrushabhmagdum108\.github\.io$/.test(h) || h === "localhost" || h === "127.0.0.1")) return;
+  let TOP = window;
+  try { if (window.top !== window && window.top.document) TOP = window.top; } catch (e) { TOP = window; }
+  const isAdm = () => { try { return TOP.__atlasAdmin === true || window.__atlasAdmin === true; } catch (e) { return window.__atlasAdmin === true; } };
+  const blank = () => { try { TOP.__atlasShieldFlash && TOP.__atlasShieldFlash(); } catch (e) {} };
+  /* keys work in every frame */
+  document.addEventListener("keyup", e => { if (e.key === "PrintScreen" && !isAdm()) { blank(); try { const w = navigator.clipboard && navigator.clipboard.writeText("Screenshots are disabled on GenAI Atlas"); if (w && w.catch) w.catch(() => {}); } catch (x) {} } }, true);
+  document.addEventListener("keydown", e => {
+    const k = (e.key || "").toLowerCase();
+    if (isAdm()) return;
+    if (e.key === "PrintScreen") { blank(); }
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === "s" || k === "x")) { e.preventDefault(); e.stopPropagation(); blank(); }
+  }, true);
+  if (TOP !== window) return;                       // overlay + watermark are drawn once, by the top window
+
+  const css = document.createElement("style");
+  css.textContent =
+    "#atlasShield{position:fixed;inset:0;z-index:2147483646;display:none;place-items:center;text-align:center;background:var(--bg,#0b0d1a);color:var(--text,#e8e8f0);font:600 16px var(--sans,system-ui,sans-serif);cursor:pointer;padding:20px}" +
+    "#atlasShield.on{display:grid}#atlasShield b{display:block;font-size:20px;margin-bottom:6px}#atlasShield span{opacity:.7;font-weight:500;font-size:14px}" +
+    "#atlasMark{position:fixed;inset:0;z-index:2147483645;pointer-events:none;background-repeat:repeat;opacity:1}" +
+    "html.atlas-adm #atlasShield,html.atlas-adm #atlasMark{display:none!important}";
+  (document.head || document.documentElement).appendChild(css);
+  let shield, mark, flashUntil = 0, lastLabel = null;
+  const build = () => {
+    if (!document.body) return false;
+    if (!shield) { shield = document.createElement("div"); shield.id = "atlasShield"; shield.innerHTML = "<div><b>🔒 Content hidden</b><span>Screenshots are not allowed on GenAI Atlas.<br>Click here to continue.</span></div>"; shield.addEventListener("click", () => { flashUntil = 0; window.focus(); tick(); }); document.body.appendChild(shield); }
+    if (!mark) { mark = document.createElement("div"); mark.id = "atlasMark"; document.body.appendChild(mark); }
+    return true;
+  };
+  const svg = label => {
+    const t = label.replace(/[<>&"]/g, "");
+    const s = '<svg xmlns="http://www.w3.org/2000/svg" width="340" height="190"><text x="20" y="120" transform="rotate(-24 170 95)" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="#808080" fill-opacity=".13">' + t + '</text></svg>';
+    return 'url("data:image/svg+xml;utf8,' + encodeURIComponent(s) + '")';
+  };
+  const tick = () => {
+    if (!build()) return;
+    const adm = isAdm();
+    let label = "";
+    if (!adm) { let em = ""; try { em = window.__atlasEmail || ""; } catch (e) {} label = (em || "Guest") + " · GenAI Atlas"; }
+    if (label !== lastLabel) { lastLabel = label; mark.style.backgroundImage = label ? svg(label) : "none"; }
+    const hide = !adm && (document.hidden || !document.hasFocus() || Date.now() < flashUntil);
+    shield.classList.toggle("on", hide);
+  };
+  window.__atlasShieldFlash = () => { flashUntil = Date.now() + 1500; tick(); };
+  window.addEventListener("blur", () => setTimeout(tick, 0));
+  window.addEventListener("focus", tick);
+  document.addEventListener("visibilitychange", tick);
+  setInterval(tick, 250);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tick); else tick();
+})();

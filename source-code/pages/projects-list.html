@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentic AI Solutions</title>
-<script>(function(){var V="1796612393";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd"+location.pathname)!==t){sessionStorage.setItem("atlas_upd"+location.pathname,t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var V="1796620000";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd"+location.pathname)!==t){sessionStorage.setItem("atlas_upd"+location.pathname,t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
 <style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}</style><link rel="prefetch" href="../syllabus.html"><link rel="prefetch" href="../projects.html"><link rel="prefetch" href="../../index.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
@@ -57,8 +57,8 @@
 @media(max-width:900px){#ltop{padding:10px 16px 10px 64px}}
 </style><script>(function(){var full=false;try{full=!!localStorage.getItem('genai_atlas_ok')}catch(e){}if(full)return;
 document.addEventListener('DOMContentLoaded',function(){var cards=[].slice.call(document.querySelectorAll('.card')).filter(function(c){return c.querySelector('.head .num')});
-cards.slice(2).forEach(function(c){var h=c.querySelector('.head');[].slice.call(c.children).forEach(function(x){if(x!==h)x.style.display='none'});var d=document.createElement('div');d.className='gl-mini';d.innerHTML='🔒 <b>Sign in to read this solution.</b> Projects 1 and 2 are free. <button type="button">Sign in with Google</button>';d.querySelector('button').onclick=function(){try{(window.parent&&window.parent!==window&&window.parent.atlasSignIn?window.parent.atlasSignIn:window.atlasSignIn)()}catch(e){location.href='../index.html'}};c.appendChild(d)});});})();</script>
-<style>.gl-mini{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px dashed var(--line2);color:var(--muted);font-size:14px}.gl-mini b{color:var(--text)}.gl-mini button{margin-left:8px;padding:6px 12px;border-radius:8px;border:0;background:var(--grad,linear-gradient(90deg,#7c3aed,#2563eb));color:#fff;font-weight:700;cursor:pointer}</style>
+cards.slice(2).forEach(function(c){var h=c.querySelector('.head');[].slice.call(c.children).forEach(function(x){if(x!==h)x.style.display='none'});var d=document.createElement('div');d.className='gl-mini';d.innerHTML='<span class="gm-g">🔒 <b>Sign in to read this solution.</b> Projects 1 and 2 are free. <button type="button">Sign in with Google</button></span><span class="gm-p">⏳ <b>Unlocks after approval.</b> You are signed in — this opens automatically once the admin approves you. Projects 1 and 2 are free.</span>';d.querySelector('button').onclick=function(){try{(window.parent&&window.parent!==window&&window.parent.atlasSignIn?window.parent.atlasSignIn:window.atlasSignIn)()}catch(e){location.href='../index.html'}};c.appendChild(d)});});})();</script>
+<style>.gl-mini .gm-p{display:none}html[data-acc=pending] .gl-mini .gm-p{display:inline}html[data-acc=pending] .gl-mini .gm-g{display:none}.gl-mini{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px dashed var(--line2);color:var(--muted);font-size:14px}.gl-mini b{color:var(--text)}.gl-mini button{margin-left:8px;padding:6px 12px;border-radius:8px;border:0;background:var(--grad,linear-gradient(90deg,#7c3aed,#2563eb));color:#fff;font-weight:700;cursor:pointer}</style>
 </head>
 <body><div id="gate"></div>
 <div class="topbar" id="ltop"><div class="crumb">Projects › <b>All use cases</b></div><a class="tb" href="projects.html">Open live projects →</a></div>
@@ -149,5 +149,5 @@ Each one also shows 2 failures: an <b>API error with automatic retry</b>, and th
 <div class="foot">01–04 are built in the "Enterprise Agentic AI Architecture Lab" file. 05–08 are planned and will use the same pattern. All data in the lab is simulated.</div>
 </div>
 <script src="../js/shell.js?v=37"></script><script src="../js/theme.js?v=40"></script>
-<script src="../js/guard.js?v=7"></script><script type="module" src="../js/auth.js?v=54"></script></body>
+<script src="../js/guard.js?v=9"></script><script type="module" src="../js/auth.js?v=55"></script></body>
 </html>

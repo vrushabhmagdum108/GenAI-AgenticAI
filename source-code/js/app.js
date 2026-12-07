@@ -85,7 +85,7 @@ function paintAccess(){
   bar.className='accbar '+a;
   bar.innerHTML=a==='pending'
     ?'<span class="ab-ic">⏳</span><span><b>Waiting for admin approval.</b> Free lessons are open now — locked lessons unlock automatically once you are approved.</span>'
-    :'<span class="ab-ic">🔓</span><span><b>Free preview.</b> Some lessons are open — sign in to unlock all 385 lessons, your dashboard and notes.</span><button type="button" class="ab-btn">Sign in with Google</button>';
+    :'<span class="ab-ic">🔓</span><span><b>Free preview.</b> Some lessons are open — sign in to unlock all 389 lessons, your dashboard and notes.</span><button type="button" class="ab-btn">Sign in with Google</button>';
   const b=bar.querySelector('.ab-btn'); if(b) b.onclick=()=>window.atlasSignIn&&window.atlasSignIn();
 }
 function paintLock(n){
@@ -95,7 +95,7 @@ function paintLock(n){
   const p=ACC()==='pending', nf=nextFree(n), t=TOPICS[nf-1];
   w.innerHTML=`<div class="lw-sk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lw-box"><div class="lw-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
     <h3>${p?'Unlocks after approval':'Sign in to unlock this lesson'}</h3>
-    <p>${p?'Your account is waiting for the admin to approve it. This lesson opens automatically as soon as you are approved.':'This lesson is part of the full course. Sign in with Google to unlock all 385 lessons, the Python runner, your dashboard, bookmarks and notes.'}</p>
+    <p>${p?'Your account is waiting for the admin to approve it. This lesson opens automatically as soon as you are approved.':'This lesson is part of the full course. Sign in with Google to unlock all 389 lessons, the Python runner, your dashboard, bookmarks and notes.'}</p>
     ${p?'':'<button type="button" class="lw-btn">Sign in with Google</button>'}
     <a href="#${track}/t${nf}" class="lw-free">Open a free lesson: ${esc((t.badge?t.badge+' ':'')+t.title)} →</a></div>`;
   const b=w.querySelector('.lw-btn'); if(b) b.onclick=()=>window.atlasSignIn&&window.atlasSignIn();

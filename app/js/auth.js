@@ -420,11 +420,12 @@ onAuthStateChanged(auth, async user => {
   if (unsubProg) { unsubProg(); unsubProg = null; } clearTimeout(pushT);
   settled = true;
   if (user && lastActive() && Date.now() - lastActive() >= IDLE_MS) { idleSignedOut = true; localStorage.removeItem(OKEY); idleUser = null; await signOut(auth); return; }
-  if (!user) { window.saveThemeCloud = null; window.__themeUid = ''; progRef = null; idleUser = null; localStorage.removeItem(OKEY); idleSignedOut = false; if (localStorage.getItem(GKEY)) { setAcc("guest"); open(); guestChip(); return; } setAcc("guest"); show("login", {}); return; }
+  if (!user) { window.__atlasEmail = ""; window.__atlasAdmin = false; document.documentElement.classList.remove("atlas-adm"); window.saveThemeCloud = null; window.__themeUid = ''; progRef = null; idleUser = null; localStorage.removeItem(OKEY); idleSignedOut = false; if (localStorage.getItem(GKEY)) { setAcc("guest"); open(); guestChip(); return; } setAcc("guest"); show("login", {}); return; }
   idleUser = user; lastWrite = 0; touch(); try { localStorage.removeItem(GKEY); } catch (e) {}
   if (localStorage.getItem(OKEY) === user.uid) { open(); }
   const isAdmin = (user.email || "").toLowerCase() === ADMIN && user.emailVerified;
   window.__atlasAdmin = isAdmin; document.documentElement.classList.toggle("atlas-adm", isAdmin);
+  window.__atlasEmail = user.email || "";
   const uref = doc(db, "users", user.uid);
   try {
     const s = await getDoc(uref);
