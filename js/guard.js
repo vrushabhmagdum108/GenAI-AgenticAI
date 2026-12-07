@@ -109,13 +109,10 @@
   const tick = () => {
     if (!build()) return;
     const adm = isAdm();
-    const hide = !adm && (document.hidden || !document.hasFocus() || Date.now() < flashUntil);
+    const hide = !adm && Date.now() < flashUntil;
     shield.classList.toggle("on", hide);
   };
   window.__atlasShieldFlash = () => { flashUntil = Date.now() + 1500; tick(); };
-  window.addEventListener("blur", () => setTimeout(tick, 0));
-  window.addEventListener("focus", tick);
-  document.addEventListener("visibilitychange", tick);
   setInterval(tick, 250);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tick); else tick();
 })();
