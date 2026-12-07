@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roadmap — GenAI Atlas</title>
-<meta name="description" content="GenAI Atlas — learn Python, Generative AI and Agentic AI step by step: 385 lessons, live agent projects and Python you can run in the browser.">
+<meta name="description" content="GenAI Atlas — learn Python, Generative AI and Agentic AI step by step: 389 lessons, live agent projects and Python you can run in the browser.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="GenAI Atlas"><meta property="og:title" content="GenAI Atlas — Python, Generative AI & Agentic AI">
-<meta property="og:description" content="385 step-by-step lessons, live agent projects and Python you can run in the browser.">
+<meta property="og:description" content="389 step-by-step lessons, live agent projects and Python you can run in the browser.">
 <meta property="og:url" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/pages/roadmap.html"><meta property="og:image" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/assets/og.png">
 
-<script>(function(){var V="1796611563";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd"+location.pathname)!==t){sessionStorage.setItem("atlas_upd"+location.pathname,t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var V="1796612393";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd"+location.pathname)!==t){sessionStorage.setItem("atlas_upd"+location.pathname,t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
 <style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}</style><link rel="prefetch" href="../syllabus.html"><link rel="prefetch" href="../projects.html"><link rel="prefetch" href="../../index.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
@@ -144,7 +144,7 @@ mark{background:rgba(251,191,36,.25);color:#fff;border-radius:3px}
 @media(max-width:900px){.rm::before{left:11px}.rm-cap{justify-content:flex-start}.rm-cols{grid-template-columns:1fr;margin-left:34px}.rm-col.r{padding-top:0}.rm-col.l .st::before,.rm-col.r .st::before{left:auto;right:100%;width:22px}.rm-col.l .st::after,.rm-col.r .st::after{left:auto;right:calc(100% + 22px - 8px)}.rm-col.r{margin-top:28px}.rm-hero h1{font-size:27px}.rm-sum{flex:1 1 100%}.rm-bar{min-width:0;max-width:none}}
 </style>
 
-<script>window.XS={tab:"roadmap",course:"Course: <b>Roadmap</b> · 385 lessons",nav:[{group:'Roadmap',tag:'R',items:[{label:'GenAI roadmap',href:'#genai',id:'genai',on:!/agentic|python/.test(location.hash)},{label:'Agentic AI roadmap',href:'#agentic',id:'agentic',on:/agentic/.test(location.hash)},{label:'Python roadmap',href:'#python',id:'python',on:/python/.test(location.hash)}]}]};</script>
+<script>window.XS={tab:"roadmap",course:"Course: <b>Roadmap</b> · 389 lessons",nav:[{group:'Roadmap',tag:'R',items:[{label:'GenAI roadmap',href:'#genai',id:'genai',on:!/agentic|python/.test(location.hash)},{label:'Agentic AI roadmap',href:'#agentic',id:'agentic',on:/agentic/.test(location.hash)},{label:'Python roadmap',href:'#python',id:'python',on:/python/.test(location.hash)}]}]};</script>
 <script>try{if(!localStorage.getItem("genai_atlas_ok")||Date.now()-(+localStorage.getItem("genai_atlas_last")||0)>36e5)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script><link rel="stylesheet" href="../css/gate.css?v=38"><script>try{var t=localStorage.getItem("genai_theme");if(t&&t!=="midnight")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../css/themes.css?v=62"><link rel="stylesheet" href="../css/landing.css?v=37"><script src="../js/landing.js?v=39"></script></head>
 <body><div id="gate"></div>
 <script src="../js/shell.js?v=37"></script>
@@ -157,7 +157,7 @@ mark{background:rgba(251,191,36,.25);color:#fff;border-radius:3px}
   </section>
   <div class="rm" id="rm"></div>
 </main>
-<script src="../js/genai.js?v=35"></script><script src="../js/workflows.js?v=28"></script><script src="../js/agentic2.js?v=2"></script><script src="../js/py.js?v=3"></script>
+<script src="../js/genai.js?v=39"></script><script src="../js/workflows.js?v=30"></script><script src="../js/agentic2.js?v=4"></script><script src="../js/py.js?v=3"></script>
 <script>
 (function(){
 const PRE={genai:'t',agentic:'lg',python:'py'},LB={genai:'GenAI',agentic:'Agentic AI',python:'Python'};
@@ -168,7 +168,8 @@ let K='genai';
 function draw(){
   const T=window.TRACKS[K]; if(!T) return; const o=rd(), done=o.done||{}, full=acc()==='full';
   let last=1; try{last=JSON.parse(localStorage.getItem('ai_last_'+K))||1}catch(e){}
-  const isFree=n=>{const t=T.topics[n-1];if(!t||t.capstone)return false;const m=T.modules[t.module];const i=m.topics.indexOf(n),L=m.topics.length;return i===0||(L>=3&&i===Math.floor(L/2))};
+  const isFree=n=>{const t=T.topics[n-1];if(!t||t.capstone)return false;const m=T.modules[t.module];const i=m.topics.indexOf(n),L=m.topics.length;return i<2||(L>=5&&i===Math.floor(L/2))};
+  const ORD=T.modules.flatMap(m=>m.topics),pos=n=>{const i=ORD.indexOf(n);return i<0?n:i+1;};
   const dn=T.topics.filter((_,i)=>done[PRE[K]+(i+1)]).length;
   document.getElementById('crumbT').textContent=LB[K]; document.getElementById('rmH').textContent=LB[K]+' roadmap';
   document.querySelectorAll('#rmSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===K));
@@ -177,7 +178,7 @@ function draw(){
   const mob=matchMedia('(max-width:900px)').matches;
   const card=(m,mi)=>{const md=m.topics.filter(n=>done[PRE[K]+n]).length,a=AC[mi%AC.length],pc=Math.round(md/m.topics.length*100);
     const rows=m.topics.map(n=>{const t=T.topics[n-1],id=PRE[K]+n,lock=!full&&!isFree(n);const cls=lock?'lock':done[id]?'done':n===last?'cur':'';
-      return `<a class="ls ${cls}" href="../index.html#${K}/t${n}" title="${esc(t.title)}"><span class="nb">${esc(t.badge||String(n).padStart(2,'0'))}</span><span class="tt">${esc(t.title)}</span>${!full&&!lock?'<span class="fr">FREE</span>':''}<span class="sx"></span></a>`}).join('');
+      return `<a class="ls ${cls}" href="../index.html#${K}/t${n}" title="${esc(t.title)}"><span class="nb">${esc(t.badge||String(pos(n)).padStart(2,'0'))}</span><span class="tt">${esc(t.title)}</span>${!full&&!lock?'<span class="fr">FREE</span>':''}<span class="sx"></span></a>`}).join('');
     return `<div class="st${md===m.topics.length?' full':''}" style="--a:${a}"><div class="st-h" data-n="${m.topics[0]}"><span class="st-n">${esc(m.tag||'M'+(mi+1))}</span><div class="st-t"><b>${esc(m.name)}</b><small>${m.topics.length} lesson${m.topics.length===1?'':'s'} · ${md} done</small></div><div class="st-r" style="--p:${pc}"><i>${pc}%</i></div></div><div class="st-b">${rows}</div></div>`;};
   const cards=T.modules.map(card);
   let h=`<div class="rm-cap"><span>🚀 Start · ${esc(LB[K])}</span></div>`;
