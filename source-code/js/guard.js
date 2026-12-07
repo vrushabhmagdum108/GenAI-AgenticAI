@@ -79,7 +79,7 @@
   const isAdm = () => { try { return TOP.__atlasAdmin === true || window.__atlasAdmin === true; } catch (e) { return window.__atlasAdmin === true; } };
   const blank = () => { try { TOP.__atlasShieldFlash && TOP.__atlasShieldFlash(); } catch (e) {} };
   /* keys work in every frame */
-  document.addEventListener("keyup", e => { if (e.key === "PrintScreen" && !isAdm()) { blank(); try { const w = navigator.clipboard && navigator.clipboard.writeText("Screenshots are disabled on GenAI Atlas"); if (w && w.catch) w.catch(() => {}); } catch (x) {} } }, true);
+  document.addEventListener("keyup", e => { if (e.key === "PrintScreen" && !isAdm()) { blank();  } }, true);
   document.addEventListener("keydown", e => {
     const k = (e.key || "").toLowerCase();
     if (isAdm()) return;
@@ -99,7 +99,6 @@
   const build = () => {
     if (!document.body) return false;
     if (!shield) { shield = document.createElement("div"); shield.id = "atlasShield"; shield.innerHTML = "<div><b>🔒 Content hidden</b><span>Screenshots are not allowed on GenAI Atlas.<br>Click here to continue.</span></div>"; shield.addEventListener("click", () => { flashUntil = 0; window.focus(); tick(); }); document.body.appendChild(shield); }
-    if (!mark) { mark = document.createElement("div"); mark.id = "atlasMark"; document.body.appendChild(mark); }
     return true;
   };
   const svg = label => {
@@ -110,9 +109,6 @@
   const tick = () => {
     if (!build()) return;
     const adm = isAdm();
-    let label = "";
-    if (!adm) { let em = ""; try { em = window.__atlasEmail || ""; } catch (e) {} label = (em || "Guest") + " · GenAI Atlas"; }
-    if (label !== lastLabel) { lastLabel = label; mark.style.backgroundImage = label ? svg(label) : "none"; }
     const hide = !adm && (document.hidden || !document.hasFocus() || Date.now() < flashUntil);
     shield.classList.toggle("on", hide);
   };
