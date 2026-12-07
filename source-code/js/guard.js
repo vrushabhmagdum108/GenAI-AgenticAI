@@ -42,7 +42,7 @@
     if (open || document.getElementById('gNudge')) return; open = true;
     const d = document.createElement('div'); d.id = 'gNudge';
     d.innerHTML = '<div class="gn-card" role="dialog" aria-modal="true" aria-labelledby="gnT"><div class="gn-ic">👋</div><h3 id="gnT">Enjoying GenAI Atlas?</h3>'
-      + '<p>Sign in with Google to unlock every lesson, all 8 live projects and 67 coding problems — and to save your progress, bookmarks and notes.</p>'
+      + '<p>Sign in with Google to unlock every lesson, all 8 live projects and 110 coding problems — and to save your progress, bookmarks and notes.</p>'
       + '<button type="button" class="gn-go">Sign in with Google</button><button type="button" class="gn-later">Maybe later</button></div>';
     const st = document.createElement('style');
     st.textContent = '#gNudge{position:fixed;inset:0;z-index:99990;display:grid;place-items:center;background:rgba(10,12,28,.55);backdrop-filter:blur(4px);padding:16px;animation:gnf .25s ease}@keyframes gnf{from{opacity:0}}'
