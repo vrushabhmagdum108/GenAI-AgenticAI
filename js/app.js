@@ -51,7 +51,7 @@ function setTrack(k){
 const PV='&v='+(window.ATLAS_BUILD||'1');const PAGES={projects:'pages/projects.html?embed=1'+PV,syllabus:'pages/syllabus.html?embed=1'+PV,roadmap:'pages/roadmap.html?embed=1'+PV,practice:'pages/practice.html?embed=1'+PV}, frames={};
 let page=null;
 function showPage(p){
-  if(!frames[p]){ const f=document.createElement('iframe'); f.className='pageframe'; f.title=p; f.src=PAGES[p]; document.body.appendChild(f); frames[p]=f; }
+  if(!frames[p]){ const f=document.createElement('iframe'); f.className='pageframe'; f.title=p; f.allow='fullscreen'; f.allowFullscreen=true; f.src=PAGES[p]; document.body.appendChild(f); frames[p]=f; }
   Object.entries(frames).forEach(([k,f])=>f.classList.toggle('on',k===p));
   page=p; document.body.classList.add('pagemode');
   if(location.hash!=='#'+p){ try{history.replaceState(null,'','#'+p);}catch(e){} }
