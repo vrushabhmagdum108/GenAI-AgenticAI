@@ -120,7 +120,7 @@ window.SUMQ = Object.assign(window.SUMQ || {}, {
  ['Its drawback is that stored memory can become large, outdated or private, so it needs limits and care.'],
  ['InMemorySaver is used for testing, and SQLite, Postgres or Redis savers are used in production.'] ],
  ex: 'config = {"configurable": {"thread_id": "user-42"}} → the same conversation continues' },
-'Streaming Responses': { p: [
+'Streaming in LangGraph': { p: [
  ['Streaming sends output to the user step by step or token by token, instead of waiting for the whole result.'],
  ['It is needed because agents can take many seconds, and users want to see progress immediately.'],
  ['LangGraph supports stream modes such as "values", "updates", "messages" for LLM tokens and "custom" for progress events.', 'Web apps send the stream with Server-Sent Events or WebSockets.'],
@@ -200,7 +200,7 @@ window.SUMQ = Object.assign(window.SUMQ || {}, {
  ['Its drawback is that agents can go in circles or disagree, which costs time and money.'],
  ['Clear roles, a maximum number of turns and one agent owning the final decision keep collaboration on track.'] ],
  ex: 'researcher finds facts → critic challenges them → writer produces the final answer' },
-'LangSmith & Observability': { p: [
+'LangSmith Tracing & Observability': { p: [
  ['LangSmith is a platform for tracing, testing and monitoring LLM apps and agents.'],
  ['It is needed because agents make many hidden steps, and without tracing it is very hard to find what went wrong.'],
  ['Every LLM call, tool call and node is recorded with inputs, outputs, tokens, time and cost.', 'Datasets and evaluators test the app before each release.'],

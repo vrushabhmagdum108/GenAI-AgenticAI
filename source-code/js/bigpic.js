@@ -2,14 +2,14 @@
    and how it connects to Generative AI / Agentic AI. */
 (function () {
   const G = {
-    1: { title: "Why NLP, and how it leads to GenAI", pts: [
+    2: { title: "Why NLP, and how it leads to GenAI", pts: [
       "An AI <b>model</b> (the program that learns from data) only understands <b>numbers</b>, not words. <b>NLP (Natural Language Processing)</b> is how we turn our words into numbers so the model can understand them — and turn its answer back into words. <b>Example:</b> a customer writes <i>“My card was charged twice”</i> — using NLP, the model understands this is a <b>billing complaint</b>, sends it to the right team, or even writes a reply.",
       "<b>Why NLP is needed:</b> most of the information people create is text — emails, chats, complaints, reviews, contracts, loan forms. A model cannot use any of it until NLP turns this messy human language into numbers it can work with.",
       "<b>What it makes possible:</b> a bank gets thousands of messages a day, far too many for people to read one by one. NLP lets a model sort them automatically (complaint or query), find key details (names, amounts, account numbers), detect the customer's mood, search documents by meaning, translate languages and answer common questions 24×7 through a chatbot.",
       "<b>How it connects to GenAI:</b> ChatGPT, Claude and Gemini are NLP systems at a huge scale. Every step they take starts with the same basics you learn here: clean the text, split it into tokens, turn it into numbers.",
       "<b>Why start with text preprocessing:</b> real text is messy (typos, emojis, CAPS, extra spaces). Cleaning it first makes every later step — search, classification, chatbots, RAG — more accurate.",
       "<b>Your path in this course:</b> clean text → turn text into numbers → classic ML → deep learning → Transformers and LLMs → using LLMs → RAG → frameworks → fine-tuning." ] },
-    12: { title: "Why turn text into numbers", pts: [
+    14: { title: "Why turn text into numbers", pts: [
       "Machine-learning models can only do maths, so every word must become a number or a list of numbers (a <b>vector</b>).",
       "Simple methods (Bag of Words, TF-IDF) count words; smarter methods (Word2Vec, GloVe) give similar words similar vectors.",
       "<b>Link to GenAI:</b> LLMs use the same idea — every token becomes an <b>embedding</b> vector. RAG search also compares embeddings to find the right document.",
@@ -24,7 +24,7 @@
       "RNNs and LSTMs read text in order, so they understand word order and context better than word counts.",
       "Seq2Seq and <b>attention</b> made translation and summarisation possible — attention is the key idea behind Transformers.",
       "<b>Link to GenAI:</b> LLMs are very large neural networks. Loss, optimizers, embeddings layers and attention all reappear inside them." ] },
-    45: { title: "Why Transformers changed everything", pts: [
+    50: { title: "Why Transformers changed everything", pts: [
       "The <b>Transformer</b> (2017) uses self-attention to look at all words at once, so it is faster to train and understands long context better than RNNs.",
       "Training huge Transformers on internet-scale text produced <b>LLMs</b> such as GPT, Claude, Gemini and Llama.",
       "Here you learn what happens inside an LLM: tokens, attention, training stages, sampling settings and evaluation.",
@@ -46,11 +46,11 @@
       "GenAI is not only chatbots — models also <b>create images, audio and synthetic data</b>.",
       "Autoencoders, GANs and diffusion models are the three main families for generating new data.",
       "<b>Why it matters:</b> diffusion powers image tools like Stable Diffusion, and GANs/VAEs help create synthetic data for testing fraud models without exposing real customers." ] },
-    81: { title: "Why RAG is needed", pts: [
+    80: { title: "Why RAG is needed", pts: [
       "LLMs do not know your company's private or latest documents, and they may <b>make up answers</b> (hallucinate).",
       "<b>RAG (Retrieval-Augmented Generation)</b> first searches your documents, then gives the relevant parts to the LLM so it answers from real facts with citations.",
       "It is the most common way companies use GenAI on their own data — policy chatbots, document Q&A, support assistants.",
-      "This module builds on the embeddings you learned in Module 6 and covers the full pipeline: chunking, production vector databases, retrieval, advanced RAG and evaluation." ] },
+      "This module starts with embeddings and vector databases, then covers the full pipeline: chunking, production vector databases, retrieval, advanced RAG and evaluation." ] },
     95: { title: "Why use frameworks", pts: [
       "Calling an LLM is easy, but real apps need prompts, memory, retrieval, tools and parsing — a lot of repeated code.",
       "<b>LangChain</b> and <b>LlamaIndex</b> give ready building blocks for these, so you build faster and can swap models easily.",
@@ -62,7 +62,7 @@
       "This completes the GenAI course: you can now build, ground, adapt and evaluate LLM applications." ] }
   };
   const A = {
-    1: { title: "From Generative AI to Agentic AI", pts: [
+    3: { title: "From Generative AI to Agentic AI", pts: [
       "<b>Generative AI</b> answers or creates content when you ask. <b>Agentic AI</b> goes further: it works towards a goal, plans steps, uses tools and checks results.",
       "<b>Why we need agents:</b> real business tasks (approving a loan, handling a fraud alert) need many steps, data from several systems and decisions along the way.",
       "<b>LangGraph</b> lets you build agents as a clear graph of steps with shared state, loops, memory and human approval.",
@@ -84,7 +84,7 @@
     23: { title: "Advanced agent features", pts: [
       "Production agents need more: async calls, subgraphs, time travel, long-term memory, retries and observability.",
       "These features make agents fast, debuggable and reliable at scale." ] },
-    28: { title: "Agentic AI in the wider world", pts: [
+    31: { title: "Agentic AI in the wider world", pts: [
       "Beyond LangGraph there is a whole ecosystem: agent patterns, multi-agent designs, CrewAI/AutoGen, vendor SDKs, MCP and A2A protocols.",
       "You also learn how to evaluate and red-team agents — essential before giving them real tools and data." ] },
     45: { title: "From prototype to production", pts: [
@@ -116,8 +116,8 @@
     61: { k: "How we got here", title: 'Why reasoning models', pts: ['<b>Before this:</b> Standard LLMs answer in one pass.', '<b>The problem:</b> They make mistakes on multi-step maths, logic and planning.', '<b>What this lesson adds:</b> Reasoning models spend extra compute “thinking” step by step before answering.'] },
     65: { k: "How we got here", title: 'From clear instructions to proven techniques', pts: ['<b>Before this:</b> You can write a clear five-part prompt — role, task, context, rules and format.', '<b>The problem:</b> Some tasks still fail: the model guesses the format, skips steps or gets the logic wrong.', '<b>What this lesson adds:</b> Proven techniques — zero-shot, few-shot and chain-of-thought — that improve answers without any training.'] },
     54: { k: "How we got here", title: 'Why LLM parameters', pts: ['<b>Before this:</b> You decide what the model sees — prompt, context and memory.', '<b>The problem:</b> The same prompt can give creative or strict, short or long answers depending on how the model picks each token.', '<b>What this lesson adds:</b> Temperature, top-k, top-p and the context window — the settings that control how the answer is generated.'] },
-    51: { k: "How we got here", title: 'Why count tokens', pts: ['<b>Before this:</b> You can build a full request with prompts, tools and guardrails.', '<b>The problem:</b> Every word of it costs money and must fit inside the context window — and models count tokens, not words.', '<b>What this lesson adds:</b> How text becomes tokens, how to count them with tiktoken and how to estimate cost.'] },
-    80: { k: "How we got here", title: 'Why embeddings', pts: ['<b>Before this:</b> You know how LLMs read text as tokens.', '<b>The problem:</b> To find information by meaning (not exact words), text must become numbers that capture meaning.', '<b>What this lesson adds:</b> Embeddings and vector databases — the base of semantic search and RAG in Module 9.'] },
+    51: { k: "How we got here", title: 'Why count tokens', pts: ['<b>Before this:</b> You can send a prompt to an LLM through its API and get an answer back.', '<b>The problem:</b> Every word of it costs money and must fit inside the context window — and models count tokens, not words.', '<b>What this lesson adds:</b> How text becomes tokens, how to count them with tiktoken and how to estimate cost.'] },
+    80: { k: "How we got here", title: 'Why embeddings', pts: ['<b>Before this:</b> You know how LLMs read text as tokens.', '<b>The problem:</b> To find information by meaning (not exact words), text must become numbers that capture meaning.', '<b>What this lesson adds:</b> Embeddings and vector databases — the base of semantic search and RAG in Module 10.'] },
     58: { k: "How we got here", title: 'Why evaluate LLMs', pts: ['<b>Before this:</b> You can build and stream complete LLM answers.', '<b>The problem:</b> You must prove the answers are good — and compare prompts or models with numbers, not opinions.', '<b>What this lesson adds:</b> Classic metrics: BLEU, ROUGE and perplexity — and where they fall short.'] },
     67: { k: "How we got here", title: 'Why context engineering', pts: ['<b>Before this:</b> Good prompts help.', '<b>The problem:</b> Real apps must also choose what documents, history and instructions go into a limited context window.', '<b>What this lesson adds:</b> Context engineering decides what the model sees — the base for RAG and agents.'] },
     68: { k: "How we got here", title: 'Why structured output', pts: ['<b>Before this:</b> LLMs reply in free text.', '<b>The problem:</b> Programs cannot reliably read free text — one changed sentence breaks your code.', '<b>What this lesson adds:</b> JSON/Pydantic outputs give data your application can trust.'] },
@@ -157,7 +157,7 @@
     20: { k: "How we got here", title: 'Why persistence and time travel', pts: ['<b>Before this:</b> Memory keeps the conversation.', '<b>The problem:</b> Debugging or recovering needs earlier states too.', '<b>What this lesson adds:</b> Persistence stores every checkpoint so you can resume, replay or rewind.'] },
     24: { k: "How we got here", title: 'Why a supervisor', pts: ['<b>Before this:</b> You now have several agents.', '<b>The problem:</b> Without coordination they duplicate work or conflict.', '<b>What this lesson adds:</b> A supervisor agent decides which agent works next.'] },
     26: { k: "How we got here", title: 'Why observability', pts: ['<b>Before this:</b> Multi-agent systems have many hidden steps.', '<b>The problem:</b> When the answer is wrong, you cannot see which step failed.', '<b>What this lesson adds:</b> LangSmith traces every call, input and output.'] },
-    29: { k: "How we got here", title: 'Workflow or agent?', pts: ['<b>Before this:</b> You know both fixed workflows and free agents.', '<b>The problem:</b> Agents are slower, costlier and less predictable.', '<b>What this lesson adds:</b> Choose an agent only when the steps cannot be known in advance.'] },
+    29: { k: "How we got here", title: 'Workflow or agent?', pts: ['<b>Before this:</b> You have just seen how an agent decides its own steps with ReAct.', '<b>The problem:</b> Agents are slower, costlier and less predictable.', '<b>What this lesson adds:</b> Choose an agent only when the steps cannot be known in advance.'] },
     32: { k: "How we got here", title: 'Why planning and reflection', pts: ['<b>Before this:</b> Basic ReAct agents decide one step at a time.', '<b>The problem:</b> On long tasks they lose direction or repeat mistakes.', '<b>What this lesson adds:</b> Planning first and reviewing their own work makes them more reliable.'] },
     33: { k: "How we got here", title: 'Why long-term memory', pts: ['<b>Before this:</b> Agents keep context within a session.', '<b>The problem:</b> The context window fills up and nothing is remembered across sessions.', '<b>What this lesson adds:</b> Long-term memory and compaction keep what matters.'] },
     34: { k: "How we got here", title: 'Why multiple agents', pts: ['<b>Before this:</b> One agent with many tools works for simple jobs.', '<b>The problem:</b> With too many tools and instructions it gets confused.', '<b>What this lesson adds:</b> Several specialised agents split the work.'] },

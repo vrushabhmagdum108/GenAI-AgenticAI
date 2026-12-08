@@ -46,7 +46,7 @@ window.IVQ = Object.assign(window.IVQ || {}, {
 'Memory in LangGraph': [
 ['How does memory work in LangGraph?', ['Short-term memory in LangGraph is saved by a checkpointer for each conversation, using a thread_id.', 'Long-term memory in LangGraph is saved in a store and can be used across different conversations.', 'For example, a user\'s preferred language can be stored in long-term memory and used in all future chats.']],
 ['What is a thread_id?', ['A thread_id is an identifier for one single conversation.', 'All the state of that conversation is saved under its thread_id.', 'Using a different thread_id starts a new, empty conversation.']]],
-'Streaming Responses': [
+'Streaming in LangGraph': [
 ['Why is streaming important?', ['Streaming shows the answer word by word while it is still being generated.', 'With streaming, the user sees progress immediately instead of waiting for the full answer.', 'Streaming makes the application feel much faster and more responsive.']],
 ['What streaming modes does LangGraph support?', ['The "values" mode streams the full state after each step of the graph.', 'The "updates" mode streams only the changes made by each node.', 'The "messages" mode streams the LLM\'s output one token at a time.']]],
 'Subgraphs': [
@@ -76,7 +76,7 @@ window.IVQ = Object.assign(window.IVQ || {}, {
 'Multi-Agent Collaboration': [
 ['How do agents collaborate?', ['Agents collaborate by sharing information through a common state or by sending messages to each other.', 'In multi-agent collaboration, each agent works on its own part of the task.', 'For example, a coder agent writes code, a tester agent checks it, and then the coder agent fixes the problems.']],
 ['How do you prevent agents from going in circles?', ['Agents are prevented from going in circles by setting a maximum number of turns.', 'Each agent is also given a clear role and a clear condition for when its work is finished.', 'A supervisor or a final check decides when the overall work is complete.']]],
-'LangSmith & Observability': [
+'LangSmith Tracing & Observability': [
 ['What is LangSmith?', ['LangSmith is a platform for tracing, testing and monitoring LLM applications.', 'LangSmith records every step, prompt, tool call, token count and the time taken by each step.', 'LangSmith makes it much easier to find and fix problems in LLM applications.']],
 ['Why is observability important for agents?', ['Agents take many steps, so without observability it is hard to see where something went wrong.', 'Observability tools show traces of exactly what the agent did at each step.', 'Observability also lets us track cost, speed and errors in production.']]],
 'Smart Loan Approval System — Complete End-to-End Flow': [
@@ -162,7 +162,7 @@ window.IVQ = Object.assign(window.IVQ || {}, {
 'Inference Engineering (vLLM, Batching, Serving Open Models)': [
 ['What is vLLM?', ['vLLM is a fast engine for serving open-source LLMs in production.', 'vLLM uses a technique called PagedAttention to manage GPU memory efficiently.', 'vLLM also provides an OpenAI-compatible API, so existing code works with it easily.']],
 ['What is continuous batching?', ['Continuous batching is a method that adds new requests to the GPU as soon as there is free space.', 'With continuous batching, the GPU does not wait for the whole batch to finish before taking new requests.', 'Continuous batching greatly increases the number of requests a GPU can handle.']]],
-'Evaluation and Monitoring (LangSmith)': [
+'Production Evaluation and Monitoring (LangSmith)': [
 ['How do you monitor an LLM app in production?', ['An LLM application in production is monitored by tracking response time, errors, token use and cost.', 'User feedback, such as thumbs up or thumbs down, is also collected.', 'Samples of answers are regularly scored for quality, and alerts are set for when something goes wrong.']],
 ['How does LangSmith help with evaluation?', ['LangSmith stores test datasets and runs experiments on them.', 'LangSmith compares the scores of different prompts or models side by side.', 'LangSmith also links each score to the full trace, which makes debugging easier.']]],
 'Observability Tools (Langfuse, Helicone)': [

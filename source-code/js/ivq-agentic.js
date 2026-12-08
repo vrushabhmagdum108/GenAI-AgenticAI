@@ -62,7 +62,7 @@ window.IVQ = Object.assign(window.IVQ || {}, {
 ['Checkpointer vs store?', ['<b>Checkpointer</b>: saves the state of one conversation (short-term memory).', '<b>Store</b>: long-term memory shared across conversations, like user preferences.']],
 ['What is a thread_id?', ['The ID of one conversation.', 'The checkpointer uses it to load and save that conversation.']],
 ['Which checkpointers exist?', ['InMemorySaver for testing.', 'SQLite, Postgres or Redis savers for production.']]],
-'Streaming Responses': [
+'Streaming in LangGraph': [
 ['Why stream responses?', ['Users see words or progress immediately instead of waiting for the full answer.']],
 ['Which stream modes does LangGraph have?', ['<b>values</b>: full state after each step.', '<b>updates</b>: only what changed.', '<b>messages</b>: LLM tokens as they are written.', '<b>custom</b>: your own progress events.']],
 ['How do you stream to a web page?', ['From a FastAPI endpoint using Server-Sent Events (SSE) or WebSockets.']],
@@ -103,7 +103,7 @@ window.IVQ = Object.assign(window.IVQ || {}, {
 ['Which collaboration patterns exist?', ['Pipeline, supervisor–worker, hierarchical teams, handoffs, debate/critic, parallel work + merge.']],
 ['How do you stop agents going in circles?', ['Clear roles and stop rules.', 'Maximum number of turns.', 'One agent owns the final decision.']],
 ['How do you evaluate a multi-agent system?', ['Overall task success, quality of each agent, number of steps and cost.', 'Review traces of the handoffs.']]],
-'LangSmith & Observability': [
+'LangSmith Tracing & Observability': [
 ['What is LangSmith used for?', ['Tracing every LLM call, tool call and step.', 'Plus test datasets, evaluations, prompt versions and monitoring.']],
 ['What should you log for an agent?', ['Inputs and outputs of each step, tool calls and errors.', 'Tokens, speed, cost, model and prompt versions, user feedback.', 'Mask personal data.']],
 ['How does tracing help debugging?', ['You see exactly which step chose the wrong tool or got bad data.']]],
@@ -218,7 +218,7 @@ window.IVQ = Object.assign(window.IVQ || {}, {
 ['What is continuous batching?', ['New requests join the running batch as soon as others finish.', 'No waiting for a whole batch.']],
 ['Which serving metrics matter?', ['Time to first token, tokens per second, requests per second, p95/p99 latency, GPU memory.']],
 ['How do you fit a big model on limited GPUs?', ['Quantization, splitting the model across GPUs (tensor parallelism), and limiting context and batch size.']]],
-'Evaluation and Monitoring (LangSmith)': [
+'Production Evaluation and Monitoring (LangSmith)': [
 ['What do you monitor in production?', ['Speed, errors, tokens and cost.', 'User feedback and quality scores on samples (faithfulness, relevance).', 'Changes in the kind of questions asked.']],
 ['Offline vs online evaluation?', ['<b>Offline</b>: run test datasets before release.', '<b>Online</b>: score real traffic with sampling, feedback and A/B tests.']],
 ['How do you use user feedback?', ['Collect thumbs up/down with traces.', 'Study the bad cases, add them to tests, and fix prompts or retrieval.']]],

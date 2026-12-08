@@ -61,7 +61,7 @@ window.IVQ = Object.assign(window.IVQ || {}, {
 ['What is the difference between a checkpointer and a store?', ['A checkpointer saves the state of one conversation, which acts as short-term memory.', 'A store holds long-term memory that is shared across conversations.', 'User preferences are a typical example of long-term memory.']],
 ['What is a thread_id?', ['A thread_id identifies one conversation.', 'The checkpointer uses it to load and save that conversation\'s state.', 'Using the same thread_id continues the same conversation.']],
 ['Which checkpointers are available?', ['InMemorySaver is used for testing and development.', 'SQLite, Postgres and Redis savers are used in production.', 'They keep the data safe across restarts and multiple servers.']]],
-'Streaming Responses': [
+'Streaming in LangGraph': [
 ['Why should agent applications stream their responses?', ['Agents can take many seconds to finish all their steps.', 'Streaming shows progress or words immediately, so users are not left waiting.', 'This makes the application feel much faster.']],
 ['What stream modes does LangGraph support?', ['"values" streams the full state after each step, and "updates" streams only what changed.', '"messages" streams the LLM\'s tokens as they are generated.', '"custom" streams your own progress events from inside nodes.']],
 ['How do you stream to a web page?', ['Create a FastAPI endpoint that loops over the graph\'s stream.', 'Send the data to the browser using Server-Sent Events or WebSockets.', 'The page then shows the progress and words as they arrive.']]],
@@ -101,7 +101,7 @@ window.IVQ = Object.assign(window.IVQ || {}, {
 ['What collaboration patterns are used between agents?', ['Agents can work as a pipeline, one after another.', 'They can work under a supervisor, in hierarchical teams or by handing off to each other.', 'They can also debate and critique each other, or work in parallel and merge results.']],
 ['How do you stop agents from going in circles?', ['Give each agent a clear role and set clear stop rules.', 'Limit the maximum number of turns.', 'Make one agent responsible for the final decision.']],
 ['How do you evaluate a multi-agent system?', ['Measure the overall task success rate.', 'Check the quality of each agent\'s work and the number of steps and cost.', 'Review traces of the handoffs to find problems.']]],
-'LangSmith & Observability': [
+'LangSmith Tracing & Observability': [
 ['What is LangSmith used for?', ['LangSmith records traces of every LLM call, tool call and step in an application.', 'It also manages test datasets, evaluations and prompt versions.', 'It is used to monitor apps in production.']],
 ['What should you log for an AI agent?', ['Log the inputs and outputs of each step, tool calls and errors.', 'Log tokens, response time, cost, and the model and prompt versions used.', 'Log user feedback, and always mask personal data.']],
 ['How does tracing help debugging?', ['Tracing shows every step the agent took and its inputs and outputs.', 'You can see exactly where it chose the wrong tool or received bad data.', 'Without traces, you could only guess from the final answer.']]],
@@ -213,7 +213,7 @@ window.IVQ = Object.assign(window.IVQ || {}, {
 ['What is vLLM, and why is it fast?', ['vLLM is an open-source engine for serving LLMs.', 'PagedAttention manages the memory of the KV cache efficiently.', 'Continuous batching keeps the GPU busy with many requests at once.']],
 ['What is continuous batching?', ['New requests join the running batch as soon as earlier requests finish.', 'The server does not wait for a whole batch to complete.', 'This greatly increases the number of requests handled per second.']],
 ['Which metrics matter when serving LLMs?', ['Time to first token shows how quickly a response starts.', 'Tokens per second and requests per second show throughput.', 'p95 and p99 latency show slow cases, and GPU memory use shows capacity.']]],
-'Evaluation and Monitoring (LangSmith)': [
+'Production Evaluation and Monitoring (LangSmith)': [
 ['What do you monitor for an LLM application in production?', ['Monitor response time, errors, token usage and cost.', 'Monitor user feedback and quality scores on a sample of answers, such as faithfulness.', 'Also watch for changes in the types of questions users ask.']],
 ['What is the difference between offline and online evaluation?', ['Offline evaluation runs fixed test datasets before a release.', 'Online evaluation measures real traffic after release.', 'It uses sampling, user feedback and A/B tests.']],
 ['How should user feedback be used?', ['Collect thumbs-up and thumbs-down ratings together with the traces.', 'Review the bad cases to find the cause.', 'Add them to the test set and fix the prompts or retrieval.']]],

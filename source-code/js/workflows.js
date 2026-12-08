@@ -910,7 +910,7 @@ print(out["messages"][-1].content)`,
 });
 
 T.push({
-  title:'Streaming Responses',
+  title:'Streaming in LangGraph',
   what:["<b>Streaming</b> sends output while the graph is still running, not only at the end.", "<code class=\"i\">stream_mode=\"messages\"</code> sends LLM tokens (words) one by one.", "<code class=\"i\">stream_mode=\"updates\"</code> sends each node's result as soon as that node finishes.", "<code class=\"i\">stream_mode=\"values\"</code> sends the full state after every step."],
   why:["Users see progress immediately, so the app feels fast.", "Long workflows can be monitored live."],
   explain:"Normally you wait until the whole graph finishes before you see any result. Streaming sends results while the graph is still running. You can stream the LLM's words one by one, each node's update as it finishes, or the full state after every step. This makes applications feel fast and lets users or developers watch progress live.",
@@ -1578,7 +1578,7 @@ Approved ₹6,000,000, EMI up to ₹75,000`,
 });
 
 T.push({
-  title:'LangSmith & Observability',
+  title:'LangSmith Tracing & Observability',
   what:["<b>LangSmith</b> is a platform that records every run of your agents as a <b>trace</b>.", "A trace shows each node's input, output, time taken, tokens used and any error.", "<b>Dashboards</b> show trends such as error rate, speed and cost over many runs.", "<b>Evaluations</b> run your agent on a test dataset and score the results."],
   why:["Agents have many steps, so you need to see exactly where something went wrong.", "Shows how each decision was made, which matters for audits."],
   explain:"When an agent has many steps, it is hard to know what happened inside it. LangSmith records every run as a trace: which node ran, what went in and out, how long it took, how many tokens it used and whether it failed. Dashboards show these numbers across many runs, and evaluations test your agent on sample data so you can measure and improve its quality.",
