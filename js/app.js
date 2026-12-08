@@ -48,7 +48,7 @@ function setTrack(k){
   window.addEventListener('pagehide',()=>store.set('ai_sbscroll_'+track,Math.round(sb.scrollTop)));
 })();
 /* Projects and Syllabus open inside the app (kept loaded), so switching tabs never reloads the page */
-const PAGES={projects:'pages/projects.html?embed=1',syllabus:'pages/syllabus.html?embed=1',roadmap:'pages/roadmap.html?embed=1',practice:'pages/practice.html?embed=1'}, frames={};
+const PV='&v='+(window.ATLAS_BUILD||'1');const PAGES={projects:'pages/projects.html?embed=1'+PV,syllabus:'pages/syllabus.html?embed=1'+PV,roadmap:'pages/roadmap.html?embed=1'+PV,practice:'pages/practice.html?embed=1'+PV}, frames={};
 let page=null;
 function showPage(p){
   if(!frames[p]){ const f=document.createElement('iframe'); f.className='pageframe'; f.title=p; f.src=PAGES[p]; document.body.appendChild(f); frames[p]=f; }
