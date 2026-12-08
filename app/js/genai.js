@@ -3806,7 +3806,7 @@ const PNOTES={
  ['Higher N captures more context','With bigrams, "not approved" is one feature. With 5-grams, phrases like "your loan is not approved" rarely repeat, so the model sees each only once and cannot learn from it.'],
  ['Using unigrams and bigrams together','Best of both: unigrams give general words, bigrams add short phrases and negation, without creating too many rare features.']],
 'One-Hot Encoding':[
- ['All words are equally different','Every pair of one-hot vectors has cosine similarity 0, so the model cannot know that "approved" and "sanctioned" mean the same. Embeddings (topics 17–18) fix this.'],
+ ['All words are equally different','Every pair of one-hot vectors has cosine similarity 0, so the model cannot know that "approved" and "sanctioned" mean the same. Embeddings (Word2Vec and GloVe, topics 18–19) fix this.'],
  ['It converts categories such as loan type','Label encoding would give home = 1, personal = 2, car = 3, which wrongly suggests car > personal > home. One-hot gives each its own column with no order — better for most models.']],
 'TF-IDF':[
  ['Words that appear in every document','If a word is in every complaint, it does not help to tell complaints apart, so its weight is reduced. That is the main advantage over Bag of Words.'],
@@ -3913,6 +3913,45 @@ Object.assign(PNOTES,{"Embeddings and Vector Databases (FAISS, Chroma)": [["Norm
 Object.assign(PNOTES,{"Models, Prompts and Output Parsers": [["Pin versions", "LangChain moves fast — pin package versions in requirements.txt."], ["Prefer native structured output", "It is more reliable than parsing free text."]], "Chains (LCEL)": [["Keep chains short", "Split long chains into named sub-chains."], ["Trace with LangSmith", "See inputs and outputs of every step."]], "Memory": [["Old memory classes are deprecated", "ConversationBufferMemory and RunnableWithMessageHistory are replaced by LangGraph persistence."], ["Memory is not knowledge", "Use RAG for documents; memory is for the conversation."]], "Retrievers": [["Check scores", "Log similarity scores to choose sensible thresholds."], ["Keep metadata", "Source and page are needed for citations."]], "Tools": [["Docstrings matter", "The model chooses tools mainly from their descriptions."], ["Validate arguments", "Check ranges and formats before executing."]], "LlamaIndex Basics": [["Persist your index", "Avoid re-embedding every time the app starts."], ["Use node postprocessors", "Add re-rankers and similarity cut-offs after retrieval."]], "LangChain vs LlamaIndex vs Haystack": [["No single winner", "Each is best at different things."], ["Learn concepts first", "Concepts transfer even when APIs change."]]});
 Object.assign(PNOTES,{"Fine-Tuning vs RAG vs Prompting": [["Measure first", "Build an evaluation set before choosing."], ["Facts change", "Policy facts belong in RAG, not in weights."]], "Instruction Tuning": [["Quality beats quantity", "1,000 excellent examples can beat 50,000 noisy ones."], ["Check for PII", "Remove customer data from training sets."]], "PEFT Overview": [["Start small", "r=8 or 16 on attention layers is a good first try."], ["Save only the adapter", "The base model is downloaded once and shared."]], "LoRA and QLoRA": [["B starts at zero", "So training starts exactly from the original model."], ["Evaluate after merging", "Check quality again after merging or quantising."]], "RLHF and DPO": [["Data quality is everything", "Inconsistent preferences teach inconsistent behaviour."], ["Watch for over-refusal", "Test that the model still answers normal questions."]]});
 T.forEach(t=>{ if(PNOTES[t.title]) t.notes=PNOTES[t.title]; });
+/* ---- Example notes for Module 2 points (added; existing text unchanged) ---- */
+const PNX={
+'One-Hot Encoding':[
+ ['Every word has exactly one 1','Example: with the vocabulary [approved, emi, loan, rejected], approved = [1, 0, 0, 0], emi = [0, 1, 0, 0], loan = [0, 0, 1, 0] and rejected = [0, 0, 0, 1].'],
+ ['The vector length equals the vocabulary size','Example: if a bank chat app knows 10,000 words, the word "loan" becomes 10,000 numbers: 9,999 zeros and a single 1.'],
+ ['It is the standard method for categorical columns','Example: the column loan_type (home, personal, car) becomes three columns ordered car, home, personal, so a home loan row is [0, 1, 0] and a car loan row is [1, 0, 0].'],
+ ['It is the starting idea behind word embeddings','Example: one-hot gives "approved" 10,000 numbers with a single 1, while an embedding gives it about 300 meaningful numbers that are close to the numbers of "sanctioned".']],
+'Bag of Words':[
+ ['Every document vector has the same length','Example: with 10 vocabulary words, "loan approved loan disbursed" becomes [1, 1, 0, 2, 0, 0, 0, 0, 0, 0] and "emi paid on time" becomes [0, 0, 1, 0, 0, 1, 1, 0, 0, 1]: both have 10 numbers.'],
+ ['Words that were not in the training vocabulary','Example: "home loan rejected" counts only "loan" and "rejected", because "home" was never seen during training, so it is left out of the vector.'],
+ ['It does not understand meaning','Example: "service was good" and "service was great" mean the same, but Bag of Words treats "good" and "great" as two unrelated columns.'],
+ ['Very common words such as','Example: in "the loan is the best", the word "the" gets a count of 2 while the important word "loan" gets only 1.']],
+'N-grams':[
+ ['They keep local word order','Example: in "loan is not approved", the bigram "not approved" becomes one feature, so the model learns it as a negative phrase.'],
+ ['A sentence with W words has W','Example: "home loan interest rate" has 4 words, so it has 4 unigrams, 3 bigrams ("home loan", "loan interest", "interest rate") and 2 trigrams ("home loan interest", "loan interest rate").'],
+ ['In scikit-learn, ngram_range','Example: ngram_range=(1, 2) on "emi not paid" gives 5 features: emi, not, paid, "emi not" and "not paid".']],
+'N-gram Language Model and Perplexity':[
+ ['Its probabilities come directly from counting','Example: trained on "my loan is approved", "my loan is pending" and "my emi is paid", the word "my" is followed by "loan" 2 times out of 3, so P(loan | my) = 2 ÷ 3 = 0.67.'],
+ ['It predicts the next word from the last N','Example: a bigram model sees only the word "is" before the next word, so in "my emi is …" it cannot use "emi" and gives approved, pending and paid the same chance, 1 ÷ 3 each.'],
+ ['Backoff uses a shorter N-gram','Example: if the trigram "loan is sanctioned" never appeared, the model uses the bigram "is sanctioned", and if that is also unseen, it uses how often "sanctioned" appears on its own.']],
+'TF-IDF':[
+ ['Words that are frequent in one document but rare','Example (simple formula): for D1 = "loan emi emi", D2 = "loan approved", D3 = "loan rejected", "emi" in D1 gets TF 2 ÷ 3 = 0.67 × IDF log(3 ÷ 1) = 1.10, so 0.73, while "loan" gets 0.33 × log(3 ÷ 3) = 0.'],
+ ['Like Bag of Words, it still ignores word order','Example: "loan approved, emi rejected" and "loan rejected, emi approved" get exactly the same TF-IDF vector, even though they mean opposite things.']],
+'Cosine Similarity':[
+ ['For TF-IDF and count vectors the score is between','Example: over [loan, approved, rejected], "loan approved" = [1, 1, 0] and "loan rejected" = [1, 0, 1]; the dot product is 1 and each length is √2, so cosine = 1 ÷ 2 = 0.5.'],
+ ['It is the standard similarity measure for text search','Example: "approved loan" and "loan approved" both give [1, 1, 0], so their cosine is 1.0, while "loan approved" and "emi paid" share no words and score 0.']],
+'Word2Vec (CBOW, Skip-gram)':[
+ ['It produces dense vectors of a fixed small size','Example: one-hot "approved" needs 10,000 numbers with a single 1, while Word2Vec gives it 300 numbers that all carry meaning.'],
+ ['Similar words get similar vectors','Example: with tiny 3-number vectors approved = [0.8, 0.1, 0.3], sanctioned = [0.7, 0.2, 0.3] and salary = [0.1, 0.9, 0.2], approved and sanctioned score 0.99, but approved and salary only 0.29.'],
+ ['CBOW predicts the middle word','Example: in "loan approved by bank" with a window of 1, CBOW sees [loan, by] and predicts "approved", while Skip-gram sees "approved" and predicts "loan" and "by".']],
+'GloVe and FastText':[
+ ['It learns from co-occurrence counts','Example: in a huge text, "loan" appears near "emi" thousands of times but almost never near "weather", so the vector of "loan" ends up close to "emi" and far from "weather".'],
+ ['It can create vectors for misspelled','Example: FastText cuts "approved" into &lt;ap, app, ppr, pro, rov, ove, ved, ed&gt; and "aproved" into &lt;ap, apr, pro, rov, ove, ved, ed&gt;; 6 of the 7 pieces match, so both get very similar vectors.']],
+'Average Word2Vec':[
+ ['It turns a sentence of any length into one fixed-size vector','Example: with emi = [0.8, 0.2], deducted = [0.6, 0.4] and twice = [0.4, 0.6], the sentence "emi deducted twice" becomes their average: [(0.8 + 0.6 + 0.4) ÷ 3, (0.2 + 0.4 + 0.6) ÷ 3] = [0.6, 0.4].'],
+ ['Words that are not in the vector vocabulary must be skipped','Example: in "emi dedcuted twice", the typo "dedcuted" has no vector, so only "emi" and "twice" are averaged: [(0.8 + 0.4) ÷ 2, (0.2 + 0.6) ÷ 2] = [0.6, 0.4].']]
+};
+T.forEach(t=>{ const x=PNX[t.title]; if(x) t.notes=(t.notes||[]).concat(x); });
+
 /* ---------- More key terms in simple words (added to every topic where useful) ---------- */
 const ADDT={
 'Text Cleaning':[
