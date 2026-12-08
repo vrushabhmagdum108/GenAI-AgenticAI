@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/pages/projects.html"><meta property="og:image" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/assets/og.png">
 
-<script>(function(){var V="1796747991";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd"+location.pathname)!==t){sessionStorage.setItem("atlas_upd"+location.pathname,t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var V="1796749095";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd"+location.pathname)!==t){sessionStorage.setItem("atlas_upd"+location.pathname,t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
 <style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}body.plock .view,body.plock #tabs{display:none!important}body.plock .lab-nav .lnav[data-v]{opacity:.45;pointer-events:none}
 .xs-item .xs-lk{margin-left:auto;flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:7px;color:var(--muted);background:color-mix(in srgb,var(--muted) 12%,transparent)}.xs-item.is-lk .tag{display:none}.xs-item.is-lk .tt,.xs-item.is-lk>span:nth-child(2){opacity:.62}
 </style><link rel="prefetch" href="../syllabus.html"><link rel="prefetch" href="../projects.html"><link rel="prefetch" href="../../index.html">
@@ -158,6 +158,66 @@ html[data-theme=aurora] .pjc-n,html[data-theme=neon] .pjc-n{color:#06101a}
 .pl-d{font-size:13px;color:var(--muted)}
 .pl-go{justify-self:end;border:0;background:none;color:var(--accent);font:600 13px var(--sans);cursor:pointer;padding:6px 4px}
 .pl-go:hover{text-decoration:underline}
+/* ============ DESIGN v2: lesson-style project pages ============ */
+body.pj-simple .view:not(.full){padding:0}
+body.pj-simple .view:not(.full)>.wrap{max-width:1080px;margin:0;padding:26px 32px 56px}
+body.pj-simple .phead{background:transparent!important;border-bottom:1px solid var(--line);padding:0}
+body.pj-simple .ph-in{max-width:1080px;margin:0;padding:22px 32px 0}
+body.pj-simple.compact .ph-in{max-width:none;padding:10px 20px 0}
+body.pj-simple .phead .pill,body.pj-simple .phead .pill.dom{display:none}
+.ph-kick{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:4px}
+body.pj-simple .phead h1{font-size:30px;line-height:1.15;letter-spacing:-.5px;margin:0}
+body.pj-simple .phead .desc{font-size:15px;line-height:1.6;color:var(--muted);max-width:860px;margin:8px 0 12px}
+.ph-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.ph-chips span{font-size:12px;font-weight:600;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+body.pj-simple:not([data-pv=sim]) .simstat{display:none}
+body.pj-simple.compact .ph-kick,body.pj-simple.compact .ph-chips,body.pj-simple.compact .phead .desc{display:none}
+body.pj-simple.compact .phead h1{font-size:19px}
+/* stepper */
+body.pj-simple #tabs{display:flex;gap:0;margin:16px 0 0;padding:12px 0 14px;overflow-x:auto}
+body.pj-simple.compact #tabs{margin-top:6px;padding:6px 0 8px}
+body.pj-simple #tabs .tab{flex:1 1 0;display:flex;align-items:center;gap:9px;min-width:max-content;padding:4px 0;border:0;background:none;color:var(--muted);font-size:13.5px;font-weight:600}
+body.pj-simple #tabs .tab:not(:last-child)::after{content:"";flex:1;min-width:18px;height:2px;border-radius:2px;background:var(--line);margin:0 12px}
+body.pj-simple #tabs .tab .sn{width:28px;height:28px;margin:0;flex:none;font-size:12.5px;border:2px solid var(--line);background:var(--panel);color:var(--muted)}
+body.pj-simple #tabs .tab:hover{color:var(--text)}
+body.pj-simple #tabs .tab.on{color:var(--text)}
+body.pj-simple #tabs .tab.on .sn{background:linear-gradient(135deg,var(--accent),#8b5cf6);border-color:transparent;color:#fff;box-shadow:0 0 0 4px rgba(124,108,255,.15)}
+body.pj-simple #tabs .tab.past .sn{border-color:var(--accent);color:var(--accent)}
+body.pj-simple #tabs .tab.past::after{background:var(--accent);opacity:.6}
+html[data-theme=aurora] body.pj-simple #tabs .tab.on .sn,html[data-theme=neon] body.pj-simple #tabs .tab.on .sn{color:#06101a!important}
+body.pj-simple .subtabs{padding:0 0 14px;gap:8px}
+body.pj-simple .subtabs button{font-size:13px;padding:6px 14px}
+/* intro line */
+body.pj-simple .view .wrap .learn{background:var(--panel)!important;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 16px;margin:0 0 22px;font-size:14px}
+body.pj-simple .view .wrap .learn b{color:var(--accent)}
+body.pj-simple .view .wrap .lead{font-size:15.5px;color:var(--muted);margin:0 0 16px}
+/* one card style */
+body.pj-simple .view .wrap .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(20,20,60,.04),0 8px 24px rgba(20,20,60,.05)}
+body.pj-simple .view .wrap .list{color:var(--text);opacity:.88}
+body.pj-simple .view .wrap .list li{margin:4px 0}
+/* problem */
+.pz-head{font-size:19px;font-weight:700;margin:0 0 14px;color:var(--text)}
+.pz-two{gap:14px!important;margin-bottom:14px}
+.pz-cap{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pz-ic{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(124,108,255,.14);color:var(--accent);font-size:12px;font-weight:800;letter-spacing:0;flex:none}
+.pz-warn .pz-ic{background:rgba(245,158,11,.16);color:#b45309}
+.pz-ex{background:var(--panel);border:1px solid var(--line);border-left:4px solid #f59e0b;border-radius:14px;padding:14px 18px;margin:0 0 14px}
+.pz-ex p{margin:0;font-size:15px;line-height:1.65;color:var(--text)}
+.pz-goal{display:flex;gap:14px;align-items:flex-start;border-radius:14px;padding:14px 18px;background:linear-gradient(90deg,rgba(124,108,255,.12),rgba(139,92,246,.04));border:1px solid rgba(124,108,255,.3)}
+.pz-goal span{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,var(--accent),#8b5cf6);border-radius:6px;padding:3px 9px;margin-top:2px}
+.pz-goal p{margin:0;font-size:15px;line-height:1.6}
+.pz-agh{display:flex;gap:12px;align-items:center;margin-bottom:4px}
+.pz-agh .k{margin:0}.pz-agh h3{margin:0}
+.pz-n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;font:700 15px var(--mono);flex:none}
+html[data-theme=aurora] .pz-n,html[data-theme=neon] .pz-n,html[data-theme=aurora] .pz-goal span,html[data-theme=neon] .pz-goal span{color:#06101a}
+.pz-hu{display:flex;gap:12px;align-items:flex-start;margin:14px 0;padding:14px 18px;border-radius:14px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35)}
+.pz-hu .pz-ic{background:rgba(52,211,153,.2);color:#047857}
+html[data-theme=midnight] .pz-warn .pz-ic,html[data-theme=aurora] .pz-warn .pz-ic,html[data-theme=neon] .pz-warn .pz-ic,html:not([data-theme]) .pz-warn .pz-ic{color:#fbbf24}
+html[data-theme=midnight] .pz-hu .pz-ic,html[data-theme=aurora] .pz-hu .pz-ic,html[data-theme=neon] .pz-hu .pz-ic,html:not([data-theme]) .pz-hu .pz-ic{color:#34d399}
+.pz-hu p{margin:2px 0 0}
+.pz-fl{margin-top:0}
+@media(max-width:700px){body.pj-simple .view:not(.full)>.wrap,body.pj-simple .ph-in{padding-left:16px;padding-right:16px}body.pj-simple .phead h1{font-size:23px}body.pj-simple #tabs .tab{font-size:12.5px}}
+
 @media(max-width:900px){.view .wrap .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-row{grid-template-columns:30px minmax(0,1fr) auto}.pl-d{display:none}}
 .view .wrap .kv{font-size:14px}
 /* section headings in the lesson style: numbered strip with a fading line */
@@ -337,14 +397,22 @@ body.compact .phead .row1{margin-bottom:4px}
 .node .io.on{fill:var(--accent);stroke:#a9bbff}
 #simsvg .node .io{display:none}
 #simsvg .node .box{rx:10}
-#simsvg .ltag{font:700 9.5px var(--mono);letter-spacing:1px}
-#simsvg .lnm{font-size:13.5px;font-weight:650;fill:var(--text)}
-#simsvg .lact{font-size:11px}
-#simsvg .arh{fill:#9aa6c8}
-#simsvg .edge{stroke:#b9c2dc;stroke-width:1.4}
+#simsvg .ltag{font:700 11.5px var(--mono);letter-spacing:1px}
+#simsvg .lnm{font-size:17px;font-weight:650;fill:var(--text)}
+#simsvg .lact{font-size:13.5px}
+#simsvg .arh{fill:#8c98bd}
+#simsvg .lane-b{fill:rgba(127,140,180,.06);stroke:rgba(127,140,180,.14)}
+#simsvg .lane-t{font:700 11px var(--mono);letter-spacing:1.4px;fill:var(--muted)}
+#simsvg .node .box{fill:var(--panel);stroke:var(--line);stroke-width:1.2;filter:drop-shadow(0 2px 6px rgba(30,30,70,.08))}
+#simsvg .edge{stroke:#b3bcd6;stroke-width:1.6}
 #simsvg .edge.used{stroke:#8f9cc4}
-#simsvg .node.active .box{stroke:var(--nc);stroke-width:2.2}
-#simsvg .node.done .ldot{fill:#34d399}
+#simsvg .edge.hot{stroke:#6d8cff;stroke-width:2.6}
+#simsvg .edge.hot.err{stroke:var(--red)}#simsvg .edge.hot.llm{stroke:var(--violet)}#simsvg .edge.hot.tool{stroke:var(--cyan)}#simsvg .edge.hot.ctl{stroke:var(--amber)}#simsvg .edge.hot.ok{stroke:var(--green)}
+#simsvg .node.active .box{stroke:var(--nc);stroke-width:2.4;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--nc) 45%,transparent))}
+#simsvg .node.done .box{stroke:#34d399;fill:color-mix(in srgb,#34d399 7%,var(--panel))}
+#simsvg .node.done .lstripe{fill:#34d399}
+#simsvg .node.wait .box{stroke:#f59e0b;fill:color-mix(in srgb,#f59e0b 7%,var(--panel))}
+#simsvg .node.error .box{stroke:var(--red);fill:color-mix(in srgb,#ef4444 7%,var(--panel))}
 .node .spin{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-dasharray:22 40;opacity:0}
 .node .chk{opacity:0}
 .node.active .box{stroke:var(--accent);fill:#121d40}
@@ -873,7 +941,9 @@ class FlowSim{
     (this.groups||[]).forEach(g=>{mk('rect',{x:g.x,y:g.y,width:g.w,height:g.h,rx:16,class:'grp'},s);const t=mk('text',{x:g.x+14,y:g.y+18,class:'grpt'},s);t.textContent=g.t;});
     this.gEdges=mk('g',{},s); this.gNodes=mk('g',{},s); this.gPk=mk('g',{},s);
     this.edgeEls={};
-    if(this.lesson){const df=mk('defs',{},s),mkr=mk('marker',{id:this.uid+'ar',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},df);mk('path',{d:'M0,0 L10,5 L0,10 z',class:'arh'},mkr);}
+    if(this.lesson){s.setAttribute('preserveAspectRatio','xMidYMin meet');
+      (this.lanes||[]).forEach(([y,t])=>{mk('rect',{class:'lane-b',x:2,y:y-62,width:this.vb[0]-4,height:108,rx:14},s);const lt=mk('text',{class:'lane-t',x:17,y:y,'text-anchor':'middle',transform:`rotate(-90 17 ${y})`},s);lt.textContent=t.toUpperCase();});
+      const df=mk('defs',{},s),mkr=mk('marker',{id:this.uid+'ar',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},df);mk('path',{d:'M0,0 L10,5 L0,10 z',class:'arh'},mkr);}
     Object.values(this.edgeMap).forEach(e=>{const g=this.lesson?this.pgeo(e,true):this.geo(e);const a={d:`M${g[0][0]},${g[0][1]} C${g[1][0]},${g[1][1]} ${g[2][0]},${g[2][1]} ${g[3][0]},${g[3][1]}`,class:'edge'};if(this.lesson)a['marker-end']=`url(#${this.uid}ar)`;this.edgeEls[e.id]=mk('path',a,this.gEdges);});
     this.nodeEls={};
     this.nodes.forEach(n=>{
@@ -881,14 +951,14 @@ class FlowSim{
       g.dataset.id=n.id;
       mk('rect',{class:'box',width:w,height:h,rx:12},g);
       if(this.lesson){const T=LTAG[n.id]||['STEP','#4f8cff'];g.style.setProperty('--nc',T[1]);
-        mk('circle',{class:'ldot',cx:18,cy:h/2,r:5,fill:T[1]},g);
-        const tg=mk('text',{class:'ltag',x:32,y:h/2-10,fill:T[1]},g);tg.textContent=T[0];
-        const nm=mk('text',{class:'lnm',x:32,y:h/2+5},g);nm.textContent=n.label;
-        const act=mk('text',{class:'act lact',x:32,y:h/2+20},g), st=mk('text',{class:'st',x:-999,y:-999},g);
+        mk('rect',{class:'lstripe',x:0,y:10,width:4,height:h-20,rx:2,fill:T[1]},g);
+        const tg=mk('text',{class:'ltag',x:18,y:h/2-13,fill:T[1]},g);tg.textContent=T[0];
+        const nm=mk('text',{class:'lnm',x:18,y:h/2+5},g);nm.textContent=n.label;
+        const act=mk('text',{class:'act lact',x:18,y:h/2+23},g), st=mk('text',{class:'st',x:-999,y:-999},g);
         mk('circle',{class:'spin',cx:w-13,cy:12,r:5.5},g);
         const ck=mk('g',{class:'chk'},g); mk('circle',{cx:w-13,cy:12,r:6.5,fill:'#0f2a22',stroke:'#1f7a59'},ck); mk('path',{d:`M${w-16.3},12 l2.3,2.3 l4.2,-4.6`,fill:'none',stroke:'#34d399','stroke-width':1.8,'stroke-linecap':'round'},ck);
         g.addEventListener('click',()=>{this.selected=n.id;this.emit();});
-        this.nodeEls[n.id]={g,act,st,pin:mk('g',{},g),pout:mk('g',{},g),w,h,tx:32};return;}
+        this.nodeEls[n.id]={g,act,st,pin:mk('g',{},g),pout:mk('g',{},g),w,h,tx:18};return;}
       const ib=Math.min(this.iconBox||30,h-24), iy=(h-ib)/2, sc=ib/30, tx=ib+20, fs=this.fs||[0,15,29];
       mk('rect',{class:'ibx',x:10,y:iy,width:ib,height:ib,rx:8},g);
       mk('path',{class:'ico',d:ICONS[n.icon],transform:`translate(${10+3*sc},${iy+3*sc}) scale(${sc})`},g);
@@ -914,7 +984,7 @@ class FlowSim{
   }
   pgeo(e,exact){ // packet path: from the border of one box to the border of the next, so dots never run over box text
     const g=this.geo(e), A=this.nodeMap[e.a],B=this.nodeMap[e.b];
-    if(e.c1||e.c2){const ed=(n,p,c)=>{const dy=c[1]-n.y,dx=c[0]-n.x;return Math.abs(dy)>Math.abs(dx)*.5?[n.x,n.y+Math.sign(dy)*((n.h||this.nodeH)/2+4)]:p;};
+    if(e.c1||e.c2){const ed=(n,p,c)=>{const dy=c[1]-p[1],dx=c[0]-p[0];return Math.abs(dy)>Math.abs(dx)*.5?[p[0],n.y+Math.sign(dy)*((n.h||this.nodeH)/2+4)]:p;};
       return [ed(A,g[0],g[1]),g[1],g[2],ed(B,g[3],g[2])];}
     const cut=(n,o)=>{const hw=(n.w||this.nodeW)/2+4,hh=(n.h||this.nodeH)/2+4,dx=o.x-n.x,dy=o.y-n.y,k=Math.min(dx?hw/Math.abs(dx):1e9,dy?hh/Math.abs(dy):1e9);return [n.x+dx*k,n.y+dy*k];};
     const ex=(n,P,Q)=>{const hw=(n.w||this.nodeW)/2+4,hh=(n.h||this.nodeH)/2+4,dx=Q[0]-P[0],dy=Q[1]-P[1];let t=1e9;
@@ -2478,13 +2548,15 @@ function renderFlow(){
 const PSX={"01": {"t": "Banks spend hours checking every suspicious money movement", "what": ["Some criminals earn money illegally (fraud, drugs, bribes). To use it safely, they try to make it look like normal money by passing it through bank accounts. This is called <b>money laundering</b>.", "By law, a bank must watch every account. Its computer system raises an <b>alert</b> when money moves in a strange way.", "A bank employee called an <b>investigator</b> then checks the alert. If it really looks suspicious, they write a report to the government called a <b>SAR</b> (Suspicious Activity Report)."], "today": ["For every alert, the investigator opens 4–5 different systems: customer details, transactions, sanctions list, past alerts.", "They copy the data by hand, look for patterns, read the bank rules and then write a long report.", "One alert takes 2–4 hours. A big bank gets thousands of alerts every month, so work piles up and deadlines are missed."], "ex": "Ravi's account suddenly receives 11 cash deposits of ₹9.5 lakh each in one month, just below the ₹10 lakh limit that must be reported. The system raises an alert. An investigator must now find out who Ravi is, where the money came from, and decide whether to report it.", "goal": "Let AI agents collect the data, find the pattern and write the draft report in minutes. The investigator only reads, checks and approves.", "ag": [["Data Collector", ["Reads the alert.", "Fetches the customer's details (KYC), last 90 days of transactions and the sanctions-list check.", "Puts everything in one place."]], ["Risk Analyst", ["Python rules look for known patterns, e.g. 11 cash deposits just below ₹10 lakh.", "Gives a risk score from 0 to 100 (calculated by code, not guessed by AI).", "RAG finds the matching lines of the bank's AML policy."]], ["SAR Writer", ["Writes the SAR in clear language.", "Every sentence points to its proof (transaction ID or policy line)."]], ["Reviewer", ["Checks nothing is missing and nothing is made up.", "If a sentence has no proof, sends the report back to the Writer."]]], "hu": "The investigator reads the report and approves it. The AI never decides that someone is guilty and never files the report itself.", "fl": ["KYC system is down → the agent waits and retries automatically.", "Reviewer finds a claim without proof → the Writer rewrites it."]}, "02": {"t": "Security teams cannot fix thousands of security holes at once", "what": ["Every software (Windows, browsers, databases, apps) has small mistakes in its code. Some of these mistakes let hackers break in. These are called <b>vulnerabilities</b> (security holes).", "Companies use <b>scanning tools</b> that check every computer and server and list all the holes they find.", "To close a hole, the team installs a <b>patch</b> (an update from the software company)."], "today": ["A scan of a big company finds thousands of holes. The team has time to fix only a few each week.", "Each hole has a severity score from 0 to 10 (called <b>CVSS</b>). Teams usually fix the highest score first.", "But the score does not say if hackers are actually using that hole today, or if the computer is important. So the team often fixes the wrong ones first, while a dangerous one stays open."], "ex": "Hole A has score 9.8 but sits on a test computer that is not connected to the internet. Hole B has score 7.5 but is on the payment server and hackers are already using it. Sorting by score fixes A first, which is the wrong choice.", "goal": "Let AI agents collect all the facts for each hole, rank them by real risk, and write a safe fix plan. The security lead approves.", "ag": [["Threat Collector", ["Gets the scan results.", "For each hole, checks: severity (CVSS), \"are hackers already using it?\" (KEV list), chance of attack (EPSS).", "Finds which system it is on and how important that system is."]], ["Risk Prioritizer", ["5 simple Python rules give each hole a score from 0 to 100.", "Turns the score into a priority P1 to P4 with a deadline (P1 = fix in 48 hours).", "RAG brings the company's patching policy."]], ["Fix Planner", ["Writes the fix plan: which version to install, when, who does it.", "Adds a rollback step (how to undo if the fix breaks something)."]], ["Plan Reviewer", ["Checks the version, rollback and deadline are correct.", "Sends the plan back if anything is wrong."]]], "hu": "The security lead approves. Only then are patch tickets created.", "fl": ["Threat feed is slow (timeout) → automatic retry.", "Wrong version and missing rollback → the plan is rewritten."]}, "03": {"t": "Checking a company before buying it takes weeks of reading", "what": ["Sometimes one company buys another company. This is called a <b>merger or acquisition (M&amp;A)</b>.", "Before paying, the buyer must check that the company is healthy: Is it really making profit? Does it have hidden loans? Can its big customers leave? This checking is called <b>due diligence</b>.", "All documents are shared in an online folder called a <b>data room</b>."], "today": ["A team of analysts and lawyers reads hundreds of documents: 3 years of financial results, customer contracts, loan papers.", "They calculate numbers by hand in spreadsheets and search contracts line by line for risky clauses.", "It takes weeks and costs a lot. If one risk is missed, the buyer can lose crores of rupees."], "ex": "A company looks profitable, but its debt is 4.2 times its yearly profit, one customer gives 34% of all sales, and that customer's contract says it can cancel if the company is sold. A tired reader can easily miss that one line.", "goal": "Let AI agents read the documents, calculate the numbers, find risky clauses and write a memo with page references. The deal lead checks and approves.", "ag": [["Data Room Collector", ["Opens the online \"data room\" (shared folder of the company's documents).", "Gets 3 years of financial results and the key contracts."]], ["Risk Analyst", ["Python calculates ratios, e.g. debt is 4.2 times yearly profit, top customer gives 34% of sales.", "RAG finds risky lines in contracts, e.g. \"customer can cancel if the company is sold\"."]], ["Memo Writer", ["Writes the due-diligence memo.", "Every point shows the document name and page number."]], ["Memo Reviewer", ["Checks every number against the financial data.", "Checks every source is real; sends back mistakes."]]], "hu": "The deal lead approves the memo. People, not AI, decide whether to buy.", "fl": ["Data room limits too many requests → automatic retry.", "Wrong profit-margin number in the memo → rewritten."]}, "04": {"t": "Employees wait too long for simple IT problems to be fixed", "what": ["In a company, when something on your laptop or account stops working, you contact the <b>IT helpdesk</b>.", "You raise a <b>ticket</b>: a short message like \"VPN not working\" or \"my account is locked\".", "An IT support person reads the ticket, finds the cause and fixes it."], "today": ["Many tickets are the same problems again and again (VPN, locked accounts, access requests), but each one waits in a queue.", "The support person checks logs and settings by hand, which takes time.", "A wrong or rushed fix can be risky, for example resetting someone's password without checking who asked."], "ex": "Priya's account gets locked every morning. She raises a ticket and waits half a day. The real cause: her old phone mail app keeps trying an old password and locks the account after 10 failed tries.", "goal": "Let AI agents read the ticket, find the real cause from logs, and plan a safe fix using only allowed actions. The IT lead approves, then the ticket closes.", "ag": [["Ticket Triage", ["Reads the ticket.", "Gets the user's account, laptop details and sign-in logs.", "Sets the priority (how urgent)."]], ["Diagnosis", ["Python reads the logs, e.g. 10 failed logins from the old mail app on the phone.", "RAG finds the matching fix in the IT knowledge base."]], ["Fix Planner", ["Writes step-by-step fix actions.", "Uses only actions from an approved list (allow-list)."]], ["Safety Reviewer", ["Blocks risky actions, e.g. password reset or unapproved software version.", "Sends the plan back if it is not safe."]]], "hu": "The IT support lead approves. Then the fix runs and the ticket is closed.", "fl": ["User directory system timeout → automatic retry.", "Unsafe action found → plan rewritten."]}};
 Object.assign(PSX,PSX58);
 function psxHTML(){const d=PSX[P.num];if(!d)return '';const li=a=>a.map(x=>`<li>${x}</li>`).join('');
-  return `<div class="psx"><div class="psx-l">Problem statement</div><h3>${d.t}</h3>
-  <div class="grid g2" style="gap:12px"><div><div class="psx-s">First, what is this?</div><ul class="list">${li(d.what)}</ul></div><div><div class="psx-s">What is the problem today?</div><ul class="list">${li(d.today)}</ul></div></div>
-  <div class="psx-s">Simple example</div><div class="psx-ex">${d.ex}</div><div class="psx-g"><b>Goal:</b> ${d.goal}</div></div>
+  return `<h2 class="sec">The problem</h2><div class="pz-head">${d.t}</div>
+  <div class="grid g2 pz-two"><div class="card pz-c"><div class="pz-cap"><span class="pz-ic">?</span>First, what is this?</div><ul class="list">${li(d.what)}</ul></div>
+  <div class="card pz-c pz-warn"><div class="pz-cap"><span class="pz-ic">!</span>What is the problem today?</div><ul class="list">${li(d.today)}</ul></div></div>
+  <div class="pz-ex"><div class="pz-cap">Simple example</div><p>${d.ex}</p></div>
+  <div class="pz-goal"><span>Goal</span><p>${d.goal}</p></div>
   <h2 class="sec">How the agents solve it</h2><p class="lead">4 agents, one job each, then a human approves.</p>
-  <div class="grid g2">${d.ag.map((a,i)=>`<div class="card"><div class="k">Agent ${i+1}</div><h3>${a[0]}</h3><ul class="list">${li(a[1])}</ul></div>`).join('')}</div>
-  <div class="psx-h"><b>Human:</b> ${d.hu}</div>
-  <div class="card" style="margin-top:12px"><div class="k">What can go wrong (and how it is handled)</div><ul class="list">${li(d.fl)}</ul></div><div class="sp"></div>`;}
+  <div class="grid g2">${d.ag.map((a,i)=>`<div class="card pz-ag"><div class="pz-agh"><span class="pz-n">${i+1}</span><div><div class="k">Agent ${i+1}</div><h3>${a[0]}</h3></div></div><ul class="list">${li(a[1])}</ul></div>`).join('')}</div>
+  <div class="pz-hu"><span class="pz-ic">✓</span><div><b>Human decides</b><p>${d.hu}</p></div></div>
+  <div class="card pz-fl"><div class="pz-cap">What can go wrong, and how it is handled</div><ul class="list">${li(d.fl)}</ul></div>`;}
 const PROJECTS=[PROJ_AML,PROJ_CYBER,PROJ_MNA,PROJ_HELP,PROJ_AIR,PROJ_CARD,PROJ_PROC,PROJ_TRADE];
 const UPCOMING=[];
 let P=PROJECTS[0], CUR_VIEW='overview';
@@ -2516,12 +2588,14 @@ function renderShell(){
   { const i=PROJECTS.indexOf(P), pv=PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length], nx=PROJECTS[(i+1)%PROJECTS.length];
     $('ptop').innerHTML=`<div class="crumb">Projects › <b>Project ${P.num} · ${esc(P.short||P.name)}</b></div><button class="tb" id="pPrev" title="${esc(pv.short)}">← Prev project</button><button class="tb" id="pNext" title="${esc(nx.short)}">Next project →</button>`;
     $('pPrev').onclick=()=>setProject(pv.id); $('pNext').onclick=()=>setProject(nx.id); }
-  $('phead').innerHTML=`<div class="row1"><span class="pill">Project ${P.num}</span><h1>${esc(P.name)}</h1><span class="pill dom">${esc(P.domain)}</span>
+  $('phead').innerHTML=`<div class="ph-in"><div class="ph-kick">Project ${P.num} · ${esc(P.domain)}</div>
+  <div class="row1"><span class="pill">Project ${P.num}</span><h1>${esc(P.name)}</h1><span class="pill dom">${esc(P.domain)}</span>
   <div class="simstat" id="simstat"><i></i><span>Simulation: idle</span></div></div>
   <div class="desc">${esc(P.desc)}</div>
+  <div class="ph-chips"><span>4 AI agents</span><span>1 human approval</span><span>LangGraph</span><span>RAG</span><span>MCP tools</span></div>
   <div class="badges">${P.badges.map(b=>`<span class="badge" data-tech="${esc(b)}">${esc(b)}</span>`).join('')}</div>
   <div class="tabs" id="tabs">${SIMPLE()?STEPS.map((st,i)=>`<button class="tab" data-v="${st[2][0][0]}" data-step="${st[0]}"><span class="sn">${i+1}</span>${esc(st[1])}</button>`).join(''):V.map(v=>`<button class="tab" data-v="${v[0]}">${esc(v[1])}</button>`).join('')}</div>
-  <div class="subtabs" id="subtabs" hidden></div>`;
+  <div class="subtabs" id="subtabs" hidden></div></div>`;
   document.body.classList.toggle('pj-simple',SIMPLE());
 }
 document.addEventListener('click',e=>{
@@ -2535,9 +2609,10 @@ function show(v){
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('.lnav[data-v],.tab[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   if(SIMPLE()){const st=stepOf(v),sub=$('subtabs');
-    document.querySelectorAll('.tab[data-step]').forEach(b=>b.classList.toggle('on',!!st&&b.dataset.step===st[0]));
+    {const tb=[...document.querySelectorAll('.tab[data-step]')],ci=tb.findIndex(b=>!!st&&b.dataset.step===st[0]);
+     tb.forEach((b,i)=>{b.classList.toggle('on',i===ci);b.classList.toggle('past',ci>=0&&i<ci);});}
     if(sub){sub.hidden=!st||st[2].length<2;sub.innerHTML=st&&st[2].length>1?st[2].map(x=>`<button data-v="${x[0]}" class="${x[0]===v?'on':''}">${esc(x[1])}</button>`).join(''):'';}}
-  document.body.classList.toggle('compact',v==='sim'||v==='rag');
+  document.body.classList.toggle('compact',v==='sim'||v==='rag'); document.body.dataset.pv=v;
   {const ov=v==='overview',ph=$('phead'),cr=document.querySelector('#ptop .crumb'),pp=$('pPrev'),pn=$('pNext');
    if(ph)ph.hidden=ov;[pp,pn].forEach(x=>x&&(x.style.visibility=ov?'hidden':''));
    if(cr)cr.innerHTML=ov?'Projects › <b>All projects</b>':`Projects › <b>Project ${P.num} · ${esc(P.short||P.name)}</b>`;
@@ -2667,12 +2742,13 @@ function renderSim(){
     <div class="bpane on console" id="b-console"></div><div class="bpane" id="b-timeline"><div class="tline" id="tline"></div></div><div class="bpane" id="b-hist"></div></div>
   </div>`;
   $('btabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#btabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.bottom .bpane').forEach(p=>p.classList.toggle('on',p.id==='b-'+b.dataset.b));};
-  const LAY={user:[115,50,212],frontend:[335,50,212],api:[555,50,212],human:[775,50,212],final:[995,50,212],
-    orch:[555,180,1080,56],collector:[140,310],analyst:[415,310],writer:[690,310],reviewer:[965,310],
-    tools:[140,440],rag:[415,440],llm:[827,440,535]};
+  const LAY={user:[143,78,212],frontend:[363,78,212],api:[583,78,212],human:[803,78,212],final:[1023,78,212],
+    orch:[583,208,1080,64],collector:[168,338],analyst:[443,338],writer:[718,338],reviewer:[993,338],
+    tools:[168,468],rag:[443,468],llm:[855,468,535]};
+  const LANES=[[78,'Request'],[208,'LangGraph'],[338,'Agents'],[468,'Tools · AI']];
   const nodesL=P.sim.nodes.every(n=>LAY[n.id])?P.sim.nodes.map(n=>{const L=LAY[n.id];return Object.assign({},n,{x:L[0],y:L[1]},L[2]?{w:L[2]}:{},L[3]?{h:L[3]}:{},L[2]>600||n.id==='llm'?{bus:1}:{});}):P.sim.nodes;
-  SIM=new FlowSim({svg:$('simsvg'),lesson:true,nodeW:260,nodeH:60,iconBox:38,fs:[0,18,33],actW:7.4,pkScale:1.3,pkOff:24,
-    nodes:nodesL,edges:P.sim.edges,vb:P.sim.vb,initState:P.sim.initState,build:dec=>P.sim.builder(SCN,dec),onUpdate:(s,ev)=>simUI(s,ev)});
+  SIM=new FlowSim({svg:$('simsvg'),lesson:true,nodeW:260,nodeH:72,iconBox:38,fs:[0,18,33],actW:8.2,pkScale:1.3,pkOff:24,
+    nodes:nodesL,edges:nodesL===P.sim.nodes?P.sim.edges:P.sim.edges.map(e=>e[0]==='analyst'&&e[1]==='llm'?['analyst','llm',[443,430],[618,400]]:e),vb:nodesL===P.sim.nodes?P.sim.vb:[1140,522],lanes:nodesL===P.sim.nodes?null:LANES,initState:P.sim.initState,build:dec=>P.sim.builder(SCN,dec),onUpdate:(s,ev)=>simUI(s,ev)});
   $('bStart').onclick=()=>{SIM.selected=null;SIM.start();};
   $('bPause').onclick=()=>SIM.pause();
   $('bResume').onclick=()=>SIM.resume();
