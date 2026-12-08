@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/pages/projects.html"><meta property="og:image" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/assets/og.png">
 
-<script>(function(){var V="1796749095";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd"+location.pathname)!==t){sessionStorage.setItem("atlas_upd"+location.pathname,t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var V="1796749241";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd"+location.pathname)!==t){sessionStorage.setItem("atlas_upd"+location.pathname,t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
 <style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}body.plock .view,body.plock #tabs{display:none!important}body.plock .lab-nav .lnav[data-v]{opacity:.45;pointer-events:none}
 .xs-item .xs-lk{margin-left:auto;flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:7px;color:var(--muted);background:color-mix(in srgb,var(--muted) 12%,transparent)}.xs-item.is-lk .tag{display:none}.xs-item.is-lk .tt,.xs-item.is-lk>span:nth-child(2){opacity:.62}
 </style><link rel="prefetch" href="../syllabus.html"><link rel="prefetch" href="../projects.html"><link rel="prefetch" href="../../index.html">
@@ -216,6 +216,17 @@ html[data-theme=midnight] .pz-warn .pz-ic,html[data-theme=aurora] .pz-warn .pz-i
 html[data-theme=midnight] .pz-hu .pz-ic,html[data-theme=aurora] .pz-hu .pz-ic,html[data-theme=neon] .pz-hu .pz-ic,html:not([data-theme]) .pz-hu .pz-ic{color:#34d399}
 .pz-hu p{margin:2px 0 0}
 .pz-fl{margin-top:0}
+/* header shrinks to a slim bar once the page is scrolled */
+body.pj-simple .ph-in{padding-top:16px}
+body.pj-simple .phead h1{font-size:26px}
+body.pj-simple .phead .desc{font-size:14.5px;margin:6px 0 10px}
+body.pj-simple #tabs{margin-top:10px;padding:8px 0 10px}
+body.pj-simple .ph-kick,body.pj-simple .phead .desc,body.pj-simple .ph-chips,body.pj-simple .phead h1{transition:all .2s}
+body.pj-simple.ph-min .ph-kick,body.pj-simple.ph-min .phead .desc,body.pj-simple.ph-min .ph-chips{display:none}
+body.pj-simple.ph-min .ph-in{padding-top:10px}
+body.pj-simple.ph-min .phead h1{font-size:18px}
+body.pj-simple.ph-min #tabs{margin-top:4px;padding:6px 0 8px}
+body.pj-simple.ph-min #tabs .tab .sn{width:24px;height:24px;font-size:11.5px}
 @media(max-width:700px){body.pj-simple .view:not(.full)>.wrap,body.pj-simple .ph-in{padding-left:16px;padding-right:16px}body.pj-simple .phead h1{font-size:23px}body.pj-simple #tabs .tab{font-size:12.5px}}
 
 @media(max-width:900px){.view .wrap .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-row{grid-template-columns:30px minmax(0,1fr) auto}.pl-d{display:none}}
@@ -2612,7 +2623,7 @@ function show(v){
     {const tb=[...document.querySelectorAll('.tab[data-step]')],ci=tb.findIndex(b=>!!st&&b.dataset.step===st[0]);
      tb.forEach((b,i)=>{b.classList.toggle('on',i===ci);b.classList.toggle('past',ci>=0&&i<ci);});}
     if(sub){sub.hidden=!st||st[2].length<2;sub.innerHTML=st&&st[2].length>1?st[2].map(x=>`<button data-v="${x[0]}" class="${x[0]===v?'on':''}">${esc(x[1])}</button>`).join(''):'';}}
-  document.body.classList.toggle('compact',v==='sim'||v==='rag'); document.body.dataset.pv=v;
+  document.body.classList.toggle('compact',v==='sim'||v==='rag'); document.body.dataset.pv=v; document.body.classList.remove('ph-min'); {const vv=$('v-'+v); if(vv) vv.scrollTop=0;}
   {const ov=v==='overview',ph=$('phead'),cr=document.querySelector('#ptop .crumb'),pp=$('pPrev'),pn=$('pNext');
    if(ph)ph.hidden=ov;[pp,pn].forEach(x=>x&&(x.style.visibility=ov?'hidden':''));
    if(cr)cr.innerHTML=ov?'Projects › <b>All projects</b>':`Projects › <b>Project ${P.num} · ${esc(P.short||P.name)}</b>`;
@@ -2625,6 +2636,8 @@ function show(v){
 // keep "All projects" highlighted only on the overview, even when the sidebar is rebuilt
 window.__pjNav=()=>document.querySelectorAll('[href$="projects.html#overview"]').forEach(x=>{if(x.classList.contains('on')!==!!window.__pjOv)x.classList.toggle('on',!!window.__pjOv);});
 new MutationObserver(()=>window.__pjNav()).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('scroll',e=>{const v=e.target;if(!v.classList||!v.classList.contains('view')||!v.classList.contains('on'))return;
+  const m=v.scrollTop>60;if(document.body.classList.contains('ph-min')!==m)document.body.classList.toggle('ph-min',m);},true);
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='overview')show('overview');});
 function setProject(id,view){
   const np=PROJECTS.find(p=>p.id===id)||PROJECTS[0];
