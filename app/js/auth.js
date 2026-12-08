@@ -326,13 +326,22 @@ function pushNow() {
   setDoc(progRef, { ...f, ts: o.ts || Date.now(), updatedAt: serverTimestamp(), count: Object.keys(f.done).length }).catch(() => { lastPushed = ""; });
 }
 window.cloudSave = () => { clearTimeout(pushT); pushT = setTimeout(pushNow, 400); };
+window.addEventListener("pagehide", () => { if (pushT || lazyT) { clearTimeout(pushT); clearTimeout(lazyT); pushT = lazyT = null; pushNow(); } });
 let lazyT = null; window.cloudSaveLazy = () => { if (lazyT) return; lazyT = setTimeout(() => { lazyT = null; pushNow(); }, 30000); };
 async function startSync(uid) {
   progRef = doc(db, "progress", uid);
   const sameUser = localStorage.getItem(UKEY) === uid;
   const snap = await getDoc(progRef);
   const remote = snap.exists() ? snap.data() : null, local = readLocal();
-  if (remote && (!sameUser || (remote.ts || 0) >= (local.ts || 0))) { lastPushed = JSON.stringify(PF(remote)); writeLocal(remote.done, remote.ts, remote); }
+  if (remote && !sameUser) { lastPushed = JSON.stringify(PF(remote)); writeLocal(remote.done, remote.ts, remote); }
+  else if (remote && sameUser) {
+    // same account on this device: merge both copies so nothing marked on another device is lost
+    const r = PF(remote), l = PF(local), newer = (remote.ts || 0) >= (local.ts || 0);
+    const m = { done: { ...r.done, ...l.done }, bm: { ...r.bm, ...l.bm }, notes: newer ? { ...l.notes, ...r.notes } : { ...r.notes, ...l.notes },
+      days: Array.from(new Set([].concat(r.days, l.days))).sort(), fb: { ...r.fb, ...l.fb }, last: newer ? { ...l.last, ...r.last } : { ...r.last, ...l.last } };
+    writeLocal(m.done, Date.now(), m);
+    if (JSON.stringify(PF(m)) !== JSON.stringify(r)) pushNow(); else lastPushed = JSON.stringify(r);
+  }
   else if (!sameUser) { writeLocal({}, Date.now()); pushNow(); }
   else pushNow();
   localStorage.setItem(UKEY, uid);
