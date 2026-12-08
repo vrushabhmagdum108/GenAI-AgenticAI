@@ -208,7 +208,15 @@ window.SUMQ = Object.assign(window.SUMQ || {}, {
  ['Its drawback is the need for GPU infrastructure and serving expertise.'],
  ['Key metrics are time to first token, tokens per second, requests per second and p95 latency.'] ],
  ex: 'vllm serve meta-llama/Llama-3.1-8B-Instruct → OpenAI-compatible API on your own GPU' },
-'Evaluation and Monitoring (LangSmith)': { p: [
+'Streaming Responses from an API (FastAPI, SSE)': { p: [
+ ['Streaming from an API sends the answer to the browser piece by piece while the LLM is still writing it, instead of waiting for the whole reply.'],
+ ['It is needed because a full LLM answer can take 10 seconds or more, and users leave if the screen stays empty.'],
+ ['In FastAPI a StreamingResponse returns a generator that yields each token as soon as it arrives.', 'Server-Sent Events (SSE) is the simple text format the browser reads as the pieces arrive.'],
+ ['Its biggest advantage is a short time to first token, so the app feels fast even when the full answer is long.'],
+ ['Its drawback is extra work for errors and cancellation, because the response has already started when a problem happens.'],
+ ['Always send a final "done" event and handle the user closing the page, so the server stops the LLM call and does not waste tokens.'] ],
+ ex: 'first words appear after 0.4 s instead of waiting 8 s for the full loan explanation' },
+'Production Evaluation and Monitoring (LangSmith)': { p: [
  ['Evaluation and monitoring check the quality of an LLM app before release and keep watching it in production.'],
  ['They are needed because quality can drop over time due to new questions, data changes or model updates.'],
  ['Offline evaluation runs test datasets before release.', 'Online monitoring tracks latency, errors, cost, user feedback and sampled quality scores.'],
