@@ -645,7 +645,7 @@ T.push({
 T.push({
   title:'One-Hot Encoding',
   definition:[
-    {term:'One-Hot Encoding',text:'One-hot encoding represents each word or category as a vector of zeros with a single 1. The vector is as long as the vocabulary, and the position of the 1 tells which word or category it is.'}
+    {term:'One-Hot Encoding',text:'One-hot encoding turns a word or a category into numbers by giving it a list of 0s with a single 1 in it. Every word has its own place in that list, so the place where the 1 sits tells you which word it is.'}
   ],
   explain:['A computer cannot read words, so every word must first become numbers.',
     'One-hot encoding gives every word its own position in a list, puts a 1 in that position and 0 everywhere else.',
