@@ -553,20 +553,29 @@ T.push({
     {term:'Bag of Words (BoW)',text:'Bag of Words is the simplest way to convert text into numbers. It builds a vocabulary of all unique words in the documents and represents each document as a list of counts showing how many times each vocabulary word appears.'},
     {term:'Vocabulary and Document Vector',text:'The vocabulary is the fixed list of unique words learned from the training documents. A document vector is one row of numbers, with one position for every vocabulary word, holding that word\'s count in the document.'}
   ],
-  explain:'Machine learning models cannot read words; they only understand numbers. Bag of Words first collects every unique word from all the documents into a vocabulary. Then, for each document, it counts how many times each vocabulary word appears and writes those counts as a row of numbers. Word order is ignored, like throwing all the words into a bag and counting them.',
+  explain:['Machine learning models cannot read words; they can only work with numbers, so every text must first be turned into a list of numbers.',
+    'Step 1: Bag of Words reads all the training documents and collects every unique word into one list called the vocabulary, usually sorted alphabetically.',
+    'Step 2: Every vocabulary word gets its own fixed position in that list, for example "approved" is position 1 and "loan" is position 4.',
+    'Step 3: For each document, it counts how many times every vocabulary word appears and writes each count in that word\'s position. This row of numbers is called the document vector.',
+    'Word order is ignored, as if all the words were thrown into a bag and then counted, which is where the name "Bag of Words" comes from.',
+    'A new document is converted with the same vocabulary, so every vector has the same length; words that are not in the vocabulary are simply ignored.'],
   traits:[
     {group:'Bag of Words',items:[
       'It ignores the order of words, so "loan approved" and "approved loan" get exactly the same vector.',
       'Every document vector has the same length, equal to the size of the vocabulary, which is what ML models need.',
       'Most values are zero because each document uses only a few vocabulary words, so the vectors are sparse.',
-      'Words that were not in the training vocabulary are simply ignored when new text is converted.']}
+      'Words that were not in the training vocabulary are simply ignored when new text is converted.',
+      'It does not understand meaning, so "good" and "great" are treated as two completely different words.',
+      'Very common words such as "the" and "is" get high counts even though they carry little meaning; TF-IDF fixes this.']}
   ],
   why:['It is the easiest way to turn customer messages into numbers so that a machine learning model can be trained on them.',
        'It works well as a quick baseline for tasks such as spam detection and complaint categorisation.'],
-  example:['The bank has three messages: <b>"loan approved loan disbursed"</b>, <b>"loan rejected low score"</b> and <b>"emi paid on time"</b>.',
-           'The vocabulary has <b>10 unique words</b>: approved, disbursed, emi, loan, low, on, paid, rejected, score, time.',
-           'The first message becomes <b>[1 1 0 2 0 0 0 0 0 0]</b>, because "loan" appears twice.',
-           'A new message, <b>"loan approved on time"</b>, becomes <b>[1 0 0 1 0 1 0 0 0 1]</b>, ready for a classifier.'],
+  example:['A bank has three customer messages: <b>"loan approved loan disbursed"</b>, <b>"loan rejected low score"</b> and <b>"emi paid on time"</b>.',
+           'The vocabulary has 10 unique words in alphabetical order, and each word owns one position: <b>1 approved · 2 disbursed · 3 emi · 4 loan · 5 low · 6 on · 7 paid · 8 rejected · 9 score · 10 time</b>.',
+           'Message 1, "loan approved loan disbursed", has approved = 1, disbursed = 1 and loan = 2, and every other word is 0, so its vector is <b>[1, 1, 0, 2, 0, 0, 0, 0, 0, 0]</b>.',
+           'Message 2, "loan rejected low score", has loan = 1, low = 1, rejected = 1 and score = 1, so its vector is <b>[0, 0, 0, 1, 1, 0, 0, 1, 1, 0]</b>.',
+           'Message 3, "emi paid on time", has emi = 1, on = 1, paid = 1 and time = 1, so its vector is <b>[0, 0, 1, 0, 0, 1, 1, 0, 0, 1]</b>.',
+           'A new message, "loan approved on time", is converted with the same vocabulary into <b>[1, 0, 0, 1, 0, 1, 0, 0, 0, 1]</b>, and a classifier can now learn from these numbers.'],
   controls:[{id:'q',type:'select',label:'New message',value:'0',options:[['0','loan approved on time'],['1','emi paid twice'],['2','home loan rejected']]}],
   anim(p){
     const docs=["loan approved loan disbursed","loan rejected low score","emi paid on time"];
