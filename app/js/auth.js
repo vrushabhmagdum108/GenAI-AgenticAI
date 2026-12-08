@@ -313,10 +313,10 @@ function notifyOwner(u) {
 /* ---------- progress sync: localStorage <-> Firestore progress/{uid} ---------- */
 let progRef = null, pushT = null, lastPushed = "", unsubProg = null;
 function readLocal() { try { return JSON.parse(localStorage.getItem(PKEY) || "{}"); } catch (e) { return {}; } }
-const PF = o => ({ done: o.done || {}, bm: o.bm || {}, notes: o.notes || {}, days: o.days || [], fb: o.fb || {}, last: o.last || {} });   // everything that is saved to the account
+const PF = o => ({ done: o.done || {}, undone: o.undone || {}, bm: o.bm || {}, unbm: o.unbm || {}, notes: o.notes || {}, days: o.days || [], fb: o.fb || {}, last: o.last || {} });   // everything that is saved to the account
 function writeLocal(done, ts, extra) {
   const o = readLocal(); o.done = done || {}; o.ts = ts || Date.now();
-  if (extra) { o.bm = extra.bm || {}; o.notes = extra.notes || {}; o.days = extra.days || []; o.fb = extra.fb || {}; o.last = extra.last || {}; }
+  if (extra) { o.undone = extra.undone || {}; o.unbm = extra.unbm || {}; o.bm = extra.bm || {}; o.notes = extra.notes || {}; o.days = extra.days || []; o.fb = extra.fb || {}; o.last = extra.last || {}; }
   try { localStorage.setItem(PKEY, JSON.stringify(o)); } catch (e) {}
   window.dispatchEvent(new CustomEvent("progress-remote"));
 }
@@ -337,7 +337,16 @@ async function startSync(uid) {
   else if (remote && sameUser) {
     // same account on this device: merge both copies so nothing marked on another device is lost
     const r = PF(remote), l = PF(local), newer = (remote.ts || 0) >= (local.ts || 0);
-    const m = { done: { ...r.done, ...l.done }, bm: { ...r.bm, ...l.bm }, notes: newer ? { ...l.notes, ...r.notes } : { ...r.notes, ...l.notes },
+    const mergeT = (on1, on2, off1, off2) => {         // the latest action (on / off) wins for each key
+      const on = {}, off = {};
+      for (const k of new Set([...Object.keys(on1), ...Object.keys(on2), ...Object.keys(off1), ...Object.keys(off2)])) {
+        const d = Math.max(+on1[k] || 0, +on2[k] || 0), u = Math.max(+off1[k] || 0, +off2[k] || 0);
+        if (d && d > u) on[k] = d; else if (u) off[k] = u;
+      }
+      return [on, off];
+    };
+    const [done, undone] = mergeT(r.done, l.done, r.undone, l.undone), [bm, unbm] = mergeT(r.bm, l.bm, r.unbm, l.unbm);
+    const m = { done, undone, bm, unbm, notes: newer ? { ...l.notes, ...r.notes } : { ...r.notes, ...l.notes },
       days: Array.from(new Set([].concat(r.days, l.days))).sort(), fb: { ...r.fb, ...l.fb }, last: newer ? { ...l.last, ...r.last } : { ...r.last, ...l.last } };
     writeLocal(m.done, Date.now(), m);
     if (JSON.stringify(PF(m)) !== JSON.stringify(r)) pushNow(); else lastPushed = JSON.stringify(r);

@@ -6,7 +6,7 @@ const KEY='genai_syllabus137_v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={done:{}};try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');S.done=o.done||{};}catch(e){}
 function localTs(){try{return JSON.parse(localStorage.getItem(KEY)||'{}').ts||0;}catch(e){return 0;}}
-function persist(ts){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');o.done=S.done;o.ts=ts||Date.now();localStorage.setItem(KEY,JSON.stringify(o));}catch(e){} if(!ts&&window.cloudSave)window.cloudSave();}
+function persist(ts){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(!ts){const now=Date.now(),od=o.done||{};o.undone=o.undone||{};for(const k in od)if(!S.done[k])o.undone[k]=now;for(const k in S.done){if(!od[k])S.done[k]=now;delete o.undone[k];}}o.done=S.done;o.ts=ts||Date.now();localStorage.setItem(KEY,JSON.stringify(o));}catch(e){} if(!ts&&window.cloudSave)window.cloudSave();}
 function reload(){try{S.done=(JSON.parse(localStorage.getItem(KEY)||'{}').done)||{};}catch(e){}}
 const XFILE='GenAI_Tracker_Progress.xlsx';
 let DIR=null, xTimer=null, xBusy=false;

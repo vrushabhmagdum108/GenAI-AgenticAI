@@ -31,7 +31,7 @@
   const solved = id => !!(rd().done || {})['cp' + id];
   function setDone(id, on) {
     const o = rd(); o.done = o.done || {}; if (!!o.done['cp' + id] === on) return;
-    if (on) o.done['cp' + id] = Date.now(); else delete o.done['cp' + id]; o.ts = Date.now();
+    o.undone = o.undone || {}; if (on) { o.done['cp' + id] = Date.now(); delete o.undone['cp' + id]; } else { delete o.done['cp' + id]; o.undone['cp' + id] = Date.now(); } o.ts = Date.now();
     try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
     try { (window.parent && window.parent !== window && window.parent.cloudSave ? window.parent.cloudSave : window.cloudSave || (() => {}))(); } catch (e) {}
     paintSide();
