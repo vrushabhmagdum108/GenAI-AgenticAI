@@ -645,10 +645,13 @@ T.push({
 T.push({
   title:'One-Hot Encoding',
   definition:[
-    {term:'One-Hot Encoding',text:'One-hot encoding represents each word or category as a vector of zeros with a single 1. The vector is as long as the vocabulary, and the position of the 1 tells which word or category it is.'},
-    {term:'Categorical Feature',text:'A categorical feature is a column whose values are labels rather than numbers, such as loan type (home, personal, car). One-hot encoding turns such a column into separate 0/1 columns, one for each label.'}
+    {term:'One-Hot Encoding',text:'One-hot encoding represents each word or category as a vector of zeros with a single 1. The vector is as long as the vocabulary, and the position of the 1 tells which word or category it is.'}
   ],
-  explain:'The simplest way to give every word its own number pattern is one-hot encoding. If the vocabulary has 4 words, each word becomes a vector of length 4 with a single 1 in its own position. Banks also use the same idea for form fields like loan type, turning "home", "personal" and "car" into separate 0/1 columns. It is simple and exact, but the vectors become huge for large vocabularies and do not show any meaning.',
+  explain:['A computer cannot read words, so every word must first become numbers.',
+    'One-hot encoding gives every word its own position in a list, puts a 1 in that position and 0 everywhere else.',
+    'Example: with the 4 words [approved, emi, loan, rejected], "loan" becomes [0, 0, 1, 0] and "approved" becomes [1, 0, 0, 0].',
+    'The same idea works for form fields with fixed choices, called categorical features, such as loan type: home, personal and car each get their own 0/1 column.',
+    'It is simple and exact, but with a big vocabulary each vector becomes very long, and the numbers say nothing about meaning.'],
   traits:[
     {group:'One-Hot Encoding',items:[
       'Every word has exactly one 1 and all other positions are 0, so no two words share a vector.',
@@ -4119,12 +4122,12 @@ const MORE={
 'Bag of Words':['max_features keeps only the most frequent words, for example the top 5,000, to limit the vector size.','min_df ignores words that appear in too few documents, and max_df ignores words that appear in too many.','The vocabulary is learned only from the training data; the same fitted vectorizer must be used for new text.'],
 'N-grams':['In scikit-learn, ngram_range=(min_n, max_n) sets which N-gram sizes become features.','Combining n-grams with min_df removes rare n-grams and keeps the feature count manageable.'],
 'One-Hot Encoding':['OneHotEncoder(handle_unknown="ignore") avoids errors when a new category appears at prediction time.','One-hot encoding is fine for a few categories, but for thousands of categories (all cities) other methods such as embeddings are better.'],
-'TF-IDF':['TfidfVectorizer accepts the same options as CountVectorizer, such as ngram_range, min_df, max_df and stop_words.','TF-IDF vectors are already length 1, so the dot product of two vectors equals their cosine similarity.'],
+'TF-IDF':['TfidfVectorizer accepts the same options as CountVectorizer, such as ngram_range, min_df, max_df and stop_words.'],
 'N-gram Language Model and Perplexity':['The chain rule writes a sentence probability as P(w1) × P(w2 | w1) × P(w3 | w1, w2) …; N-gram models shorten each part to the last N − 1 words.','Backoff uses a shorter N-gram (bigram → unigram) when the longer one was never seen.','Interpolation mixes the trigram, bigram and unigram probabilities with weights instead of choosing one.','Perplexity can only be compared between models that use the same vocabulary and the same test text.'],
 'Word2Vec (CBOW, Skip-gram)':['Main settings: vector_size (numbers per word), window (context size), min_count (ignore rare words) and sg (0 = CBOW, 1 = Skip-gram).','Hierarchical softmax and negative sampling are two shortcuts that make training fast on large vocabularies.','Frequent words like "the" are randomly down-sampled during training, so they do not dominate the vectors.'],
 'GloVe and FastText':['GloVe vectors trained on Wikipedia know general English, but not banking terms like "foir" or "nach"; FastText can be trained on your own SMS.','FastText can also classify text directly (fasttext supervised mode), which is very fast for large datasets.'],
 'Average Word2Vec':['Words that are not in the vector vocabulary must be skipped; if no word is found, the sentence needs a default (zero) vector.','Doc2Vec is another classic method that learns a vector for each whole document during training.'],
-'Cosine Similarity':['For TF-IDF and count vectors the score is 0 to 1, but for embeddings it can be from −1 to 1, because embedding values can be negative.','Vector databases use cosine (or dot product on normalised vectors) to find the nearest documents very fast.'],
+'Cosine Similarity':['Vector databases use cosine (or dot product on normalised vectors) to find the nearest documents very fast.'],
 'ML Pipeline for Text':['Cross-validation splits the data into k parts (for example 5) and tests on each part in turn, giving a more reliable score than one split.','GridSearchCV tries many settings (for example different C values or ngram_range) and keeps the best one, using cross-validation.','A validation set is used to tune settings; the test set is used only once at the very end.','The trained pipeline can be saved with joblib.dump() and loaded later to serve predictions.'],
 'Naive Bayes':['In practice, Naive Bayes adds log-probabilities instead of multiplying tiny numbers, so the result does not become zero on a computer.','It also handles more than two classes, for example routing complaints to EMI, status or interest teams.'],
 'Logistic Regression':['For more than two classes, it uses softmax (multinomial) or one-vs-rest to give a probability for every class.','class_weight="balanced" gives more importance to the rare class, which helps when fraud SMS are much fewer than genuine ones.'],
