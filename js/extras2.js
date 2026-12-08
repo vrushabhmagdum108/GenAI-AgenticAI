@@ -26,7 +26,7 @@
       const b = document.createElement("button"); b.type = "button"; b.className = "bm-btn";
       const paint = () => { const on = !!(rd().bm || {})[c.id]; b.classList.toggle("on", on); b.title = on ? "Remove bookmark" : "Bookmark this lesson";
         b.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg><span>${on ? "Saved" : "Save"}</span>`; };
-      b.onclick = () => { wr(o => { o.bm = o.bm || {}; if (o.bm[c.id]) delete o.bm[c.id]; else o.bm[c.id] = Date.now(); }); paint(); };
+      b.onclick = () => { wr(o => { o.bm = o.bm || {}; o.unbm = o.unbm || {}; if (o.bm[c.id]) { delete o.bm[c.id]; o.unbm[c.id] = Date.now(); } else { o.bm[c.id] = Date.now(); delete o.unbm[c.id]; } }); paint(); };
       paint(); head.appendChild(b);
     }
     let box = $("#myNotes");

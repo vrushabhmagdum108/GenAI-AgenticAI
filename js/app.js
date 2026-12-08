@@ -25,7 +25,7 @@ const DKEY='genai_syllabus137_v1';
 const did=n=>(track==='genai'?'t':track==='python'?'py':'lg')+n;
 function doneMap(){try{return (JSON.parse(localStorage.getItem(DKEY)||'{}').done)||{};}catch(e){return {};}}
 function isDone(n){return !!doneMap()[did(n)];}
-function setDone(n,v){try{const o=JSON.parse(localStorage.getItem(DKEY)||'{}');o.done=o.done||{};if(v)o.done[did(n)]=1;else delete o.done[did(n)];o.ts=Date.now();localStorage.setItem(DKEY,JSON.stringify(o));}catch(e){} if(window.cloudSave)window.cloudSave(); updateNav(current); paintDone();}
+function setDone(n,v){try{const o=JSON.parse(localStorage.getItem(DKEY)||'{}');o.done=o.done||{};const k=did(n);o.undone=o.undone||{};if(v){o.done[k]=Date.now();delete o.undone[k];}else{delete o.done[k];o.undone[k]=Date.now();}o.ts=Date.now();localStorage.setItem(DKEY,JSON.stringify(o));}catch(e){} if(window.cloudSave)window.cloudSave(); updateNav(current); paintDone();}
 function paintDone(){const d=isDone(current),b=$('#doneBtn'),c=$('#doneCard');
   if(b){b.classList.toggle('on',d);b.querySelector('.lbl').textContent=d?'Completed':'Mark as done';b.setAttribute('aria-pressed',d);}
   if(c){c.classList.toggle('on',d);c.querySelector('b').textContent=d?'Topic completed':'Finished this topic?';c.querySelector('p').textContent=d?'It is ticked in your Syllabus tracker. Click again to undo.':'Mark it as done. It is saved here and in your Syllabus tracker.';c.querySelector('button span').textContent=d?'Completed':'Mark as done';}}
