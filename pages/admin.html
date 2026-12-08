@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin — GenAI Atlas</title>
-<script>(function(){var V="1796665166";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd"+location.pathname)!==t){sessionStorage.setItem("atlas_upd"+location.pathname,t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var V="1796719382";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd"+location.pathname)!==t){sessionStorage.setItem("atlas_upd"+location.pathname,t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
 <style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}@media(min-width:901px){.tbl{display:grid;grid-template-columns:minmax(200px,2fr) max-content minmax(140px,1fr) minmax(160px,1.1fr) minmax(250px,auto)}
 .tbl>.row{grid-column:1/-1;display:grid;grid-template-columns:subgrid;column-gap:18px}
 .tbl>.empty{grid-column:1/-1}
@@ -97,7 +97,7 @@ h1{font-size:32px;line-height:1.1;margin:6px 0 8px;letter-spacing:-.3px}
 </main>
 <script src="../js/genai.js?v=39"></script><script src="../js/workflows.js?v=39"></script><script src="../js/agentic2.js?v=4"></script><script src="../js/py.js?v=3"></script>
 <script type="module">
-import { db } from "../js/auth.js?v=56";
+import { db } from "../js/auth.js?v=57";
 import { collection, onSnapshot, doc, updateDoc, setDoc, deleteDoc, addDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const TR = window.TRACKS || {}, PREF = { t: "genai", lg: "agentic", py: "python" }, LB = { genai: "GenAI", agentic: "Agentic AI", python: "Python" };
 const TOTAL = ["genai", "agentic", "python"].reduce((s, k) => s + ((TR[k] && TR[k].topics.length) || 0), 0) || 389;
