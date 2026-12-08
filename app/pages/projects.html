@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/pages/projects.html"><meta property="og:image" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/assets/og.png">
 
-<script>(function(){var V="1796749422";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd"+location.pathname)!==t){sessionStorage.setItem("atlas_upd"+location.pathname,t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var V="1796749472";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd"+location.pathname)!==t){sessionStorage.setItem("atlas_upd"+location.pathname,t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
 <style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}body.plock .view,body.plock #tabs{display:none!important}body.plock .lab-nav .lnav[data-v]{opacity:.45;pointer-events:none}
 .xs-item .xs-lk{margin-left:auto;flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:7px;color:var(--muted);background:color-mix(in srgb,var(--muted) 12%,transparent)}.xs-item.is-lk .tag{display:none}.xs-item.is-lk .tt,.xs-item.is-lk>span:nth-child(2){opacity:.62}
 </style><link rel="prefetch" href="../syllabus.html"><link rel="prefetch" href="../projects.html"><link rel="prefetch" href="../../index.html">
@@ -236,6 +236,16 @@ body.pj-simple #tabs{margin-top:6px!important;padding:6px 0 8px!important}
 body.pj-simple #tabs .tab .sn{width:24px;height:24px;font-size:11.5px}
 body.pj-simple.ph-min .ph-kick{display:none}
 body.pj-simple.ph-min .phead h1{font-size:17px!important}
+/* step menu as tabs (underline on the active step), like before */
+body.pj-simple #tabs{gap:4px!important;padding:4px 0 0!important;margin-top:6px!important}
+body.pj-simple #tabs .tab{flex:none!important;padding:9px 14px 10px!important;border-bottom:2px solid transparent!important;border-radius:0;gap:8px!important}
+body.pj-simple #tabs .tab::after{display:none!important}
+body.pj-simple #tabs .tab .sn{width:22px!important;height:22px!important;font-size:11px!important;border:0!important;background:rgba(127,140,180,.18)!important;color:var(--muted)!important;box-shadow:none!important}
+body.pj-simple #tabs .tab:hover{background:rgba(127,140,180,.07)}
+body.pj-simple #tabs .tab.on{border-bottom-color:var(--accent)!important;color:var(--text)!important}
+body.pj-simple #tabs .tab.on .sn{background:linear-gradient(135deg,var(--accent),#8b5cf6)!important;color:#fff!important}
+html[data-theme=aurora] body.pj-simple #tabs .tab.on .sn,html[data-theme=neon] body.pj-simple #tabs .tab.on .sn{color:#06101a!important}
+body.pj-simple .subtabs{padding:10px 0 12px!important}
 @media(max-width:700px){body.pj-simple .view:not(.full)>.wrap,body.pj-simple .ph-in{padding-left:16px;padding-right:16px}body.pj-simple .phead h1{font-size:23px}body.pj-simple #tabs .tab{font-size:12.5px}}
 
 @media(max-width:900px){.view .wrap .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-row{grid-template-columns:30px minmax(0,1fr) auto}.pl-d{display:none}}
