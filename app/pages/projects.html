@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/pages/projects.html"><meta property="og:image" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vrushabhmagdum108.github.io/GenAI-AgenticAI/assets/og.png">
 
-<script>(function(){var V="1796724052";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd"+location.pathname)!==t){sessionStorage.setItem("atlas_upd"+location.pathname,t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var V="1796728576";try{var base=location.pathname.indexOf("/pages/")>=0?"../":"";fetch(base+"version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("atlas_upd"+location.pathname)!==t){sessionStorage.setItem("atlas_upd"+location.pathname,t);fetch(location.href.split("#")[0],{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}})()</script>
 <style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}body.plock .view,body.plock #tabs{display:none!important}body.plock .lab-nav .lnav[data-v]{opacity:.45;pointer-events:none}
 .xs-item .xs-lk{margin-left:auto;flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:7px;color:var(--muted);background:color-mix(in srgb,var(--muted) 12%,transparent)}.xs-item.is-lk .tag{display:none}.xs-item.is-lk .tt,.xs-item.is-lk>span:nth-child(2){opacity:.62}
 </style><link rel="prefetch" href="../syllabus.html"><link rel="prefetch" href="../projects.html"><link rel="prefetch" href="../../index.html">
@@ -73,6 +73,23 @@ a{color:var(--accent)}
 .tab{padding:8px 13px;border:0;background:none;color:var(--muted);font-size:12.5px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
 .tab:hover{color:var(--text)}
 .tab.on{color:#fff;border-bottom-color:var(--accent)}
+/* simple step layout (Project 01) */
+body.simple .badges{display:none}
+.tab .sn{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1e2742;color:var(--muted);font-size:10.5px;font-weight:700;margin-right:6px}
+.tab.on .sn{background:var(--accent);color:#fff}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 2px}
+.subtabs button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer}
+.subtabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.learn{display:flex;gap:8px;align-items:flex-start;background:#121a30;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin:0 0 16px;font-size:13px;color:var(--text)}
+.learn b{color:#9fb0ff;white-space:nowrap}
+.nextstep{display:flex;justify-content:flex-end;margin-top:22px}
+.ttab{width:100%;border-collapse:collapse;font-size:13px}
+.ttab th{text-align:left;color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.ttab td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+.ttab td.l{color:var(--muted);white-space:nowrap;width:1%}
+.ttab td.t{white-space:nowrap;width:1%}
+.ttab tr:hover td{background:#111a2e}
+.acc.ex-acc .body .ex{margin-top:8px}
 .views{flex:1;overflow:hidden;position:relative}
 .view{position:absolute;inset:0;overflow-y:auto;padding:22px 26px 40px;display:none}
 .view.on{display:block}
@@ -2376,6 +2393,16 @@ const MODE_TXT={idle:'idle',running:'running',paused:'paused',stepping:'stepping
 const VIEWS=()=>[['overview','Overview','home'],['project','Project Explanation','book'],['flow','Flow Chart','flow'],['tech','Technologies','stack'],['agents','Agent Architecture','bot'],['sim','Live Simulation','play'],
   ['rag','RAG Pipeline','layers'],['langgraph','LangGraph Orchestration','graph'],['mcp','MCP & Tool Calling','plug'],['state','Shared State','braces'],['interview','Interview Preparation','cap']];
 let SIM=null, MCPSIM=null, SCN='happy', consoleCount=-1, mLogN=-1;
+/* Simple step layout: same content, grouped into 6 numbered steps (Project 01 first) */
+const SIMPLE=()=>PROJECTS.indexOf(P)===0;
+const STEPS=[
+ ['problem','Problem',[['project','The problem']],'The business problem, the key terms in simple words, and how AI agents change the old manual way.'],
+ ['solution','Solution',[['agents','The 4 agents'],['flow','Flow chart']],'Which agents do the work, what each one receives and returns, and the order they run in.'],
+ ['tech','Tech stack',[['tech','Tech stack']],'Every technology used, in one table: what it does in this project. Click a name for full details.'],
+ ['build','How it is built',[['langgraph','LangGraph'],['rag','RAG pipeline'],['mcp','MCP & tools'],['state','Shared state']],'How the parts are coded: the LangGraph workflow, the RAG search, tool calls through MCP, and the shared state.'],
+ ['demo','Live demo',[['sim','Live simulation']],'Run the project: watch the 4 agents work, approve as the human, then try the 2 failure scenarios.'],
+ ['interview','Interview prep',[['interview','Interview prep']],'Your 60-second pitch, the architecture in short points and the questions interviewers ask.']];
+const stepOf=v=>STEPS.find(s=>s[2].some(x=>x[0]===v));
 
 /* ---------------- shell ---------------- */
 function navBtn(v){return `<button class="xs-item lnav" data-v="${v[0]}" title="${esc(v[1])}"><span class="n">${svgIco(v[2])}</span><span class="tt">${esc(v[1])}</span></button>`;}
@@ -2385,7 +2412,7 @@ function renderShell(){
   <div class="lab-nav"><div class="xs-mod"><span>L</span>Lab</div>${navBtn(V[0])}
   <div class="xs-mod"><span>P</span>Live projects</div>${PROJECTS.map(p=>`<button class="xs-item lnav${p===P?' cur':''}" data-p="${p.id}" title="Project ${p.num} — ${esc(p.short)}"><span class="n">${p.num}</span><span class="tt">${esc(p.short)}</span><span class="tag live">Live</span></button>`).join('')}
    ${UPCOMING.map(u=>`<button class="xs-item lnav dis" title="Upcoming — not implemented yet" disabled><span class="n">${svgIco('lock')}</span><span class="tt">Project ${u[0]} — ${esc(u[1].split(' ').slice(0,2).join(' '))}…</span><span class="tag">Upcoming</span></button>`).join('')}
-  <div class="xs-mod"><span>${P.num}</span>Project ${P.num} workspace</div>${V.slice(1).map(navBtn).join('')}</div>
+  ${SIMPLE()?'':`<div class="xs-mod"><span>${P.num}</span>Project ${P.num} workspace</div>${V.slice(1).map(navBtn).join('')}`}</div>
   <div class="sidefoot">All data is <b style="color:var(--amber)">simulated</b>. No real company, system or regulator is connected.</div>`;
   { const i=PROJECTS.indexOf(P), pv=PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length], nx=PROJECTS[(i+1)%PROJECTS.length];
     $('ptop').innerHTML=`<div class="crumb">Projects › <b>Project ${P.num} · ${esc(P.short||P.name)}</b></div><button class="tb" id="pPrev" title="${esc(pv.short)}">← Prev project</button><button class="tb" id="pNext" title="${esc(nx.short)}">Next project →</button>`;
@@ -2394,7 +2421,9 @@ function renderShell(){
   <div class="simstat" id="simstat"><i></i><span>Simulation: idle</span></div></div>
   <div class="desc">${esc(P.desc)}</div>
   <div class="badges">${P.badges.map(b=>`<span class="badge" data-tech="${esc(b)}">${esc(b)}</span>`).join('')}</div>
-  <div class="tabs" id="tabs">${V.map(v=>`<button class="tab" data-v="${v[0]}">${esc(v[1])}</button>`).join('')}</div>`;
+  <div class="tabs" id="tabs">${SIMPLE()?STEPS.map((st,i)=>`<button class="tab" data-v="${st[2][0][0]}" data-step="${st[0]}"><span class="sn">${i+1}</span>${esc(st[1])}</button>`).join(''):V.map(v=>`<button class="tab" data-v="${v[0]}">${esc(v[1])}</button>`).join('')}</div>
+  <div class="subtabs" id="subtabs" hidden></div>`;
+  document.body.classList.toggle('simple',SIMPLE());
 }
 document.addEventListener('click',e=>{
   const pp=e.target.closest('[data-p]'); if(pp){setProject(pp.dataset.p,CUR_VIEW==='overview'?'project':CUR_VIEW);return;}
@@ -2406,6 +2435,9 @@ function show(v){
   CUR_VIEW=v;
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('.lnav[data-v],.tab[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(SIMPLE()){const st=stepOf(v),sub=$('subtabs');
+    document.querySelectorAll('.tab[data-step]').forEach(b=>b.classList.toggle('on',!!st&&b.dataset.step===st[0]));
+    if(sub){sub.hidden=!st||st[2].length<2;sub.innerHTML=st&&st[2].length>1?st[2].map(x=>`<button data-v="${x[0]}" class="${x[0]===v?'on':''}">${esc(x[1])}</button>`).join(''):'';}}
   document.body.classList.toggle('compact',v==='sim'||v==='rag');
   try{const h='#'+P.id+'/'+v;if(location.hash!==h)history.replaceState(null,'',h);}catch(e){}
   if(v==='state')renderStateView();
@@ -2446,6 +2478,15 @@ function openReport(){$('repTitle').textContent=P.report.title;$('repBody').inne
 function renderViews(){
   renderOverview(); renderProjectView(); renderFlow(); renderTech(); renderAgents(); renderSim(); renderStateShell();
   renderRagShell(); renderLangGraph(); renderMcp(); renderInterview();
+  if(SIMPLE())simpleDecorate();
+}
+function simpleDecorate(){
+  STEPS.forEach((st,i)=>st[2].forEach(([v],j)=>{
+    const el=$('v-'+v); if(!el)return; const w=el.querySelector('.wrap'); if(!w)return;   // live views (sim/rag) keep their full-screen layout
+    if(j===0)w.insertAdjacentHTML('afterbegin',`<div class="learn"><b>Step ${i+1} · ${esc(st[1])}:</b><span>${esc(st[3])}</span></div>`);
+    const nextV=j<st[2].length-1?st[2][j+1]:(STEPS[i+1]?STEPS[i+1][2][0]:null);
+    if(nextV)w.insertAdjacentHTML('beforeend',`<div class="nextstep"><button class="btn pri" data-v="${nextV[0]}">Next: ${esc(nextV[1])} →</button></div>`);
+  }));
 }
 function renderOverview(){
   $('v-overview').innerHTML=`<div class="wrap">
@@ -2465,7 +2506,8 @@ function renderProjectView(){
   $('v-project').innerHTML=`<div class="wrap">
   <h2 class="sec">Project ${P.num}: ${esc(P.name)}</h2><p class="lead">${esc(P.intro)}</p>${psxHTML()}
   <div class="note">⚖&nbsp; <span><b>Safety rule:</b> ${esc(P.rule)}</span></div>
-  <div class="grid g2">${P.explain.map(e=>`<div class="card"><div class="k">${e[0]}</div><h3>${esc(e[1])}</h3><ul class="list">${e[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="ex"><b>Example:</b> ${esc(e[3])}</div></div>`).join('')}</div>
+  ${SIMPLE()?`<h2 class="sec">Key terms in simple words</h2><p class="lead">Click a question to open it.</p><div class="grid g2" style="align-items:start">${P.explain.map(e=>`<div class="acc ex-acc" style="margin:0"><button><b>${esc(e[1])}</b><span class="chev">›</span></button><div class="body"><ul class="list">${e[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="ex"><b>Example:</b> ${esc(e[3])}</div></div></div>`).join('')}</div>`
+  :`<div class="grid g2">${P.explain.map(e=>`<div class="card"><div class="k">${e[0]}</div><h3>${esc(e[1])}</h3><ul class="list">${e[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="ex"><b>Example:</b> ${esc(e[3])}</div></div>`).join('')}</div>`}
   <div class="sp"></div><h2 class="sec">Traditional workflow vs AI-assisted workflow</h2><p class="lead">Same job, two ways. In both, a human makes the final decision.</p>
   <div class="grid g2">
    <div class="card"><div class="k" style="color:var(--red)">Traditional (manual)</div><div class="flowcol">${P.flowOld.map((f,i)=>`<div class="fstep"><span class="n">${i+1}</span><span>${esc(f[0])}</span><span class="who">${esc(f[1])}</span></div>`).join('')}</div></div>
@@ -2478,7 +2520,8 @@ function renderTech(){
   $('v-tech').innerHTML=`<div class="wrap"><h2 class="sec">Technology stack</h2>
   <p class="lead">Click any technology: what it is, why it is used, where it fits, which component uses it, and an example from this project.</p>
   <div class="note blue"><div><span class="prod-tag">PROPOSED</span> = what you would build and explain. <span class="sim-tag">SIMULATED</span> = how it is shown in this local lab.</div></div>
-  <div class="grid g3">${P.techCats.map(c=>`<div class="card"><div class="k">${esc(c)}</div>${P.tech.filter(t=>t[0]===c).map(t=>`<span class="chip" data-tech="${esc(t[1])}"><span class="d"></span>${esc(t[1])}</span>`).join('')}</div>`).join('')}</div></div>`;
+  ${SIMPLE()?`<div class="card" style="padding:4px 6px"><table class="ttab"><thead><tr><th>Layer</th><th>Technology</th><th>What it does in this project</th></tr></thead><tbody>${P.techCats.map(c=>P.tech.filter(t=>t[0]===c).map((t,i)=>`<tr><td class="l">${i?'':esc(c)}</td><td class="t"><span class="chip" data-tech="${esc(t[1])}" style="margin:0"><span class="d"></span>${esc(t[1])}</span></td><td>${esc(t[3])}</td></tr>`).join('')).join('')}</tbody></table></div>`
+  :`<div class="grid g3">${P.techCats.map(c=>`<div class="card"><div class="k">${esc(c)}</div>${P.tech.filter(t=>t[0]===c).map(t=>`<span class="chip" data-tech="${esc(t[1])}"><span class="d"></span>${esc(t[1])}</span>`).join('')}</div>`).join('')}</div>`}</div>`;
 }
 function renderAgents(){
   const names=P.agents.map(a=>a.name.replace(' Agent','')).join(' → ');
