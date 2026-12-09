@@ -645,7 +645,7 @@ T.push({
 T.push({
   title:'One-Hot Encoding',
   definition:[
-    {term:'One-Hot Encoding',text:'One-hot encoding turns a word or a category into numbers by giving it a list of 0s with a single 1 in it. Every word has its own place in that list, so the place where the 1 sits tells you which word it is.'}
+    {term:'One-Hot Encoding',text:'One-Hot Encoding is a technique used to convert words or categories into numbers using a list of 0s and 1s. Each unique word or category gets its own position, where its position contains 1 and all other positions contain 0.<br><b>Example:</b> Vocabulary <code>[approved, emi, loan, rejected]</code>, so <code>loan</code> becomes <code>[0, 0, 1, 0]</code>. The position of 1 identifies which word or category it represents.'}
   ],
   explain:['A computer cannot read words, so every word must first become numbers.',
     'One-hot encoding gives every word its own position in a list, puts a 1 in that position and 0 everywhere else.',
