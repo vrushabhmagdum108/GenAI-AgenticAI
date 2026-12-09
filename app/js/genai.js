@@ -688,19 +688,24 @@ T.push({
 T.push({
   title:'TF-IDF',
   definition:[
-    {term:'TF-IDF (Term Frequency – Inverse Document Frequency)',text:'TF-IDF is a way to convert text into numbers that gives high weight to words that are important in one document but rare across all documents. Its score is the word\'s count in the document (TF) multiplied by how rare the word is in the whole collection (IDF).'},
-    {term:'IDF (Inverse Document Frequency)',text:'IDF measures how rare a word is across all documents. In scikit-learn it is calculated as ln((1 + N) / (1 + df)) + 1, where N is the number of documents and df is the number of documents containing the word, so common words get a low IDF.'}
+    {term:'TF-IDF (Term Frequency – Inverse Document Frequency)',text:`TF-IDF is a technique that gives each word a score showing how important it is in a document.<br>• <b>TF (Term Frequency):</b> how many times the word appears in this document.<br>• <b>IDF (Inverse Document Frequency):</b> how rare the word is across all documents. Common words get a low IDF.<br>• <b>Score:</b> TF × IDF. The score is high when a word is frequent in one document but rare in the others.`},
+    {term:'IDF (Inverse Document Frequency)',text:`IDF measures how rare a word is across all documents, so common words get a low IDF. In scikit-learn: IDF = ln((1 + N) / (1 + df)) + 1, where N is the number of documents and df is the number of documents that contain the word.`}
   ],
-  explain:'In Bag of Words, a word like "loan" that appears in every complaint gets the same importance as a rare word like "deducted". TF-IDF fixes this. It multiplies each word count by the word\'s IDF, so words found everywhere get a low score and words that are special to one complaint get a high score. Finally, each vector is normalised to length 1, so long and short texts can be compared fairly.',
+  explain:[`In Bag of Words, a common word like "loan" counts as much as a rare word like "deducted".`,
+    `TF-IDF fixes this by giving every word a score: <b>TF × IDF</b>.`,
+    `<b>TF:</b> how many times the word appears in the document.`,
+    `<b>IDF:</b> how rare the word is in all documents. A word found everywhere gets a low IDF, and a rare word gets a high IDF.`,
+    `<b>Result:</b> common words get a low score and special words get a high score.`,
+    `Finally, each vector is scaled to length 1, so long and short texts can be compared fairly.`],
   traits:[
     {group:'TF-IDF',items:[
-      'Words that appear in every document, such as "loan" in loan complaints, get the lowest weight.',
-      'Words that are frequent in one document but rare elsewhere get the highest weight, because they describe that document best.',
-      'scikit-learn normalises every vector to length 1 (L2 norm), which makes cosine similarity simple and fair.',
-      'Like Bag of Words, it still ignores word order and does not understand synonyms.']}
+      `Words that appear in every document, such as "loan" in loan complaints, get the lowest weight.`,
+      `Words that are frequent in one document but rare elsewhere get the highest weight.`,
+      `Every vector is scaled to length 1 (L2 norm), so a short and a long message can be compared fairly.`,
+      `Like Bag of Words, it ignores word order and does not understand synonyms.`]}
   ],
-  why:['It finds the keywords that make each complaint different, which improves classification and search.',
-       'It is a strong, fast baseline for text classification, search and duplicate detection, and is still used in hybrid search for RAG.'],
+  why:[`<b>Finds keywords:</b> it shows which words make each message different, so classification and search improve.`,
+       `<b>Strong, fast baseline:</b> used for text classification, search and duplicate detection, and in hybrid search for RAG.`],
   example:['Three complaints: <b>"loan emi deducted twice"</b>, <b>"loan application pending"</b> and <b>"loan interest rate high"</b>.',
            '<b>loan</b> is in all three, so its IDF is the lowest, <b>1.0</b>; every other word has IDF <b>1.69</b>.',
            'For complaint 1, <b>emi, deducted, twice</b> get <b>0.55</b> each, while <b>loan</b> gets only <b>0.32</b>.',
@@ -730,22 +735,27 @@ T.push({
 T.push({
   title:'N-gram Language Model and Perplexity',
   definition:[
-    {term:'N-gram Language Model',text:'An N-gram language model predicts the next word using only the previous N − 1 words. A bigram model, for example, calculates P(next word | previous word) by counting how often word pairs appear in the training text.'},
-    {term:'Perplexity',text:'Perplexity measures how surprised a language model is by a sentence. A lower perplexity means the sentence looks natural to the model, and a higher perplexity means the sentence looks unusual or wrong.'},
-    {term:'Smoothing',text:'Smoothing gives a small probability to word pairs that never appeared in the training text, so the model does not give a probability of zero to new but valid sentences. Laplace (add-one) and Kneser-Ney are common smoothing methods.'}
+    {term:'N-gram Language Model',text:`An N-gram language model predicts the next word by looking only at the previous N − 1 words.<br>• It learns by counting word pairs (or triples) in the training text.<br>• A bigram model uses 1 previous word: P(next word | previous word) = how often the pair appears ÷ how often the previous word appears.`},
+    {term:'Perplexity',text:`Perplexity measures how surprised a language model is by a sentence.<br>• <b>Low perplexity:</b> the sentence looks natural to the model.<br>• <b>High perplexity:</b> the sentence looks unusual or wrong.`},
+    {term:'Smoothing',text:`Smoothing gives a small probability to word pairs that never appeared in the training text, so a new but valid sentence does not get probability 0. Common methods are Laplace (add-one) and Kneser-Ney.`}
   ],
-  explain:'Before neural networks, language models were built by counting. A bigram model reads the training sentences and counts how often each word follows another. From these counts it can say that after "is", the word "approved" is more likely than "pending". Perplexity then scores a whole sentence: natural sentences get a low score and jumbled ones get a high score. This is the same idea that GPT uses today, but GPT uses a neural network instead of counts.',
+  explain:[`A language model predicts the next word, like the next-word suggestion on your phone.`,
+    `An N-gram model does this by counting. It reads the training text and counts how often each word follows another.`,
+    `Example: after "is", the word "approved" appeared more often than "pending", so the model predicts "approved".`,
+    `A bigram model looks at 1 previous word, and a trigram model looks at 2.`,
+    `Perplexity scores a whole sentence: natural sentences get a low score and jumbled sentences get a high score.`,
+    `GPT does the same job (predict the next word) but uses a neural network instead of counts.`],
   traits:[
     {group:'N-gram Language Model',items:[
-      'It predicts the next word from the last N − 1 words only, so it cannot remember anything earlier in the sentence.',
-      'Its probabilities come directly from counting word pairs or triples in the training text.',
-      'Without smoothing, any unseen word pair gets probability 0, which makes the whole sentence impossible.']},
+      `It looks only at the last N − 1 words, so it forgets everything earlier in the sentence.`,
+      `Its probabilities come directly from counting word pairs or triples in the training text.`,
+      `Without smoothing, an unseen word pair gets probability 0, which makes the whole sentence impossible.`]},
     {group:'Perplexity',items:[
-      'Lower perplexity means a better fit, and it is used to compare language models on the same test text.',
-      'It is calculated from the probabilities of every word in the sentence, so one very unlikely word raises it sharply.']}
+      `Lower perplexity means a better model. It is used to compare models on the same test text.`,
+      `One very unlikely word raises the perplexity sharply.`]}
   ],
-  why:['It shows the core idea of all language models, including GPT: predict the next word from the previous words.',
-       'It powers simple features such as next-word suggestions in a banking chat app and helps detect unnatural or garbled text.'],
+  why:[`<b>Core idea of all language models:</b> predict the next word from the previous words. GPT works the same way.`,
+       `<b>Simple uses:</b> next-word suggestions in a chat app, and spotting unnatural or garbled text.`],
   example:['The model is trained on 4 sentences such as <b>"my loan is approved"</b> and <b>"my loan is pending"</b>.',
            'After the word <b>"is"</b>, it predicts <b>approved (0.214)</b> as more likely than <b>pending (0.143)</b>.',
            'The natural sentence <b>"my loan is approved"</b> gets perplexity <b>3.92</b>.',
@@ -774,23 +784,26 @@ T.push({
 T.push({
   title:'Word2Vec (CBOW, Skip-gram)',
   definition:[
-    {term:'Word Embedding',text:'A word embedding is a short, dense list of numbers (for example 50 or 300 numbers) that represents the meaning of a word. Words used in similar ways get similar embeddings, so their vectors are close to each other.'},
-    {term:'Word2Vec',text:'Word2Vec is a neural network method, created by Google in 2013, that learns word embeddings from large amounts of text. It is based on the idea that words appearing in similar contexts have similar meanings.'},
-    {term:'CBOW and Skip-gram',text:'CBOW (Continuous Bag of Words) learns by predicting the middle word from its surrounding words. Skip-gram does the opposite: it predicts the surrounding words from the middle word, which works better for rare words.'}
+    {term:'Word Embedding',text:`A word embedding is a short list of numbers (for example 50 or 300) that represents the meaning of a word. Words used in similar ways get similar numbers, so their vectors are close to each other.`},
+    {term:'Word2Vec',text:`Word2Vec is a method, created by Google in 2013, that learns word embeddings by reading large amounts of text. The idea: words that appear in similar contexts have similar meanings.`},
+    {term:'CBOW and Skip-gram',text:`These are the two ways Word2Vec learns.<br>• <b>CBOW (Continuous Bag of Words):</b> predicts the middle word from the words around it.<br>• <b>Skip-gram:</b> predicts the surrounding words from the middle word. It works better for rare words.`}
   ],
-  explain:'One-hot vectors are long and say nothing about meaning. Word2Vec learns a short vector for every word by reading lots of sentences. It slides a small window over the text and trains a tiny neural network either to guess the middle word from its neighbours (CBOW) or to guess the neighbours from the middle word (Skip-gram). After training, words that are used in the same places, such as "approved" and "sanctioned", end up with very similar vectors.',
+  explain:[`One-hot vectors are long and say nothing about meaning.`,
+    `Word2Vec learns a short vector for every word by reading lots of sentences.`,
+    `A small window slides over the text, and a tiny neural network learns one of two tasks:<br>• <b>CBOW:</b> guess the middle word from its neighbours.<br>• <b>Skip-gram:</b> guess the neighbours from the middle word.`,
+    `After training, words used in the same places, such as "approved" and "sanctioned", get very similar vectors.`],
   traits:[
     {group:'Word2Vec',items:[
-      'It produces dense vectors of a fixed small size, such as 30 or 300 numbers, instead of vocabulary-sized one-hot vectors.',
-      'Similar words get similar vectors, so similarity can be measured with cosine similarity.',
-      'It learns from context only, so opposite words used in the same places, such as "approved" and "rejected", can also look similar.',
-      'Each word gets one fixed vector, so it cannot handle words with two meanings or words it never saw in training.']},
+      `It gives short vectors (such as 50 or 300 numbers) instead of one-hot vectors as long as the vocabulary.`,
+      `Similar words get similar vectors, so similarity can be measured with cosine similarity.`,
+      `It learns from context only, so opposites such as "approved" and "rejected" can also look similar.`,
+      `Each word has one fixed vector, so it cannot handle words with two meanings or words not seen in training.`]},
     {group:'CBOW vs Skip-gram',items:[
-      'CBOW predicts the middle word from its neighbours, which makes it faster and good for frequent words.',
-      'Skip-gram predicts the neighbours from the middle word, which makes it slower but better for rare words and small datasets.']}
+      `<b>CBOW:</b> faster, and good for frequent words.`,
+      `<b>Skip-gram:</b> slower, but better for rare words and small datasets.`]}
   ],
-  why:['It gives words meaningful numbers, so models understand that "sanctioned" means almost the same as "approved".',
-       'Embeddings are the foundation of modern NLP, including the vectors used in RAG and LLMs.'],
+  why:[`<b>Gives words meaningful numbers:</b> the model knows that "sanctioned" means almost the same as "approved".`,
+       `<b>Foundation of modern NLP:</b> embeddings are used in RAG and LLMs.`],
   example:['The bank trains Word2Vec on sentences like <b>"loan approved by bank"</b> and <b>"loan sanctioned by bank"</b>.',
            '"approved" and "sanctioned" appear in the same places, so their similarity is <b>1.0</b>.',
            '"approved" and "salary" never share context, so their similarity is only <b>0.14</b>.',
@@ -821,22 +834,25 @@ T.push({
 T.push({
   title:'GloVe and FastText',
   definition:[
-    {term:'GloVe (Global Vectors)',text:'GloVe is a word embedding method from Stanford that learns vectors from global word co-occurrence counts, meaning how often every pair of words appears together across the whole corpus. Pre-trained GloVe vectors, such as the 50-dimensional Wikipedia vectors, can be downloaded and used directly.'},
-    {term:'FastText',text:'FastText is a word embedding method from Facebook that represents each word as a set of character n-grams (small pieces such as "app", "ppr", "pro"). Because it builds vectors from these pieces, it can create a vector even for misspelled or new words that it never saw during training.'}
+    {term:'GloVe (Global Vectors)',text:`GloVe is a word embedding method from Stanford. It learns vectors from how often every pair of words appears together (co-occurrence) in a large text. Ready-made (pre-trained) GloVe vectors can be downloaded and used directly.`},
+    {term:'FastText',text:`FastText is a word embedding method from Facebook. It breaks each word into small pieces of characters (for example "app", "ppr", "pro") and builds the vector from these pieces. So it can make a vector even for a misspelled or new word.`}
   ],
-  explain:'Training embeddings needs huge amounts of text, so we usually download pre-trained vectors. GloVe gives ready-made vectors for 400,000 English words, and they already know that "loan" is close to "debt" and "credit". But GloVe has no vector for a word it never saw, such as the typo "aproved". FastText solves this by breaking words into small character pieces, so it can build a vector for "aproved" and find that it is closest to "approved".',
+  explain:[`Training embeddings needs huge amounts of text, so we usually download ready-made (pre-trained) vectors.`,
+    `<b>GloVe:</b> ready-made vectors for 400,000 English words. It already knows that "loan" is close to "debt" and "credit".`,
+    `<b>Problem:</b> GloVe has no vector for a word it never saw, such as the typo "aproved".`,
+    `<b>FastText:</b> breaks words into character pieces, so it can build a vector for "aproved" and find that it is closest to "approved".`],
   traits:[
     {group:'GloVe',items:[
-      'It learns from co-occurrence counts over the whole corpus, so it captures global relationships between words.',
-      'Pre-trained vectors are available in sizes such as 50, 100, 200 and 300 dimensions, and are ready to use without training.',
-      'It supports word analogies, for example paris − france + india gives delhi.',
-      'It has no vector for words outside its vocabulary, such as typos or new product names.']},
+      `It learns from co-occurrence counts over the whole text, so it captures global word relationships.`,
+      `Pre-trained vectors come in 50, 100, 200 and 300 dimensions and need no training.`,
+      `It supports analogies, for example paris − france + india gives delhi.`,
+      `It has no vector for unseen words such as typos or new product names.`]},
     {group:'FastText',items:[
-      'It builds a word vector from character n-grams, so related forms such as "approve" and "approved" share pieces.',
-      'It can create vectors for misspelled and unseen words, which is very useful for customer chat text.']}
+      `It builds a word vector from character pieces, so "approve" and "approved" share many pieces.`,
+      `It can create vectors for misspelled and unseen words, which is useful for customer chat.`]}
   ],
-  why:['Pre-trained GloVe vectors give strong word meanings instantly, without training on millions of sentences.',
-       'FastText handles typos and new words, which are very common in customer messages and banking product names.'],
+  why:[`<b>GloVe:</b> gives strong word meanings instantly, with no training on millions of sentences.`,
+       `<b>FastText:</b> handles typos and new words, which are very common in customer messages and banking product names.`],
   example:['GloVe says the words closest to <b>"loan"</b> are <b>loans, debt, credit, payments</b>.',
            'The analogy <b>paris − france + india</b> gives <b>delhi</b>, showing the vectors capture relationships.',
            'A customer types <b>"aproved"</b>. GloVe has no vector for it, so it would fail.',
@@ -867,19 +883,22 @@ T.push({
 T.push({
   title:'Average Word2Vec',
   definition:[
-    {term:'Average Word2Vec',text:'Average Word2Vec creates a single vector for a whole sentence by taking the average of the word vectors of all its words. The result has the same size as one word vector, for example 50 numbers, no matter how long the sentence is.'},
-    {term:'Sentence Vector',text:'A sentence vector is one list of numbers that represents the meaning of a full sentence or document. It lets us compare whole messages with cosine similarity or feed them into a classifier.'}
+    {term:'Average Word2Vec',text:`Average Word2Vec makes one vector for a whole sentence by taking the average of the word vectors of all its words. The result has the same size as one word vector (for example 50 numbers), however long the sentence is.`},
+    {term:'Sentence Vector',text:`A sentence vector is one list of numbers that represents the meaning of a full sentence or document. It lets us compare whole messages with cosine similarity or feed them to a classifier.`}
   ],
-  explain:'Word2Vec and GloVe give a vector for each word, but a customer message has many words. The simplest way to get one vector for the whole message is to look up every word\'s vector and take their average. Removing stop words first is important, because common words like "my" and "was" add noise. The average works for simple tasks, but it ignores word order, so modern systems use sentence-transformer models instead.',
+  explain:[`Word2Vec and GloVe give one vector per word, but a customer message has many words.`,
+    `The simplest way to get one vector for the whole message: look up the vector of every word and take the average.`,
+    `Remove stop words first, because common words like "my" and "was" add noise.`,
+    `It works for simple tasks, but it ignores word order, so modern systems use sentence-transformer models instead.`],
   traits:[
     {group:'Average Word2Vec',items:[
-      'It turns a sentence of any length into one fixed-size vector, which classifiers and similarity search need.',
-      'It is fast and needs no extra training if pre-trained word vectors such as GloVe are used.',
-      'It ignores word order, so "loan approved not rejected" and "loan rejected not approved" get the same vector.',
-      'Stop words pull every sentence towards the same average, so they should be removed before averaging.']}
+      `It turns a sentence of any length into one fixed-size vector, which classifiers and similarity search need.`,
+      `It is fast and needs no extra training when pre-trained vectors such as GloVe are used.`,
+      `It ignores word order, so "loan approved not rejected" and "loan rejected not approved" get the same vector.`,
+      `Stop words pull every sentence towards the same average, so remove them before averaging.`]}
   ],
-  why:['It gives a quick sentence representation for classifying complaints or finding similar messages.',
-       'It shows the idea behind sentence embeddings, which are the core of semantic search and RAG.'],
+  why:[`<b>Quick sentence representation:</b> useful for classifying complaints or finding similar messages.`,
+       `<b>Idea behind sentence embeddings:</b> the core of semantic search and RAG.`],
   example:['Message 1: <b>"my emi was deducted twice"</b>. Message 2 means the same: <b>"instalment debited two times"</b>.',
            'Message 3 is a different request: <b>"increase my credit card limit"</b>.',
            'With stop words kept, message 1 looks closer to message 3 (<b>0.78</b>) than to message 2 (<b>0.72</b>) — wrong.',
@@ -911,19 +930,21 @@ T.push({
 T.push({
   title:'Cosine Similarity',
   definition:[
-    {term:'Cosine Similarity',text:'Cosine similarity measures how similar two vectors are by calculating the cosine of the angle between them. It is the dot product of the vectors divided by the product of their lengths, and for text vectors it ranges from 0 (nothing in common) to 1 (same direction).'},
-    {term:'Dot Product and Vector Length',text:'The dot product multiplies matching positions of two vectors and adds the results. The vector length (L2 norm) is the square root of the sum of squared values; dividing by the lengths removes the effect of text size.'}
+    {term:'Cosine Similarity',text:`Cosine similarity measures how similar two vectors are, using the angle between them.<br>• <b>Formula:</b> dot product ÷ (length of A × length of B).<br>• <b>Score:</b> for text vectors, from 0 (nothing in common) to 1 (same direction).`},
+    {term:'Dot Product and Vector Length',text:`The dot product multiplies the matching positions of two vectors and adds the results. The vector length (L2 norm) is the square root of the sum of the squared values. Dividing by the lengths removes the effect of text size.`}
   ],
-  explain:'Once texts are vectors, we need a way to measure how close two of them are. Cosine similarity looks at the direction of the vectors, not their size. So a short question and a long answer about the same topic still score high. A bank chatbot converts the customer\'s question and every FAQ into TF-IDF vectors, computes cosine similarity with each FAQ, and returns the FAQ with the highest score.',
+  explain:[`Once texts are vectors, we need a way to measure how close two of them are.`,
+    `Cosine similarity compares the direction of the vectors, not their size. So a short question and a long answer on the same topic still score high.`,
+    `A bank chatbot turns the customer's question and every FAQ into vectors, finds the cosine similarity with each FAQ, and returns the FAQ with the highest score.`],
   traits:[
     {group:'Cosine Similarity',items:[
-      'It measures the angle between vectors, so the length of the text does not affect the score.',
-      'For TF-IDF and count vectors the score is between 0 and 1, where 1 means the same direction and 0 means no shared words.',
-      'It is the standard similarity measure for text search, recommendations and vector databases.',
-      'It is only as good as the vectors: with TF-IDF it matches words, and with embeddings it matches meaning.']}
+      `It measures the angle between vectors, so the length of the text does not change the score.`,
+      `For TF-IDF and count vectors the score is 0 to 1: 1 means the same direction and 0 means no shared words.`,
+      `It is the standard similarity measure for text search, recommendations and vector databases.`,
+      `It is only as good as the vectors: with TF-IDF it matches words, and with embeddings it matches meaning.`]}
   ],
-  why:['It finds the most relevant FAQ, document or past complaint for a customer question.',
-       'It is the similarity measure used inside semantic search and RAG to retrieve the best matching chunks.'],
+  why:[`<b>Finds the best match:</b> the most relevant FAQ, document or past complaint for a customer question.`,
+       `<b>Used in semantic search and RAG</b> to retrieve the best matching chunks.`],
   example:['A customer asks: <b>"status of my loan application"</b>.',
            'The FAQs are about <b>loan application status</b>, <b>paying EMI online</b> and <b>home loan interest rate</b>.',
            'Cosine similarity scores are <b>0.44</b>, <b>0.00</b> and <b>0.08</b>.',
@@ -3920,12 +3941,12 @@ T.forEach(t=>{ if(PNOTES[t.title]) t.notes=PNOTES[t.title]; });
 const EX1={
 'Bag of Words':'Three messages, "loan approved loan disbursed", "loan rejected low score" and "emi paid on time", give a vocabulary of 10 words: [approved, disbursed, emi, loan, low, on, paid, rejected, score, time]. Message 1 becomes [1, 1, 0, 2, 0, 0, 0, 0, 0, 0] because "loan" appears twice, and message 3 becomes [0, 0, 1, 0, 0, 1, 1, 0, 0, 1]. Both vectors have the same length and are mostly 0. A new message, "home loan rejected", counts only "loan" and "rejected", because "home" was never seen in training.',
 'N-grams':'<b>Sentence:</b> "loan is not approved"<br>• <b>Unigrams:</b> loan, is, not, approved<br>• <b>Bigrams:</b> loan is, is not, not approved<br>• <b>Trigrams:</b> loan is not, is not approved',
-'N-gram Language Model and Perplexity':'Trained on "my loan is approved", "my loan is pending" and "my emi is paid", the word "my" is followed by "loan" 2 times out of 3, so P(loan | my) = 2 ÷ 3 = 0.67. After "is", the words approved, pending and paid each get 1 ÷ 3 = 0.33, because a bigram model looks only at the one word before. A pair it never saw, such as "is sanctioned", gets probability 0 unless smoothing or backoff is used. A natural sentence gets a lower perplexity than a jumbled one, which is how the model tells them apart.',
-'TF-IDF':'For three documents, D1 = "loan emi emi", D2 = "loan approved" and D3 = "loan rejected", the word "emi" in D1 has TF = 2 ÷ 3 = 0.67 and IDF = log(3 ÷ 1) = 1.10, so its score is 0.73. "loan" is in all three documents, so its IDF is log(3 ÷ 3) = 0 and its score is 0. The word that is special to D1 gets the highest weight, and the word that is everywhere is ignored (scikit-learn adds 1 to the IDF, so "loan" keeps a small weight instead of 0).',
-'Cosine Similarity':'Over the vocabulary [loan, approved, rejected], "loan approved" = [1, 1, 0] and "loan rejected" = [1, 0, 1]. Their dot product is 1×1 + 1×0 + 0×1 = 1, and each vector has length √2 = 1.41, so the cosine similarity is 1 ÷ (1.41 × 1.41) = 0.5. "approved loan" gives exactly [1, 1, 0], so it scores 1.0 with "loan approved", while "emi paid" shares no words with it and scores 0.',
-'Word2Vec (CBOW, Skip-gram)':'In "loan approved by bank" with a window of 1 word, CBOW uses [loan, by] to predict "approved", and Skip-gram uses "approved" to predict "loan" and "by". After training, imagine tiny 3-number vectors: approved = [0.8, 0.1, 0.3], sanctioned = [0.7, 0.2, 0.3] and salary = [0.1, 0.9, 0.2]. Approved and sanctioned score 0.99 because they are used in the same places, while approved and salary score only 0.29. Real vectors have 100 to 300 numbers, but the idea is the same.',
-'GloVe and FastText':'GloVe counts that "loan" appears near "emi" thousands of times but almost never near "weather", so the vector of "loan" ends up close to "emi"; it also solves analogies such as paris − france + india ≈ delhi. FastText cuts "approved" into &lt;ap, app, ppr, pro, rov, ove, ved, ed&gt;, and the typo "aproved" shares 6 of its 7 pieces. So FastText still gives "aproved" a vector close to "approved", while GloVe has no vector for the typo at all.',
-'Average Word2Vec':'With emi = [0.8, 0.2], deducted = [0.6, 0.4] and twice = [0.4, 0.6], the sentence "emi deducted twice" becomes their average: [(0.8 + 0.6 + 0.4) ÷ 3, (0.2 + 0.4 + 0.6) ÷ 3] = [0.6, 0.4]. Any sentence, short or long, becomes one vector of the same size. But "loan approved, not rejected" and "loan rejected, not approved" contain the same words, so they get exactly the same average.'
+'N-gram Language Model and Perplexity':`<b>Training text:</b> "my loan is approved", "my loan is pending", "my emi is paid"<br>• After "my": "loan" comes 2 times out of 3, so P(loan | my) = 2 ÷ 3 = 0.67.<br>• After "is": approved, pending and paid each get 1 ÷ 3 = 0.33.<br>• "is sanctioned" never appeared, so it gets 0 unless smoothing is used.<br>• A natural sentence gets a lower perplexity than a jumbled one.`,
+'TF-IDF':`<b>Documents:</b> D1 = "loan emi emi", D2 = "loan approved", D3 = "loan rejected"<br>• <b>emi</b> (in D1): TF = 2 ÷ 3 = 0.67 and IDF = log(3 ÷ 1) = 1.10, so the score is 0.73 (high).<br>• <b>loan</b>: it is in all 3 documents, so IDF = log(3 ÷ 3) = 0 and the score is 0 (low).<br>• So "emi" is the keyword of D1, and "loan" is ignored.<br>• scikit-learn adds 1 to the IDF, so "loan" keeps a small weight instead of 0.`,
+'Cosine Similarity':`<b>Vocabulary:</b> [loan, approved, rejected]<br>• "loan approved" = [1, 1, 0] and "loan rejected" = [1, 0, 1]<br>• Dot product = 1×1 + 1×0 + 0×1 = 1<br>• Each vector has length √2 = 1.41<br>• Cosine similarity = 1 ÷ (1.41 × 1.41) = 0.5<br>• "approved loan" = [1, 1, 0], so it scores 1.0 with "loan approved"; "emi paid" shares no words with it, so it scores 0.`,
+'Word2Vec (CBOW, Skip-gram)':`<b>Sentence:</b> "loan approved by bank" (window = 1 word)<br>• <b>CBOW:</b> uses [loan, by] to predict "approved".<br>• <b>Skip-gram:</b> uses "approved" to predict "loan" and "by".<br>• After training (tiny 3-number vectors): approved = [0.8, 0.1, 0.3], sanctioned = [0.7, 0.2, 0.3], salary = [0.1, 0.9, 0.2].<br>• Cosine: approved and sanctioned = 0.99 (close), approved and salary = 0.29 (far).<br>• Real vectors have 100 to 300 numbers.`,
+'GloVe and FastText':`<b>GloVe:</b> "loan" appears near "emi" thousands of times but almost never near "weather", so the vector of "loan" ends up close to "emi".<br>• <b>FastText:</b> "approved" is cut into &lt;ap, app, ppr, pro, rov, ove, ved, ed&gt;, and the typo "aproved" shares 6 of its 7 pieces.<br>• So FastText gives "aproved" a vector close to "approved", while GloVe has no vector for the typo at all.`,
+'Average Word2Vec':`<b>Word vectors:</b> emi = [0.8, 0.2], deducted = [0.6, 0.4], twice = [0.4, 0.6]<br>• "emi deducted twice" = average = [(0.8 + 0.6 + 0.4) ÷ 3, (0.2 + 0.4 + 0.6) ÷ 3] = [0.6, 0.4].<br>• Any sentence, short or long, becomes one vector of the same size.<br>• But "loan approved, not rejected" and "loan rejected, not approved" have the same words, so they get exactly the same average.`
 };
 const DROP1=['In scikit-learn, ngram_range','Perplexity can only be compared','Vector databases use cosine'];
 
@@ -3985,11 +4006,9 @@ const ADDT={
  {term:'Dimension',text:'The length of a vector. A one-hot vector for a 50,000-word vocabulary has 50,000 dimensions.'},
  {term:'Dummy variable',text:'Another name for each 0/1 column created by one-hot encoding a category, for example loan_type_home.'}],
 'TF-IDF':[
- {term:'IDF formula (scikit-learn)',text:'IDF = ln((1 + N) ÷ (1 + df)) + 1, where N is the number of documents and df is how many contain the word.'},
  {term:'Keyword',text:'A word with a high TF-IDF score in a document — it describes what is special about that document.'}],
 'N-gram Language Model and Perplexity':[
  {term:'Language model',text:'Any model that gives a probability to a sequence of words or predicts the next word. GPT is a very large neural language model.'},
- {term:'Smoothing',text:'Giving a small probability to word pairs never seen in training, so new sentences are not scored as impossible.'},
  {term:'Markov assumption',text:'The idea that the next word depends only on the last few words, not the whole history — this is what makes N-gram models simple.'}],
 'Word2Vec (CBOW, Skip-gram)':[
  {term:'Distributional hypothesis',text:'"You shall know a word by the company it keeps" — words used in similar contexts have similar meanings. Word2Vec is built on this idea.'},
@@ -3998,10 +4017,8 @@ const ADDT={
  {term:'Co-occurrence',text:'Two words appearing near each other. GloVe counts how often every word pair co-occurs in the whole corpus.'},
  {term:'Static embedding',text:'One fixed vector per word, whatever the sentence. Word2Vec, GloVe and FastText are static; BERT is contextual.'}],
 'Average Word2Vec':[
- {term:'Sentence embedding',text:'One vector that represents a whole sentence. Averaging word vectors is the simplest way to make one.'},
  {term:'Weighted average',text:'An average where some words count more than others, for example using TF-IDF weights so rare, meaningful words count more.'}],
 'Cosine Similarity':[
- {term:'Vector length (norm)',text:'The size of a vector: √(sum of squares of its numbers). Cosine divides by both lengths to remove the effect of text size.'},
  {term:'Cosine distance',text:'1 − cosine similarity. Some libraries and vector databases report distance instead of similarity.'}],
 'ML Pipeline for Text':[
  {term:'Label',text:'The correct answer for each training example, here "fraud" or "genuine".'},
@@ -4096,12 +4113,12 @@ const MORE={
 'Text Similarity (Jaccard, Edit Distance)':['Levenshtein edit distance allows three operations: insert, delete and replace one letter.','Jaccard is 1.0 for identical word sets and 0 when no word is shared.','To compare names of very different lengths, a normalised score (distance ÷ length) is fairer than the raw distance.'],
 'Sentiment Analysis Mini-Project':['Sentiment can be measured at three levels: the whole document, each sentence, or each aspect.','Aspect-based sentiment finds the opinion about each part, for example "fast approval" (positive) but "high interest" (negative) in one review.','Emotion detection goes further than positive/negative and finds feelings such as anger, joy or fear.',"Start with VADER for a quick baseline, then move to a trained ML model, and use a transformer when accuracy matters most."],
 'Bag of Words':['max_features, min_df and max_df keep the vocabulary small by dropping rare or very common words.'],
-'TF-IDF':['TfidfVectorizer accepts the same options as CountVectorizer, such as ngram_range, min_df, max_df and stop_words.'],
-'N-gram Language Model and Perplexity':['The chain rule writes a sentence probability as P(w1) × P(w2 | w1) × P(w3 | w1, w2) …; N-gram models shorten each part to the last N − 1 words.','Backoff uses a shorter N-gram (bigram → unigram) when the longer one was never seen.','Interpolation mixes the trigram, bigram and unigram probabilities with weights instead of choosing one.','Perplexity can only be compared between models that use the same vocabulary and the same test text.'],
-'Word2Vec (CBOW, Skip-gram)':['Main settings: vector_size (numbers per word), window (context size), min_count (ignore rare words) and sg (0 = CBOW, 1 = Skip-gram).','Hierarchical softmax and negative sampling are two shortcuts that make training fast on large vocabularies.','Frequent words like "the" are randomly down-sampled during training, so they do not dominate the vectors.'],
-'GloVe and FastText':['GloVe vectors trained on Wikipedia know general English, but not banking terms like "foir" or "nach"; FastText can be trained on your own SMS.','FastText can also classify text directly (fasttext supervised mode), which is very fast for large datasets.'],
-'Average Word2Vec':['Words that are not in the vector vocabulary must be skipped; if no word is found, the sentence needs a default (zero) vector.','Doc2Vec is another classic method that learns a vector for each whole document during training.'],
-'Cosine Similarity':['Vector databases use cosine (or dot product on normalised vectors) to find the nearest documents very fast.'],
+'TF-IDF':[`TfidfVectorizer accepts the same options as CountVectorizer, such as ngram_range, min_df, max_df and stop_words.`],
+'N-gram Language Model and Perplexity':[`<b>Backoff:</b> use a shorter N-gram (bigram → unigram) when the longer one was never seen.`,`<b>Interpolation:</b> mix the trigram, bigram and unigram probabilities with weights instead of choosing one.`],
+'Word2Vec (CBOW, Skip-gram)':[`Main settings: <code>vector_size</code> (numbers per word), <code>window</code> (context size), <code>min_count</code> (ignore rare words) and <code>sg</code> (0 = CBOW, 1 = Skip-gram).`],
+'GloVe and FastText':[`GloVe vectors trained on Wikipedia know general English, but not banking terms like "foir" or "nach". FastText can be trained on your own SMS.`,`FastText can also classify text directly (supervised mode), which is very fast for large datasets.`],
+'Average Word2Vec':[`Words that are not in the vector vocabulary are skipped. If no word is found, use a default (zero) vector.`,`Doc2Vec is another classic method that learns a vector for each whole document during training.`],
+'Cosine Similarity':[`Vector databases use cosine (or dot product on normalised vectors) to find the nearest documents very fast.`],
 'ML Pipeline for Text':['Cross-validation splits the data into k parts (for example 5) and tests on each part in turn, giving a more reliable score than one split.','GridSearchCV tries many settings (for example different C values or ngram_range) and keeps the best one, using cross-validation.','A validation set is used to tune settings; the test set is used only once at the very end.','The trained pipeline can be saved with joblib.dump() and loaded later to serve predictions.'],
 'Naive Bayes':['In practice, Naive Bayes adds log-probabilities instead of multiplying tiny numbers, so the result does not become zero on a computer.','It also handles more than two classes, for example routing complaints to EMI, status or interest teams.'],
 'Logistic Regression':['For more than two classes, it uses softmax (multinomial) or one-vs-rest to give a probability for every class.','class_weight="balanced" gives more importance to the rare class, which helps when fraud SMS are much fewer than genuine ones.'],
