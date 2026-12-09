@@ -648,7 +648,6 @@ T.push({
   explain:['A computer cannot read words, so every word must first become numbers.',
     'One-hot encoding gives every word its own position in a list, puts a 1 in that position and 0 everywhere else.',
     'Example: with the 4 words [approved, emi, loan, rejected], "loan" becomes [0, 0, 1, 0] and "approved" becomes [1, 0, 0, 0].',
-    'The same idea works for form fields with fixed choices, called categorical features, such as loan type: home, personal and car each get their own 0/1 column.',
     'It is simple and exact, but with a big vocabulary each vector becomes very long, and the numbers say nothing about meaning.'],
   traits:[
     {group:'One-Hot Encoding',items:[
