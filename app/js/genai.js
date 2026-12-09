@@ -553,18 +553,16 @@ T.push({
     {term:'Bag of Words (BoW)',text:'Bag of Words is a simple technique used to convert text into numbers. It creates a list of all unique words (vocabulary) and represents each document by counting how many times each word appears.'},
     {term:'Vocabulary',text:'Vocabulary is the list of all unique words collected from the training documents. Each word gets its own fixed position in the list.'}
   ],
-  explain:['Computers cannot read words. They only understand numbers, so text must first be changed into numbers.',
-    'Step 1: Read all the training documents and make a list of every unique word. This list is the vocabulary, usually in alphabetical order.',
-    'Step 2: Give each word in the list its own fixed position. For example, "approved" is position 1 and "loan" is position 4.',
-    'Step 3: For each document, count how many times each word appears and write that count in the word\'s position. This row of numbers is called the document vector.',
-    'The order of words is ignored. It is like putting all the words in a bag and counting them, so it is called "Bag of Words".',
-    'A new document uses the same vocabulary, so every vector has the same length. Words that are not in the vocabulary are ignored.'],
+  explain:['ML models cannot directly understand words, so text must be converted into numbers.',
+    '<b>Step 1 – Create Vocabulary:</b> Collect all unique words from the documents.<br><b>Example:</b> <code>["approved", "loan", "rejected"]</code>',
+    '<b>Step 2 – Assign Positions:</b> Give each word a fixed position in the vocabulary.',
+    '<b>Step 3 – Count Words:</b> Count how many times each word appears in a document and store the counts in a list called a <b>Document Vector</b>.<br><b>Example:</b><br>Document 1: <code>"approved loan approved"</code> → <code>[2, 1, 0]</code><br>Document 2: <code>"loan rejected"</code> → <code>[0, 1, 1]</code>',
+    '<b>Word order is ignored:</b> BoW counts word frequency, not the order of words.',
+    '<b>New documents:</b> Use the same vocabulary; words not in the vocabulary are ignored.'],
   traits:[
     {group:'Bag of Words',items:[
-      'Word order is ignored, so "loan approved" and "approved loan" give the same vector.',
       'Every document vector has the same length as the vocabulary, which is what ML models need.',
       'Most values are zero because a document uses only a few words, so the vectors are sparse.',
-      'New words that were not in the training vocabulary are ignored.',
       'It does not understand meaning, so "good" and "great" are treated as two different words.',
       'Common words like "the" and "is" get high counts but carry little meaning. TF-IDF fixes this.']}
   ],
@@ -4096,7 +4094,7 @@ const MORE={
 'Dependency Parsing and Chunking':['Every word has exactly one head, except the ROOT, so the result is always a tree.','Parsing errors grow on long, informal or badly punctuated sentences.',"spaCy gives dependency parses; constituency parses are produced by tools such as Stanford CoreNLP or the benepar plugin."],
 'Text Similarity (Jaccard, Edit Distance)':['Levenshtein edit distance allows three operations: insert, delete and replace one letter.','Jaccard is 1.0 for identical word sets and 0 when no word is shared.','To compare names of very different lengths, a normalised score (distance ÷ length) is fairer than the raw distance.'],
 'Sentiment Analysis Mini-Project':['Sentiment can be measured at three levels: the whole document, each sentence, or each aspect.','Aspect-based sentiment finds the opinion about each part, for example "fast approval" (positive) but "high interest" (negative) in one review.','Emotion detection goes further than positive/negative and finds feelings such as anger, joy or fear.',"Start with VADER for a quick baseline, then move to a trained ML model, and use a transformer when accuracy matters most."],
-'Bag of Words':['max_features keeps only the most frequent words, for example the top 5,000, to limit the vector size.','min_df ignores words that appear in too few documents, and max_df ignores words that appear in too many.','The vocabulary is learned only from the training data; the same fitted vectorizer must be used for new text.'],
+'Bag of Words':['max_features, min_df and max_df keep the vocabulary small by dropping rare or very common words.'],
 'N-grams':['In scikit-learn, ngram_range=(min_n, max_n) sets which N-gram sizes become features.','Combining n-grams with min_df removes rare n-grams and keeps the feature count manageable.'],
 'One-Hot Encoding':['OneHotEncoder(handle_unknown="ignore") avoids errors when a new category appears at prediction time.','One-hot encoding is fine for a few categories, but for thousands of categories (all cities) other methods such as embeddings are better.'],
 'TF-IDF':['TfidfVectorizer accepts the same options as CountVectorizer, such as ngram_range, min_df, max_df and stop_words.'],
