@@ -3269,8 +3269,8 @@ const EXTRA={
   adv:['Very simple to understand and build.','Works well as a baseline for spam and complaint classification.','Fast to compute, even on large collections.'],
   dis:['Ignores word order: "loan approved not rejected" = "loan rejected not approved".','Vectors are huge and mostly zeros when the vocabulary is large.','Common words get high counts even though they carry little meaning, and new words are ignored.']}},
 'N-grams':{pros:{
-  adv:['Keeps short phrases and negation such as "not approved".','Easy to add to any Bag-of-Words or TF-IDF model.','Character n-grams also handle typos.'],
-  dis:['The number of features grows very fast as N increases.','Most higher n-grams appear only once, so they add noise.','Still captures only local order, not long-range meaning.']}},
+  adv:['Keeps phrases like "not approved" together, so negative meaning is not lost.','Easy to add to Bag of Words or TF-IDF.','Character n-grams can handle spelling mistakes.'],
+  dis:['Gets many more features as N grows, so the vectors become very large.','Long word groups rarely repeat, so they add noise.','Only looks at neighbouring words, not the full sentence meaning.']}},
 'One-Hot Encoding':{pros:{
   adv:['Exact and simple: each word or category has its own position.','Creates no false order between categories such as home, personal and car.','Standard for categorical columns in loan forms.'],
   dis:['Vector length equals vocabulary size, so it becomes huge for text.','Every pair of words is equally different, so it carries no meaning.','Wastes memory, because almost every value is zero.']}},
