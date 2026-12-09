@@ -604,7 +604,7 @@ T.push({
   title:'N-grams',
   definition:[
     {term:'N-gram',text:'An N-gram is a group of N words that appear next to each other in a sentence.<br>• <b>N = 1 (unigram):</b> one word at a time. <code>"loan"</code>, <code>"is"</code>, <code>"not"</code>, <code>"approved"</code><br>• <b>N = 2 (bigram):</b> two words together. <code>"loan is"</code>, <code>"is not"</code>, <code>"not approved"</code><br>• <b>N = 3 (trigram):</b> three words together. <code>"loan is not"</code>, <code>"is not approved"</code>'},
-    {term:'ngram_range',text:'ngram_range is a setting in scikit-learn\'s CountVectorizer and TfidfVectorizer that tells it which N-gram sizes to use as features. For example, ngram_range=(1, 2) uses both single words and pairs of words.'}
+    {term:'ngram_range',text:'ngram_range is a setting in scikit-learn\'s CountVectorizer and TfidfVectorizer that decides how many words to group together.<br>• Normally the tool looks at one word at a time.<br>• <code>ngram_range=(1, 1)</code> uses single words only.<br>• <code>ngram_range=(1, 2)</code> uses single words and pairs of words.<br>• The two numbers are the smallest and the largest group size.<br><b>Example:</b> for "loan is not approved", <code>(1, 2)</code> gives the words loan, is, not, approved and the pairs "loan is", "is not", "not approved".'}
   ],
   explain:'Bag of Words looks at single words only, so it loses information about word order. N-grams fix part of this by also treating neighbouring word groups as features. With bigrams, "not approved" becomes one feature, so the model can see the difference between "loan is approved" and "loan is not approved". A window of N words slides across the sentence, one word at a time, to create every N-gram.',
   traits:[
