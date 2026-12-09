@@ -550,8 +550,8 @@ const skTok=s=>(s.toLowerCase().match(/\b\w\w+\b/g)||[]);
 T.push({
   title:'Bag of Words',
   definition:[
-    {term:'Bag of Words (BoW)',text:'Bag of Words is the simplest way to convert text into numbers. It builds a vocabulary of all unique words in the documents and represents each document as a list of counts showing how many times each vocabulary word appears.'},
-    {term:'Vocabulary and Document Vector',text:'The vocabulary is the fixed list of unique words learned from the training documents. A document vector is one row of numbers, with one position for every vocabulary word, holding that word\'s count in the document.'}
+    {term:'Bag of Words (BoW)',text:'Bag of Words is a simple technique used to convert text into numbers. It creates a list of all unique words (vocabulary) and represents each document by counting how many times each word appears.'},
+    {term:'Vocabulary',text:'Vocabulary is the list of all unique words collected from the training documents. Each word gets its own fixed position in the list.'}
   ],
   explain:['Machine learning models cannot read words; they can only work with numbers, so every text must first be turned into a list of numbers.',
     'Step 1: Bag of Words reads all the training documents and collects every unique word into one list called the vocabulary, usually sorted alphabetically.',
