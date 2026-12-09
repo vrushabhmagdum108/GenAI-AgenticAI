@@ -9,11 +9,15 @@
       "<b>How it connects to GenAI:</b> ChatGPT, Claude and Gemini are NLP systems at a huge scale. Every step they take starts with the same basics you learn here: clean the text, split it into tokens, turn it into numbers.",
       "<b>Why start with text preprocessing:</b> real text is messy (typos, emojis, CAPS, extra spaces). Cleaning it first makes every later step — search, classification, chatbots, RAG — more accurate.",
       "<b>Your path in this course:</b> clean text → turn text into numbers → classic ML → deep learning → Transformers and LLMs → using LLMs → RAG → frameworks → fine-tuning." ] },
-    14: { title: "Why One-Hot Encoding comes first", pts: [
-      "Machine-learning models can only do maths, so every word must become numbers. One-hot encoding is the <b>first and simplest</b> way to do this: each word gets a list of 0s with a single 1 in its own position.",
-      "It is the building block for the next lessons: adding the one-hot vectors of a sentence gives <b>Bag of Words</b>, and TF-IDF then gives those counts smarter weights.",
-      "Its big weakness is that every word is equally different, so \"approved\" and \"sanctioned\" look unrelated. <b>Word2Vec and GloVe</b> fix this by giving similar words similar vectors.",
-      "<b>Link to GenAI:</b> an LLM also starts from a one-hot-like token ID, then turns it into an <b>embedding</b> vector; RAG compares these embeddings to find the right document." ] },
+    14: { title: "Why do we use One-Hot Encoding?", pts: [
+      "Machine learning models cannot directly understand words, so we need to convert words into numbers.",
+      "One-Hot Encoding gives each unique word or category its own position in a list.",
+      "It puts 1 in that word's position and 0 in all other positions.",
+      "Example: If the words are <code>[approved, emi, loan, rejected]</code>, then <code>loan</code> becomes <code>[0, 0, 1, 0]</code>.",
+      "This helps ML models work with text and categories without creating any false order or ranking.",
+      "Other text conversion methods include <b>Bag of Words</b> and <b>TF-IDF</b>, which count words, and <b>Word2Vec</b> and <b>GloVe</b>, which represent similar words with similar vectors.",
+      "<b>Connection to GenAI:</b> LLMs convert tokens into embedding vectors, and RAG uses these embeddings to find relevant documents.",
+      "Understanding vectors and cosine similarity helps us learn embeddings, vector databases and semantic search, which are important concepts in GenAI." ] },
     21: { title: "Why classic machine learning still matters", pts: [
       "Before LLMs, text tasks like spam detection or sentiment were solved by training models (Naive Bayes, Logistic Regression, SVM) on labelled examples.",
       "These models are <b>fast, cheap and explainable</b> — banks still use them for many high-volume tasks.",
