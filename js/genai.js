@@ -655,8 +655,9 @@ T.push({
       'The vector length equals the vocabulary size, so 50,000 words means vectors with 50,000 positions.',
       'All words are equally different from each other, so "approved" is as far from "sanctioned" as from "salary".']}
   ],
-  why:['It converts categories such as loan type into numbers without creating a false order like home=1, personal=2, car=3.',
-       'It is the starting idea behind word embeddings, which replace these long sparse vectors with short meaningful ones.'],
+  why:['<b>Converts words into numbers:</b> ML models cannot read words, so One-Hot Encoding gives each word its own list of 0s and 1s.',
+       '<b>Avoids false ordering:</b> It does not rank words. For example, "loan" is not greater than "approved" just because it comes later in the list.',
+       '<b>Foundation for embeddings:</b> One-Hot vectors are long and show no similarity between words. Embeddings use shorter number vectors where similar words like "approved" and "sanctioned" are close.'],
   example:['The vocabulary is <b>[approved, emi, loan, rejected]</b>.',
            'The word <b>loan</b> becomes <b>[0 0 1 0]</b> and <b>approved</b> becomes <b>[1 0 0 0]</b>.',
            'The loan type column <b>home, personal, car</b> becomes three 0/1 columns: loan_type_car, loan_type_home, loan_type_personal.',
