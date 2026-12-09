@@ -1,0 +1,44 @@
+openapi: 3.0.0
+info:
+  title: LLM API Test (Groq)
+  description: Click Authorize, paste your Groq API key, then open POST /chat/completions, Try it out, Execute.
+  version: 1.0.0
+servers:
+  - url: https://api.groq.com/openai/v1
+paths:
+  /chat/completions:
+    post:
+      summary: Chat completion
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [model, messages]
+              properties:
+                model:
+                  type: string
+                  example: openai/gpt-oss-20b
+                messages:
+                  type: array
+                  items:
+                    type: object
+                  example:
+                    - role: system
+                      content: You are a helpful bank assistant.
+                    - role: user
+                      content: What is EMI? Answer in one line.
+                temperature:
+                  type: number
+                  example: 0.2
+      responses:
+        "200":
+          description: OK
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
