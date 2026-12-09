@@ -612,13 +612,13 @@ T.push({
     '<b>Sliding Window:</b> Moves across a sentence one word at a time to create groups of words.<br><b>Example:</b> <code>I love machine learning</code><br>• Unigram: <code>I</code>, <code>love</code>, <code>machine</code>, <code>learning</code><br>• Bigram: <code>I love</code>, <code>love machine</code>, <code>machine learning</code><br>• Trigram: <code>I love machine</code>, <code>love machine learning</code>'],
   traits:[
     {group:'N-grams',items:[
-      'They keep local word order, so phrases such as "not approved" and "home loan" are captured as one feature.',
-      'Higher N captures more context, but it also creates many more features that appear only rarely.',
-      'A sentence with W words has W − N + 1 N-grams, for example 4 words give 3 bigrams.',
-      'Using unigrams and bigrams together, ngram_range=(1, 2), is the most common and practical choice.']}
+      'They keep some word order, so "not approved" stays together as one feature.',
+      'A bigger N gives more context, but it also creates many rare features.',
+      'A sentence with W words gives W − N + 1 N-grams.']}
   ],
-  why:['They capture negation and short phrases, which is important for sentiment and complaint classification.',
-       'They are also the basis of N-gram language models that predict the next word.'],
+  why:['<b>Captures negation:</b> "not approved" is read as negative, not as a positive "approved".',
+       '<b>Captures short phrases:</b> "home loan" is kept together as one feature.',
+       '<b>Basis for language models:</b> N-gram language models use word groups to predict the next word.'],
   example:['A customer message says <b>"loan is not approved"</b>.',
            'Unigrams give <b>loan, is, not, approved</b>, so "approved" alone looks positive.',
            'Bigrams give <b>loan is, is not, not approved</b>, so the negative phrase <b>"not approved"</b> is kept.',
@@ -3919,7 +3919,7 @@ T.forEach(t=>{ if(PNOTES[t.title]) t.notes=PNOTES[t.title]; });
 /* ---- Module 2: one worked example per topic (shown under the last key characteristic); repeated points removed ---- */
 const EX1={
 'Bag of Words':'Three messages, "loan approved loan disbursed", "loan rejected low score" and "emi paid on time", give a vocabulary of 10 words: [approved, disbursed, emi, loan, low, on, paid, rejected, score, time]. Message 1 becomes [1, 1, 0, 2, 0, 0, 0, 0, 0, 0] because "loan" appears twice, and message 3 becomes [0, 0, 1, 0, 0, 1, 1, 0, 0, 1]. Both vectors have the same length and are mostly 0. A new message, "home loan rejected", counts only "loan" and "rejected", because "home" was never seen in training.',
-'N-grams':'"loan is not approved" has 4 words. Unigrams give loan, is, not, approved, so "approved" on its own looks positive. Bigrams give "loan is", "is not" and "not approved" (4 − 2 + 1 = 3), so the negative phrase "not approved" is kept as one feature. Trigrams give only 2 longer groups, which appear much less often in other messages.',
+'N-grams':'Take the sentence "loan is not approved" (4 words). Unigrams (N=1): loan, is, not, approved, which is 4. Bigrams (N=2): "loan is", "is not", "not approved", which is 3 (4 − 2 + 1). Trigrams (N=3): "loan is not", "is not approved", which is 2. Only the bigram "not approved" shows that the loan was rejected.',
 'N-gram Language Model and Perplexity':'Trained on "my loan is approved", "my loan is pending" and "my emi is paid", the word "my" is followed by "loan" 2 times out of 3, so P(loan | my) = 2 ÷ 3 = 0.67. After "is", the words approved, pending and paid each get 1 ÷ 3 = 0.33, because a bigram model looks only at the one word before. A pair it never saw, such as "is sanctioned", gets probability 0 unless smoothing or backoff is used. A natural sentence gets a lower perplexity than a jumbled one, which is how the model tells them apart.',
 'TF-IDF':'For three documents, D1 = "loan emi emi", D2 = "loan approved" and D3 = "loan rejected", the word "emi" in D1 has TF = 2 ÷ 3 = 0.67 and IDF = log(3 ÷ 1) = 1.10, so its score is 0.73. "loan" is in all three documents, so its IDF is log(3 ÷ 3) = 0 and its score is 0. The word that is special to D1 gets the highest weight, and the word that is everywhere is ignored (scikit-learn adds 1 to the IDF, so "loan" keeps a small weight instead of 0).',
 'Cosine Similarity':'Over the vocabulary [loan, approved, rejected], "loan approved" = [1, 1, 0] and "loan rejected" = [1, 0, 1]. Their dot product is 1×1 + 1×0 + 0×1 = 1, and each vector has length √2 = 1.41, so the cosine similarity is 1 ÷ (1.41 × 1.41) = 0.5. "approved loan" gives exactly [1, 1, 0], so it scores 1.0 with "loan approved", while "emi paid" shares no words with it and scores 0.',
@@ -4096,7 +4096,6 @@ const MORE={
 'Text Similarity (Jaccard, Edit Distance)':['Levenshtein edit distance allows three operations: insert, delete and replace one letter.','Jaccard is 1.0 for identical word sets and 0 when no word is shared.','To compare names of very different lengths, a normalised score (distance ÷ length) is fairer than the raw distance.'],
 'Sentiment Analysis Mini-Project':['Sentiment can be measured at three levels: the whole document, each sentence, or each aspect.','Aspect-based sentiment finds the opinion about each part, for example "fast approval" (positive) but "high interest" (negative) in one review.','Emotion detection goes further than positive/negative and finds feelings such as anger, joy or fear.',"Start with VADER for a quick baseline, then move to a trained ML model, and use a transformer when accuracy matters most."],
 'Bag of Words':['max_features, min_df and max_df keep the vocabulary small by dropping rare or very common words.'],
-'N-grams':['In scikit-learn, ngram_range=(min_n, max_n) sets which N-gram sizes become features.','Combining n-grams with min_df removes rare n-grams and keeps the feature count manageable.'],
 'TF-IDF':['TfidfVectorizer accepts the same options as CountVectorizer, such as ngram_range, min_df, max_df and stop_words.'],
 'N-gram Language Model and Perplexity':['The chain rule writes a sentence probability as P(w1) × P(w2 | w1) × P(w3 | w1, w2) …; N-gram models shorten each part to the last N − 1 words.','Backoff uses a shorter N-gram (bigram → unigram) when the longer one was never seen.','Interpolation mixes the trigram, bigram and unigram probabilities with weights instead of choosing one.','Perplexity can only be compared between models that use the same vocabulary and the same test text.'],
 'Word2Vec (CBOW, Skip-gram)':['Main settings: vector_size (numbers per word), window (context size), min_count (ignore rare words) and sg (0 = CBOW, 1 = Skip-gram).','Hierarchical softmax and negative sampling are two shortcuts that make training fast on large vocabularies.','Frequent words like "the" are randomly down-sampled during training, so they do not dominate the vectors.'],
