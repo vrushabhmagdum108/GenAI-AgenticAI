@@ -553,20 +553,20 @@ T.push({
     {term:'Bag of Words (BoW)',text:'Bag of Words is a simple technique used to convert text into numbers. It creates a list of all unique words (vocabulary) and represents each document by counting how many times each word appears.'},
     {term:'Vocabulary',text:'Vocabulary is the list of all unique words collected from the training documents. Each word gets its own fixed position in the list.'}
   ],
-  explain:['Machine learning models cannot read words; they can only work with numbers, so every text must first be turned into a list of numbers.',
-    'Step 1: Bag of Words reads all the training documents and collects every unique word into one list called the vocabulary, usually sorted alphabetically.',
-    'Step 2: Every vocabulary word gets its own fixed position in that list, for example "approved" is position 1 and "loan" is position 4.',
-    'Step 3: For each document, it counts how many times every vocabulary word appears and writes each count in that word\'s position. This row of numbers is called the document vector.',
-    'Word order is ignored, as if all the words were thrown into a bag and then counted, which is where the name "Bag of Words" comes from.',
-    'A new document is converted with the same vocabulary, so every vector has the same length; words that are not in the vocabulary are simply ignored.'],
+  explain:['Computers cannot read words. They only understand numbers, so text must first be changed into numbers.',
+    'Step 1: Read all the training documents and make a list of every unique word. This list is the vocabulary, usually in alphabetical order.',
+    'Step 2: Give each word in the list its own fixed position. For example, "approved" is position 1 and "loan" is position 4.',
+    'Step 3: For each document, count how many times each word appears and write that count in the word\'s position. This row of numbers is called the document vector.',
+    'The order of words is ignored. It is like putting all the words in a bag and counting them, so it is called "Bag of Words".',
+    'A new document uses the same vocabulary, so every vector has the same length. Words that are not in the vocabulary are ignored.'],
   traits:[
     {group:'Bag of Words',items:[
-      'It ignores the order of words, so "loan approved" and "approved loan" get exactly the same vector.',
-      'Every document vector has the same length, equal to the size of the vocabulary, which is what ML models need.',
-      'Most values are zero because each document uses only a few vocabulary words, so the vectors are sparse.',
-      'Words that were not in the training vocabulary are simply ignored when new text is converted.',
-      'It does not understand meaning, so "good" and "great" are treated as two completely different words.',
-      'Very common words such as "the" and "is" get high counts even though they carry little meaning; TF-IDF fixes this.']}
+      'Word order is ignored, so "loan approved" and "approved loan" give the same vector.',
+      'Every document vector has the same length as the vocabulary, which is what ML models need.',
+      'Most values are zero because a document uses only a few words, so the vectors are sparse.',
+      'New words that were not in the training vocabulary are ignored.',
+      'It does not understand meaning, so "good" and "great" are treated as two different words.',
+      'Common words like "the" and "is" get high counts but carry little meaning. TF-IDF fixes this.']}
   ],
   why:['It is the easiest way to turn customer messages into numbers so that a machine learning model can be trained on them.',
        'It works well as a quick baseline for tasks such as spam detection and complaint categorisation.'],
