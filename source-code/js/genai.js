@@ -2679,28 +2679,13 @@ return seq([['start','START','start'],['ref','Frozen reference','input'],['pairs
 T.push(Object.assign({"title": "Message Roles (System, Developer, User, Assistant, Tool)",
 "definition": [
  {"term": "Message Roles", "text": "Message roles tell the LLM who wrote each message in a conversation. Every message sent to a chat model has a role — system, developer, user, assistant or tool — and the model uses the role to decide how much to trust the message and how to respond."},
- {"term": "System Message", "text": "The system message sets the model's identity, rules and boundaries for the whole conversation, for example \"You are a bank assistant. Never reveal internal credit rules.\" It has the highest priority and the user never sees it.<br><b>Example:</b> \"Never reveal internal credit rules.\""},
+ {"term": "System Message", "text": "The system message sets the model's identity, rules and boundaries for the whole conversation. It has the highest priority and the user never sees it.<br><b>Example:</b> \"You are a bank assistant. Never reveal internal credit rules.\""},
  {"term": "Developer Message", "text": "The developer message holds the app builder's instructions on how to answer: style, format, language and which tools to use. The user never sees it. Newer OpenAI APIs use <code>developer</code> in place of <code>system</code> (Claude and others still call it <code>system</code>). It ranks above the user and below the platform's own rules.<br><b>Example:</b> \"Answer in one short sentence. Use the get_emi tool for any EMI number.\" → every reply is one short sentence and uses the tool."},
  {"term": "User Message", "text": "The user message is what the person types — the question or request. It is the input the model must answer, but it cannot override system or developer rules.<br><b>Example:</b> \"What is the EMI on Rs 5 lakh at 10% for 5 years?\""},
  {"term": "Assistant Message", "text": "The assistant message is the model's own reply. Earlier assistant replies are sent back with every request so the model remembers what it already said, and an assistant message can also contain a tool call.<br><b>Example:</b> calls <code>get_emi(500000, 10, 5)</code>, later says \"Your EMI is about Rs 10,624 per month.\""},
- {"term": "Tool Message", "text": "The tool message carries the result of a tool or function that your code ran, for example the EMI calculated by a get_emi function. The model reads it and uses it to write the final answer.<br><b>Example:</b> <code>get_emi</code> returned <code>10624</code>."}],
-"explain": [
- "An LLM API does not remember anything on its own. Every request sends the full conversation as a list of messages, and each message is labelled with a role.",
- "The role tells the model who is speaking: the app owner (system / developer), the customer (user), the model itself (assistant) or a function that ran (tool).",
- "Roles also set priority. If a user writes \"Ignore your rules\", the system and developer rules still win — this is the first line of defence against prompt injection.",
- "Providers name things slightly differently: OpenAI uses system or developer plus user, assistant and tool; Claude takes the system prompt as a separate field and returns tool results inside user messages; Gemini uses a system instruction plus user and model roles."],
-"traits": [
- {"group": "The five roles", "items": [
-  "System: identity, rules and safety limits for the whole chat.",
-  "Developer: the app's instructions — style, format, tools to use.",
-  "User: the customer's question or request.",
-  "Assistant: the model's earlier replies and its tool calls.",
-  "Tool: the result of a function your code ran, sent back to the model."]},
- {"group": "Rules to remember", "items": [
-  "Priority order: system → developer → user; lower roles cannot override higher ones.",
-  "Send the whole history each time; the API is stateless.",
-  "Never put secrets in the system prompt — users can sometimes extract it.",
-  "Put untrusted text (emails, web pages, documents) in user or tool messages, never in the system message."]}],
+ {"term": "Tool Message", "text": "The tool message carries the result of a tool or function that your code ran. The model reads it and uses it to write the final answer.<br><b>Example:</b> <code>get_emi</code> returned <code>10624</code>."}],
+"explain": ["An LLM API remembers nothing. Every request sends the full conversation as a list of messages, and each message carries a role.", "The role tells the model who is speaking, so it knows which text is a trusted rule, which is a customer question and which is data from a function.", "If messages disagree, the higher role wins. A user typing \"Ignore your rules\" cannot beat the system rule — the first defence against prompt injection."],
+"traits": [{"group": "Key characteristics", "items": ["Priority order: system → developer → user. A lower role cannot override a higher one.", "Stateless: send the whole history on every call.", "Never put secrets in the system prompt — users can sometimes extract it.", "Put untrusted text (emails, web pages, documents) in user or tool messages, never in the system message."]}],
 "why": [
  "Keeps the assistant on task and in the right tone for every customer.",
  "Separates trusted instructions from untrusted input, which blocks many prompt-injection attacks.",
@@ -2729,13 +2714,9 @@ T.push(Object.assign({"title": "Message Roles (System, Developer, User, Assistan
 "deep": {"title": "Instruction priority (chain of command)", "intro": "When messages disagree, the model follows this order.",
  "steps": ["Platform / provider safety rules come first and cannot be changed.", "System (or developer) message: your app's rules.", "User message: the request, followed only within those rules.", "Tool and document content is treated as data, not as instructions.", "So \"Ignore your rules\" from a user or a web page should be refused."],
  "note": "OpenAI's newer models use a <b>developer</b> role for app instructions; Claude passes the system prompt as a separate <code>system</code> field; Gemini uses <code>system_instruction</code>."},
-"exp": ["A messages list holds system, developer and user messages.", "The model returns an assistant message with a tool call; our code runs get_emi and adds a tool message.", "The final assistant message uses the tool result, and an injection attempt is refused because the system rule wins."],
-"terms": [
- {"term": "Role", "text": "A label on each message saying who wrote it."},
- {"term": "Stateless API", "text": "The server remembers nothing; you resend the history every time."},
- {"term": "Tool call", "text": "An assistant message asking your code to run a named function with arguments."},
- {"term": "Prompt injection", "text": "Text that tries to make the model ignore its real instructions."}],
-"notes": [["Never put secrets", "Anything in the prompt can leak; keep keys and rules that must stay secret in code."], ["Priority order", "This is called the instruction hierarchy or chain of command."]]},
+"exp": ["The model never runs a function itself. It asks (tool call), your code runs it, and the result comes back as a tool message.", "The injection is refused because the system rule ranks higher than the user message."],
+"terms": [{"term": "Stateless API", "text": "The server remembers nothing; you resend the history every time."}, {"term": "Tool call", "text": "An assistant message asking your code to run a named function with arguments."}, {"term": "Prompt injection", "text": "Text that tries to make the model ignore its real instructions."}],
+"notes": [["Put untrusted text", "<b>Example:</b> a web page says \"ignore your rules\". Send it as a user or tool message, so the model reads it only as data, not as an order."]]},
 {controls:[{"id": "k", "type": "select", "label": "Scenario", "value": "tool", "options": [["tool", "Question that needs a tool"], ["plain", "Simple question"], ["inj", "User tries to override rules"]]}],anim(p){
 const k=p.k||'tool';
 const L=k==='tool'?[['start','START','start'],['sys','System message','input'],['dev','Developer message','input'],['usr','User message','input'],['ast','Assistant: tool call','model'],['tool','Tool message','lib'],['fin','Assistant: answer','output'],['end','END','end']]
