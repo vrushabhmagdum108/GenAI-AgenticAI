@@ -24,6 +24,13 @@ window.SUMQ = Object.assign(window.SUMQ || {}, {
  ['A good prompt also says what to do when information is missing, for example "say you don\'t know".'],
  ['Prompts are usually written as templates with placeholders and tested on real examples before use.'] ],
  ex: 'Role: bank assistant · Task: explain the review in 2 sentences · Context: CIBIL 690, ratio 48% · Rules: use only the context · Format: plain text' },
+'AI Evals (Test Set, Graders and Eval Pipeline)': { p: [
+ ['AI evals are tests that measure how well an AI app answers, so quality is checked with numbers instead of guesses.'],
+ ['A test set is a list of realistic questions, each with the expected answer, including tricky and edge cases.'],
+ ['A grader scores one answer: a code check (exact match, valid JSON), an LLM judge with a rubric, or a human reviewer.', 'Use the simplest grader that works and check an LLM judge against human labels.'],
+ ['An eval pipeline runs the whole test set after every prompt or model change and compares the score with the last run.', 'A drop in score is a regression, so the release is blocked until it is fixed.'],
+ ['Offline evals run before release on the test set; online evals watch real chats after release and feed new failures back into the test set.'] ],
+ ex: 'Prompt v1 passes 4 of 5 tests (80%); prompt v2 fixes one case but breaks two (60%) → release blocked' },
 'Memory Management (Chat History, Window, Summary, Long-Term)': { p: [
  ['Memory management is the way an AI application decides which past information to send to the LLM with each new request.'],
  ['It is needed because LLM APIs are stateless, so the app must store the conversation and resend what the model needs.'],
@@ -46,6 +53,11 @@ window.IVQ = Object.assign(window.IVQ || {}, {
 ['What are the main parts of a good prompt?', ['A good prompt has five parts: role, task, context, rules and output format.', 'The role and rules usually go in the system message, while the task and the data go in the user message.', 'For example, "You are a bank assistant" is the role and "Explain the decision in two sentences" is the task.']],
 ['Why should instructions be separated from data in a prompt?', ['Separating instructions from data helps the model understand which text it must follow and which text it must only read.', 'Data such as emails or documents is wrapped in delimiters like &lt;&lt;&lt; &gt;&gt;&gt; or XML tags.', 'This also reduces prompt injection, because hidden commands inside the data are treated as plain text.']],
 ['What makes an instruction clear and effective?', ['A clear instruction is specific and measurable, such as "answer in 2 sentences" instead of "keep it short".', 'A clear instruction says what to do, not only what to avoid.', 'A clear prompt also tells the model what to do when the answer is not in the context, such as saying "I don\'t know".']]],
+'AI Evals (Test Set, Graders and Eval Pipeline)': [
+['Why do you need evals for an LLM application?', ['LLM answers can sound right and still be wrong, and a prompt or model change can quietly make the app worse.', 'An eval runs a fixed test set and gives a score, so you can compare versions with numbers and catch regressions before release.']],
+['What are the three ways to grade an LLM answer?', ['A code check, such as exact or text match or valid JSON, is fast and reliable but weak on nuance.', 'An LLM judge uses a rubric and handles open-ended answers, but it must be checked against human labels.', 'Human review is the most flexible but slow and costly, so use it on a small sample.']],
+['How do you build a good test set?', ['Use real user questions, with the expected answer for each one.', 'Include edge cases such as typos, mixed languages, unclear and out-of-scope questions.', 'Add every new failure found in production, and prefer many automatically graded tests over a few hand-graded ones.']],
+['How do you know a prompt change made the bot better?', ['Run the same test set before and after the change and compare the scores and the per-test results.', 'Change one thing at a time; if the score drops or a previously passing test fails, treat it as a regression and block the release.']]],
 'Memory Management (Chat History, Window, Summary, Long-Term)': [
 ['Why do LLM applications need memory management?', ['LLM APIs are stateless, which means they do not remember earlier messages on their own.', 'The application must store the conversation and send the important parts with every new request.', 'Because the context window and token budget are limited, the app must decide what to keep and what to drop.']],
 ['What is the difference between a sliding window and summary memory?', ['A sliding window keeps only the last few messages and drops the older ones, so it is simple but can forget early details.', 'Summary memory replaces older messages with a short summary written by an LLM, so important facts are kept with few tokens.', 'Many apps combine both: a summary of older turns plus the last few messages word for word.']],
