@@ -75,7 +75,7 @@ window.SUMQ = Object.assign(window.SUMQ || {}, {
 'LLM Parameters (Temperature, Top-k, Top-p, Context Window)': { p: [
  ['LLM parameters such as temperature, top-k, top-p and the context window control how the model picks words and how much it can read.'],
  ['They are needed because the same model must be precise for factual answers and creative for writing tasks.'],
- ['Temperature controls randomness: low values give focused answers and high values give varied answers.', 'Top-k picks from the k most likely tokens, while top-p picks from the smallest set whose probabilities add up to p.'],
+ ['Temperature controls randomness: low values give focused answers and high values give varied answers.', 'Top-k keeps a fixed number of top tokens, while top-p keeps the smallest set whose probabilities add up to p, so its number of tokens changes.'],
  ['Their biggest advantage is fine control over accuracy, creativity and consistency.'],
  ['The risk is that high temperature increases mistakes, and long contexts cost more and can hide facts in the middle.'],
  ['Use temperature 0–0.3 for factual or JSON tasks and 0.7–1.0 for creative writing, and tune either temperature or top-p, not both.', 'The context window is the maximum number of input plus output tokens.'] ],
