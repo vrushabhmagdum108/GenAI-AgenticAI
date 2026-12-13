@@ -34,7 +34,11 @@
 
   const G = x => { const m = window.SUMGEN || {}; return typeof x === 'string' && m[x] ? m[x] : x; };
   const gl = a => a.map(G);
+  const WK = t => t.walk ? `<div class="iv-walk"><h4>Explanation: how an LLM selects the next word</h4>${t.walk}</div>` : '';
   function summaryN(t, n) {
+    return summaryN0(t, n) + WK(t);
+  }
+  function summaryN0(t, n) {
     const d0 = t.definition && t.definition[0] && t.definition[0].text;
     if (n.p && d0) n = Object.assign({}, n, { p: [[d0].concat(n.p[0].slice(1))].concat(n.p.slice(1)) });
     if (n.p) return `<ol class="iv-3">${n.p.map(x => `<li><b>${x[0]}</b>${x.length > 1 ? `<ul class="iv-sub">${x.slice(1).map(y => `<li>${y}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ol>` + (n.ex ? `<p class="iv-exl"><b>Examples:</b> ${n.ex}</p>` : '');
@@ -62,7 +66,7 @@
     if (t.deep) sec('How it works step by step — ' + strip(t.deep.title), (t.deep.intro ? `<p>${G(t.deep.intro)}</p>` : '') + `<ol>${t.deep.steps.map(x => `<li>${G(x)}</li>`).join('')}</ol>` + (t.deep.note ? `<p class="iv-best">${G(t.deep.note)}</p>` : ''));
     if (t.example) sec('Worked example (from the course project)', `<ol>${t.example.map(x => `<li>${x}</li>`).join('')}</ol>` + (t.exp ? ul(t.exp) : ''));
     if (t.takeaway) sec('Key takeaway', `<p class="iv-take">${G(t.takeaway)}</p>`);
-    return S.join('');
+    return S.join('') + WK(t);
   }
 
   window.IVPrep = function (t) {
